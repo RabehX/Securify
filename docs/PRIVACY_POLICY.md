@@ -1,46 +1,39 @@
 # Privacy Policy
 
-**Last updated:** February 10, 2026
+**Last updated:** November 19, 2026
 
-This Privacy Policy describes how Securify ("we", "us", or "our") collects, uses, and discloses your information when you use our mobile application (the "App").
+This Privacy Policy explains how Securify ("the App") handles data across its two editions: **FOSS** (GitHub Releases) and **Google Play**.
 
-## Information Collection and Use
+## On-Device Security Checks
 
-We do not knowingly collect any personally identifiable information from users of our App. However, the App uses third-party services that may collect information used to identify you or your device to provide their services, including serving advertisements, ensuring app integrity, and analyzing app usage.
+All on-device checks (root, memory injection, hooking frameworks, emulators, and system integrity) run locally on your device. No scan findings or device artifacts are uploaded to our servers.
 
-### Third-Party Service Providers
+## Google Play Integrity Verification
 
-We use the following third-party services. We advise you to review their privacy policies:
+When you run a Play Integrity check, the App requests an integrity token from Google Play and sends that token with your app package name and a random single-use request hash over HTTPS to the configured verification server to decode the verdict. Neither the App nor the verification request includes personal account identifiers.
 
-*   **Google Play Services:** [https://www.google.com/policies/privacy/](https://www.google.com/policies/privacy/)
-*   **AdMob (Google):** Used to display advertisements. AdMob may collect data to provide personalized ads. [https://support.google.com/admob/answer/6128543?hl=en](https://support.google.com/admob/answer/6128543?hl=en)
-*   **Firebase Analytics:** Used to analyze user interactions with the App to improve performance and user experience. [https://firebase.google.com/policies/analytics](https://firebase.google.com/policies/analytics)
-*   **Firebase Crashlytics:** Used to collect crash reports to help us fix bugs and improve stability. [https://firebase.google.com/support/privacy/](https://firebase.google.com/support/privacy/)
+## Edition Differences
 
-## Log Data
+### FOSS Edition (GitHub Releases)
 
-We want to inform you that whenever you use our Service, in a case of an error in the app we collect data and information (through third-party products) on your phone called Log Data. This Log Data may include information such as your device Internet Protocol ("IP") address, device name, operating system version, the configuration of the app when utilizing our Service, the time and date of your use of the Service, and other statistics.
+The `foss` build contains **no advertisements, no analytics, and no crash reporting SDKs**. Google Mobile Ads, UMP, Firebase Analytics, and Firebase Crashlytics are excluded at compile time.
 
-## Cookies and Tracking Technologies
+### Google Play Edition
 
-The App does not explicitly use "cookies". However, third-party code and libraries (like AdMob and Firebase) may use "cookies" to collect information and improve their services. You have the option to either accept or refuse these cookies and know when a cookie is being sent to your device.
+The `play` build includes the following Google services:
 
-## GDPR and User Consent (European Economic Area)
-
-If you are located in the European Economic Area (EEA), we comply with the General Data Protection Regulation (GDPR). The App utilizes the Google User Messaging Platform (UMP) SDK to handle the collection of consent from users in the EEA for personalized ads and cookies. You can manage your consent preferences within the App settings.
-
-## Security
-
-We value your trust in providing us your Personal Information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.
+- **Google Mobile Ads (AdMob):** Displays ads in the Google Play edition. Where required by law (including the EEA, UK, and US states), Google's User Messaging Platform (UMP) asks for your consent before requesting ads, and you can update your choice anytime in **Settings > Legal > Ad Privacy Options**. See [Google Privacy Policy](https://policies.google.com/privacy) and [AdMob Data Disclosure](https://support.google.com/admob/answer/6128543).
+- **Firebase Crashlytics (Opt-In):** Disabled by default. Only sends crash diagnostics if you explicitly enable Crashlytics in Settings. See [Firebase Privacy](https://firebase.google.com/support/privacy).
+- **Firebase Analytics (Opt-In):** Disabled by default. Only collects anonymized usage metrics if you explicitly enable Analytics in Settings. See [Firebase Analytics Policy](https://firebase.google.com/policies/analytics).
 
 ## External Links
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by us. Therefore, we strongly advise you to review the Privacy Policy of these websites. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+The App includes links to external websites (such as GitHub and Telegram). We do not control those third-party sites and encourage you to review their privacy policies.
 
 ## Children's Privacy
 
-These Services do not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13. In the case we discover that a child under 13 has provided us with personal information, we immediately delete this from our servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact us so that we will be able to do necessary actions.
+Securify is not directed to children under 13 and does not knowingly collect personal information from children.
 
-## Changes to This Privacy Policy
+## Changes and Contact
 
-We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.
+We may update this policy as the App evolves. Questions or privacy requests can be sent to **rabehxofficial@gmail.com**.

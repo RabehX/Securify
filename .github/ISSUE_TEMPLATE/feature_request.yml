@@ -1,20 +1,13 @@
 name: Feature Request
-description: Propose a new security check, detection heuristic, or UX improvement for Securify
+description: Propose a new detection check, UI improvement, or capability for Securify
 title: "[Feature]: "
 labels: ["enhancement"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Have an idea to make Securify more comprehensive or user-friendly?
-        Please describe your proposed feature or enhancement below.
-
   - type: textarea
     id: problem
     attributes:
       label: Problem or Motivation
-      description: What limitation, new root hiding technique, or security aspect does this feature address?
-      placeholder: Describe the problem or security scenario...
+      placeholder: What gap, hiding technique, or issue does this address?
     validations:
       required: true
 
@@ -22,22 +15,18 @@ body:
     id: solution
     attributes:
       label: Proposed Solution
-      description: Explain the proposed capability, detection routine, or user experience change.
-      placeholder: Detailed description of what should happen and how it benefits the user...
+      placeholder: Describe what should change and how it should work...
     validations:
       required: true
 
   - type: dropdown
     id: domain
     attributes:
-      label: Feature Domain
-      description: Select the functional domain for this feature.
+      label: Area
       options:
-        - "Root & Privilege Escalation Detection (Magisk, KernelSU, APatch)"
-        - "Google Play Integrity API Checks"
-        - "Hardware, ABI & Kernel Diagnostics"
-        - "User Interface & Material 3 Expressive Theming"
-        - "Diagnostic Exporting & System Log Auditing"
+        - "On-Device Security Checks (Root, Injection, Framework, Emulator, Integrity)"
+        - "Google Play Integrity API"
+        - "UI & Material 3 Expressive Theming"
         - "Localization & Accessibility"
         - "Other"
     validations:
@@ -46,8 +35,7 @@ body:
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives Considered
-      description: Describe any alternative workarounds or implementations you have considered.
-      placeholder: Any alternate approaches or existing third-party tools...
+      label: Alternatives Considered (optional)
+      placeholder: Any workarounds or alternative approaches...
     validations:
       required: false

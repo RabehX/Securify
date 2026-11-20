@@ -1,133 +1,102 @@
-# Engineering Guidelines & Agent Context — Securify
+# Securify — Engineering Guidelines
 
-This document establishes the architectural principles, development standards, operational workflows, and constraints for human contributors and AI coding agents working on the Securify codebase.
+Architecture, conventions, and verification commands for contributors and coding agents.
 
----
+## 1. Overview
 
-## 1. Project Overview
+Securify is an open-source Android root, tampering, and Play Integrity checker:
 
-**Securify** is an advanced, privacy-centric open-source Android security verification and hardware attestation utility. The application performs comprehensive on-device security posture evaluations:
+- **On-Device Security Checks:** Five `SecurityDomain` categories backed by `io.github.rabehx:rei`:
+  - `Root`: KernelSU, Magisk, APatch, SUSFS, `su` binaries, abnormal mounts
+  - `Injection`: inline/GOT/PLT hooks, Zygote memory tampering
+  - `Framework`: Zygisk, LSPosed, EdXposed, Frida artifacts
+  - `Emulator`: QEMU, hypervisor traps, virtual GPUs, AVD artifacts
+  - `Integrity`: seccomp, active debuggers, SELinux, Widevine
+- **Play Integrity API:** Standard token requests verified over HTTPS against a configured backend.
+- **UI:** Jetpack Compose, Material 3 Expressive, Haze 2.1 backdrops, AMOLED dark mode, English + Arabic (RTL).
+- **Flavors:**
+  - `foss` (default): zero ads, zero telemetry, zero Play Ads / UMP / Firebase SDKs.
+  - `play`: Google Play edition with AdMob, UMP consent, and opt-in Firebase Crashlytics & Analytics.
 
-- **Rei 2.0.0 Native Security Engine**: Employs reactive, multi-threaded security audits across five distinct threat domains:
-  - **Root Detection**: KernelSU, Magisk, APatch, standard `su` binaries, and abnormal mount inspection.
-  - **Injection Detection**: Frida hooks, native memory tampering, and suspicious injected libraries.
-  - **Framework Detection**: Xposed, LSPosed, EdXposed, and related bytecode manipulation frameworks.
-  - **Emulator Detection**: Analysis of QEMU, Genymotion, BlueStacks, and AVD environment artifacts.
-  - **System Integrity**: Audits of `/system` mount permissions, SELinux enforcement, and build prop tampering.
-- **Google Play Integrity API**: End-to-end cryptographic hardware attestation verification against a configured verification backend.
-- **Hardware & System Diagnostics**: Audits kernel release versions (`uname -r`), supported ABI architectures, build fingerprints, and Android security patch levels.
-- **Diagnostic Exporting**: Safely captures filtered system logs via the Android Storage Access Framework (SAF) without requiring root permissions.
-- **Liquid Glass & Adaptive UI**: Fully responsive Material 3 Expressive UI featuring custom Liquid Glass (`backdrop`), dynamic color palettes, seed theming, and power-efficient AMOLED dark modes.
-- **Dual Flavor Architecture**:
-  - **`foss`** (Default): 100% free and open-source edition with zero proprietary SDKs, ads, or telemetry.
-  - **`play`**: Google Play edition integrating Google Mobile Ads (AdMob), UMP privacy consent, and Firebase Crashlytics.
+## 2. Stack
 
----
+| Area | Technology |
+| :--- | :--- |
+| Language | Kotlin 2.4+ (K2) |
+| UI | Jetpack Compose 1.13, Material 3 Expressive 1.5, Haze 2.1 |
+| Navigation | AndroidX Navigation 3 (`androidx.navigation3`) |
+| DI | Dagger Hilt 2.60+ |
+| Storage | DataStore Core + ProtoBuf (`kotlinx.serialization.protobuf`) |
+| Network | Retrofit 3 + OkHttp 5 (`:core:network`) |
+| Detection | `io.github.rabehx:rei` |
+| Build | AGP 9.5+, Gradle 9.9+, `libs.versions.toml`, composite `build-logic` |
+| Shrinking | R8 Full Mode (`optimization {}`) |
+| SDK | `minSdk = 26`, `compileSdk = 37.2`, `targetSdk = 37` |
 
-## 2. Technology Stack & Platform Specifications
-
-| Layer / Domain | Technology | Version / Specification |
-| :--- | :--- | :--- |
-| **Language** | Kotlin | 2.4+ (K2 Compiler backend) |
-| **UI Toolkit** | Jetpack Compose | Material 3 Expressive + Liquid Glass |
-| **Navigation** | AndroidX Navigation 3 | Type-safe back stack (`androidx.navigation3`) |
-| **Dependency Injection** | Dagger Hilt | 2.60+ (`@HiltAndroidApp`, `@HiltViewModel`) |
-| **Local Persistence** | AndroidX DataStore | DataStore Core with Protocol Buffers (`kotlinx.serialization.protobuf`) |
-| **Networking** | Retrofit 3 + OkHttp 5 | Isolated within `:core:network` |
-| **Detection Engine** | Rei 2.0.0 | Native domain-driven security report engine |
-| **Build Toolchain** | AGP 9.3+ / Gradle 9.7+ | Gradle Version Catalog (`libs.versions.toml`) + Composite `build-logic` |
-| **Security & Obfuscation** | R8 Full Mode + LSParanoid | Bytecode optimization, precise resource shrinking, string encryption |
-| **Platform Target** | Android SDK | `minSdk = 26` (8.0+), `compileSdk = 37`, `targetSdk = 37` |
-
----
-
-## 3. Architecture & Modular Boundaries
-
-The project adheres to Google's official Android Architecture Guidelines and enforces strict modular boundaries:
-
-```
-Securify/
-├── build-logic/                  # Centralized convention plugins (composite build)
-├── app/                          # Application orchestrator, screens, navigation, and flavors (foss / play)
-└── core/
-    ├── common/                   # Shared dispatchers, utilities, and common primitives
-    ├── datastore/                # User preferences, Protobuf serialization, DataStore repository
-    ├── designsystem/             # Design tokens, Material 3 Expressive components, Liquid Glass, Typography
-    └── network/                  # Network configuration, Retrofit, OkHttp clients, API interfaces
-```
-
-### Modular Boundary Rules
-- **`:core:datastore`** must remain completely isolated from UI dependencies (`:core:designsystem`, Compose, etc.).
-- **`:core:designsystem`** must remain completely isolated from persistence (`:core:datastore`) or network (`:core:network`) libraries.
-- **`:core:network`** must not depend on UI libraries (`:core:designsystem`).
-- **Ad & Telemetry Libraries** (`play-services-ads`, `user-messaging-platform`) are strictly restricted to `:app` and must never leak into core libraries or the `foss` flavor.
-- **Retrofit** is restricted to `:core:network` and `:app`.
-- **MockK** is restricted strictly to `:app` test suites.
-
----
-
-## 4. Engineering Standards & Coding Conventions
-
-### 4.1 Jetpack Compose & UI Guidelines
-- **Strictly Compose Only**: No Android Views or XML layout files are permitted (except native ad views isolated in `app/src/play`).
-- **Design System Usage**: UI screens must utilize shared design primitives from `io.github.rabehx.securify.core.designsystem.component.*`.
-- **Window Insets & Edge-to-Edge**: Layouts must consume system insets via `WindowInsets.safeDrawing`, `Modifier.imePadding()`, or `Scaffold` content padding.
-
-### 4.2 State Management & Concurrency
-- **Unidirectional Data Flow (UDF)**: ViewModels must expose immutable `StateFlow<T>` models (`uiState`).
-- **Lifecycle Awareness**: Collect state within composables using `collectAsStateWithLifecycle()`.
-- **Coroutines Best Practices**: Inject dispatchers via dependency injection (`@IoDispatcher`, `@DefaultDispatcher`). Never use `GlobalScope`.
-
-### 4.3 Flavor Isolation
-- Never reference Play-specific classes (e.g., `AdManager`, `ConsentManager`, Firebase) within `main` source sets. All flavor-specific code must reside strictly within `app/src/play/` or `app/src/foss/`.
-
-### 4.4 Internationalization & Assets
-- **Zero Hardcoded Strings**: All user-visible copy must reside in `res/values/strings.xml` and be fully mirrored in the Arabic translation table (`res/values-ar/strings.xml`).
-
-### 4.5 Security & Secrets
-- **Zero Committed Secrets**: Keystores (`*.keystore`), signing passwords (`keystore.properties`), service account credentials (`service-account.json`), and Firebase configs (`google-services.json`) must never be committed to Git.
-
----
-
-## 5. Verification & Quality Commands
-
-All changes must pass local validation before submitting pull requests:
-
-```bash
-# Assemble debug APK for FOSS flavor
-./gradlew :app:assembleFossDebug --no-daemon
-
-# Assemble debug APK for Play flavor
-./gradlew :app:assemblePlayDebug --no-daemon
-
-# Execute unit tests across both flavors
-./gradlew :app:testFossDebugUnitTest :app:testPlayDebugUnitTest --no-daemon
-
-# Verify code style and formatting standards
-./gradlew spotlessCheck --no-daemon
-
-# Auto-apply official code formatting
-./gradlew spotlessApply --no-daemon
-
-# Run comprehensive Android Lint analysis
-./gradlew :app:lintFossRelease --no-daemon
-```
-
----
-
-## 6. Commit Message Protocol
-
-All Git commits must strictly conform to the **Conventional Commits v1.0.0** specification:
+## 3. Modules & Boundaries
 
 ```text
-<type>(<optional scope>): <imperative description>
+Securify/
+├── build-logic/        # Convention plugins
+├── app/                # Entry point, Navigation 3 host, features (home, settings), flavors
+├── baselineprofile/    # Baseline Profile generator & startup Macrobenchmark
+└── core/
+    ├── model/          # Pure Kotlin JVM models (no Android deps)
+    ├── data/           # Repositories, on-device scan wrapper, Play Integrity
+    ├── datastore/      # ProtoBuf DataStore source
+    ├── network/        # Retrofit API, OkHttp client, network DTOs
+    ├── designsystem/   # Theme, typography, Material 3 Expressive components
+    └── common/         # Coroutine dispatchers and application scope
 ```
 
-- `feat`: New user-facing functionality (e.g., `feat(rei): add injection threat finding mapping`)
-- `fix`: Bug fix (e.g., `fix(integrity): resolve cloud project number resolution`)
-- `docs`: Documentation updates (e.g., `docs: update architecture overview`)
-- `refactor`: Internal restructuring without behavior alteration (e.g., `refactor(network): isolate retrofit in core:network`)
-- `test`: Addition or modification of unit or screenshot tests
-- `build`: Build script, Gradle, or dependency catalog updates
-- `ci`: GitHub Actions workflow configuration changes
-- `chore`: Maintenance tasks and housekeeping
+Dependencies flow downward only: `:app` → `:core:data` → `:core:datastore` / `:core:network` → `:core:model`.
+
+### Boundary Rules
+- `:core:model` is plain JVM Kotlin with no Android or module dependencies.
+- `:core:data` is the only data dependency for UI/ViewModels; never access DataStore, Retrofit, or Play Integrity directly from `:app`.
+- `:core:datastore` and `:core:network` never depend on UI (`:core:designsystem`, Compose).
+- `:core:designsystem` never depends on `:core:datastore` or `:core:network`.
+- Ad & telemetry SDKs (`play-services-ads`, `user-messaging-platform`, Firebase) stay strictly in `:app` (`play` flavor only).
+- Retrofit and OkHttp stay strictly in `:core:network`.
+- MockK stays in `:app` unit tests; prefer fakes elsewhere.
+
+### Layer Conventions
+- Repositories expose an interface + `internal` implementation (`DefaultIntegrityRepository`, `ReiSecurityScanRepository`), bound in `core/data/di/DataModule.kt`.
+- Data errors are typed sealed hierarchies (`IntegrityCheckResult`); the UI maps them to string resources.
+- Features live in `app/.../feature/<name>/` with route + stateless `<Name>Screen`, `<Name>ViewModel`, `<Name>UiState`, and Navigation 3 entry in `navigation/`. Features never import each other.
+
+## 4. Coding Standards
+
+- **Compose only:** No XML layouts except native ad views isolated in `app/src/play/`. Reuse primitives from `io.github.rabehx.securify.core.designsystem.component.*` and respect edge-to-edge insets (`Scaffold`, `WindowInsets.safeDrawing`, `Modifier.imePadding()`).
+- **State & Concurrency:** Expose immutable `StateFlow<T>` from ViewModels (`stateIn(..., WhileSubscribed(5_000), ...)` or Kotlin 2.4 explicit backing fields). Never pass `Activity`, `Context`, or `Resources` into a ViewModel. Collect with `collectAsStateWithLifecycle()`. Inject dispatchers (`@IoDispatcher`, `@DefaultDispatcher`); never use `GlobalScope`.
+- **Flavor Isolation:** `main` declares contracts (`Ads` via `@BindsOptionalOf`, `AppInitializer` via `@Multibinds` in `di/FlavorModule.kt`). `app/src/play/` implements and binds them in `di/PlayModule.kt`. There is no `app/src/foss/`. A `foss` release APK must contain zero `com.google.android.gms.ads`, `com.google.android.ump`, or `com.google.firebase` classes. Flavors are defined once in `build-logic/src/main/kotlin/SecurifyFlavor.kt`.
+- **Strings:** Zero hardcoded user-facing text. Every string in `app/src/main/res/values/strings.xml` must have an Arabic counterpart in `app/src/main/res/values-ar/strings.xml`.
+- **Secrets:** Never commit `*.keystore`, `keystore.properties`, `admob.properties`, `.env*`, `service-account.json`, `local.properties`, or `google-services.json`.
+
+## 5. Verification Commands
+
+```bash
+# Assemble debug APKs
+./gradlew :app:assembleFossDebug --no-daemon
+./gradlew :app:assemblePlayDebug --no-daemon
+
+# Unit tests across all modules and both flavors
+./gradlew testFossDebugUnitTest testPlayDebugUnitTest :core:data:testDebugUnitTest :core:datastore:testDebugUnitTest :core:network:testDebugUnitTest --no-daemon
+
+# Compose screenshot tests
+./gradlew :app:validateFossDebugScreenshotTest :core:designsystem:validateDebugScreenshotTest --no-daemon
+
+# R8 analysis
+./gradlew :app:analyzeFossReleaseR8Config :app:analyzePlayReleaseR8Config --no-daemon
+
+# Android Lint
+./gradlew :app:lintFossRelease --no-daemon
+
+# Baseline Profile (connected device: Android 13+ or rooted)
+./gradlew :app:generateBaselineProfile --no-daemon
+./gradlew :baselineprofile:connectedFossBenchmarkReleaseAndroidTest --no-daemon
+```
+
+## 6. Commits
+
+Use Conventional Commits v1.0.0 (`<type>(<optional scope>): <imperative description>`): `feat`, `fix`, `docs`, `refactor`, `test`, `build`, `ci`, `chore`.
