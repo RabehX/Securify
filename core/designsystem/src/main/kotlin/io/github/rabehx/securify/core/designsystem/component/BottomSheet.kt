@@ -1,140 +1,114 @@
 package io.github.rabehx.securify.core.designsystem.component
 
-import androidx.compose.foundation.layout.Arrangement
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MaterialTheme.shapes
-import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.ModalBottomSheetDefaults
-import androidx.compose.material3.ModalBottomSheetProperties
-import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import io.github.lyxnx.compose.ui.tablericons.TablerIcons
-import io.github.lyxnx.compose.ui.tablericons.filled.AlertSquareRounded
-import io.github.lyxnx.compose.ui.tablericons.outline.X
+import dev.chrisbanes.haze.HazeInput
+import dev.chrisbanes.haze.blur.hazeBlur
+import dev.chrisbanes.haze.blur.materials.HazeMaterials
+import dev.chrisbanes.haze.glass.GlassStyle
+import dev.chrisbanes.haze.glass.hazeGlass
+import io.github.rabehx.securify.core.designsystem.backdrop.Backdrop
+import io.github.rabehx.securify.core.designsystem.backdrop.LocalBackdrop
+import io.github.rabehx.securify.core.designsystem.backdrop.LocalHazeState
+import io.github.rabehx.securify.core.designsystem.backdrop.currentBackdrop
 
-@OptIn(ExperimentalMaterial3Api::class)
+private val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+
+/** Modal bottom sheet with a drag handle and a centered [title]. */
 @Composable
 fun BottomSheet(
+    @StringRes title: Int,
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    sheetState: SheetState,
-    tonalElevation: Dp = BottomSheetDefaults.Elevation,
-    properties: ModalBottomSheetProperties = ModalBottomSheetDefaults.properties,
-    containerColor: Color = colorScheme.surface,
-    contentColor: Color = colorScheme.onSurface,
-    content: @Composable ColumnScope.() -> Unit
+    content: @Composable ColumnScope.() -> Unit,
 ) {
+    // The sheet itself stays transparent so the backdrop effect can show through.
+    val translucent = currentBackdrop != Backdrop.None
+
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         modifier = modifier,
-        sheetState = sheetState,
-        tonalElevation = tonalElevation,
-        properties = properties,
-        containerColor = containerColor,
-        contentColor = contentColor,
-        content = content
-    )
-}
-
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun DetectionBottomSheet(
-    sheetState: SheetState,
-    detections: List<String>,
-    onDismiss: () -> Unit,
-) {
-    BottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
+        shape = SheetShape,
+        containerColor = if (translucent) Color.Transparent else BottomSheetDefaults.ContainerColor,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        tonalElevation = if (translucent) 0.dp else BottomSheetDefaults.Elevation,
+        dragHandle = null,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .clip(SheetShape)
+                .then(sheetBackground()),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                SheetTitle("Detections")
-            }
+            BottomSheetDefaults.DragHandle()
+            SheetTitle(title)
+            content()
+        }
+    }
+}
 
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.heightIn(max = 400.dp)
-            ) {
-                items(detections) {
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = colorScheme.errorContainer.copy(alpha = 0.5f)
-                        ),
-                        shape = shapes.largeIncreased
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            Icon(
-                                imageVector = TablerIcons.Filled.AlertSquareRounded,
-                                contentDescription = null,
-                                tint = colorScheme.error,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Text(
-                                text = it,
-                                style = typography.bodyMediumEmphasized,
-                                color = colorScheme.onErrorContainer
-                            )
-                        }
-                    }
+@Composable
+private fun SheetTitle(@StringRes title: Int) {
+    Text(
+        text = stringResource(title),
+        style = MaterialTheme.typography.titleLargeEmphasized.copy(
+            shadow = Shadow(
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
+                blurRadius = 16f,
+            ),
+        ),
+        color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 28.dp),
+    )
+}
+
+@Composable
+private fun sheetBackground(): Modifier {
+    val hazeState = LocalHazeState.current
+        ?: return Modifier.background(BottomSheetDefaults.ContainerColor, SheetShape)
+    return when (LocalBackdrop.current) {
+        Backdrop.None -> Modifier.background(BottomSheetDefaults.ContainerColor, SheetShape)
+
+        Backdrop.Blur -> Modifier.hazeBlur(
+            input = HazeInput.Backdrop(hazeState),
+            style = HazeMaterials.thin(),
+        )
+
+        Backdrop.Glass -> {
+            val surface = MaterialTheme.colorScheme.surface
+            val tint = if (surface.luminance() < 0.5f) {
+                Color.Black.copy(alpha = 0.18f)
+            } else {
+                surface.copy(alpha = 0.14f)
+            }
+            val style = remember(surface, tint) {
+                GlassStyle.clear.then {
+                    backgroundColor(surface)
+                    tint(tint)
+                    shape(SheetShape)
                 }
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
+            Modifier.hazeGlass(input = HazeInput.Backdrop(hazeState), style = style)
         }
     }
 }

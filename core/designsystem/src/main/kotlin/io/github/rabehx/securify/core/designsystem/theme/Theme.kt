@@ -1,44 +1,44 @@
 package io.github.rabehx.securify.core.designsystem.theme
 
 import android.os.Build
-import androidx.annotation.RequiresApi
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialExpressiveTheme
-import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.ExperimentalTextApi
-import com.materialkolor.dynamiccolor.ColorSpec
-import com.materialkolor.rememberDynamicColorScheme
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.unit.LayoutDirection
+import com.materialkolor.DynamicMaterialExpressiveTheme
+import com.materialkolor.PaletteStyle
+import com.materialkolor.dynamiccolor.ColorSpec
 
-@RequiresApi(Build.VERSION_CODES.S)
-@OptIn(ExperimentalMaterial3ExpressiveApi::class, ExperimentalTextApi::class)
+fun isDynamicColorSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
 @Composable
 fun AppTheme(
-    useDynamicColor: Boolean,
     useDarkTheme: Boolean,
-    seedColor: Long,
-    useAmoledTheme: Boolean,
-    content: @Composable () -> Unit
+    useDynamicColor: Boolean = false,
+    seedColor: Long = 0xFF1F6F78,
+    useAmoledTheme: Boolean = false,
+    content: @Composable () -> Unit,
 ) {
-    val colorScheme = rememberDynamicColorScheme(
-        seedColor = if (useDynamicColor) colorResource(android.R.color.system_accent1_500) else Color(seedColor),
-        isDark = useDarkTheme,
-        isAmoled = useAmoledTheme,
-        specVersion = ColorSpec.SpecVersion.SPEC_2025,
-    ).let {
-        val adjustedScheme = if (useDarkTheme) it else it.copy(surfaceContainerHighest = colorScheme.surfaceContainerLow)
-        if (useAmoledTheme) adjustedScheme.copy(
-            surfaceContainer = Color.Black,
-        ) else adjustedScheme
+    // Arabic is the only right-to-left language the app ships.
+    val typography = appTypography(LocalLayoutDirection.current == LayoutDirection.Rtl)
+
+    val effectiveSeedColor = if (useDynamicColor && isDynamicColorSupported()) {
+        colorResource(android.R.color.system_accent1_500)
+    } else {
+        Color(seedColor)
     }
 
-    MaterialExpressiveTheme(
-        colorScheme = colorScheme,
+    DynamicMaterialExpressiveTheme(
+        seedColor = effectiveSeedColor,
+        isDark = useDarkTheme,
+        isAmoled = useAmoledTheme,
+        style = PaletteStyle.Expressive,
+        specVersion = ColorSpec.SpecVersion.SPEC_2025,
         motionScheme = MotionScheme.expressive(),
-        typography = Typography,
-        content = content
+        typography = typography,
+        animate = false,
+        content = { ProvideHazeThemeDefaults(content) },
     )
 }

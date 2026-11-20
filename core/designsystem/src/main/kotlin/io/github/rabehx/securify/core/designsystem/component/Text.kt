@@ -1,61 +1,63 @@
 package io.github.rabehx.securify.core.designsystem.component
 
-import androidx.compose.foundation.layout.Box
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MaterialTheme.colorScheme
-import androidx.compose.material3.MaterialTheme.typography
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun SectionTitle(subtitle: Int) = Text(
-    text = stringResource(subtitle),
-    style = typography.labelLargeEmphasized,
-    color = colorScheme.primary,
-    modifier = Modifier
-        .fillMaxWidth()
-        .padding(start = 16.dp, top = 16.dp, bottom = 12.dp)
-)
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun ToolbarTitle(
-    title: Int,
+internal fun ToolbarTitle(
+    @StringRes title: Int,
+    modifier: Modifier = Modifier,
 ) = Text(
     text = stringResource(title),
-    maxLines = 1,
+    style = MaterialTheme.typography.headlineLargeEmphasized,
+    maxLines = 2,
     overflow = TextOverflow.Ellipsis,
-    fontWeight = FontWeight.Bold,
-    color = LocalContentColor.current
+    modifier = modifier,
 )
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun SheetTitle(title: String) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = title,
-            style = typography.headlineSmallEmphasized,
-            modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp),
-            fontWeight = FontWeight.Bold,
-            color = colorScheme.onSurface
-        )
-    }
+fun SectionTitle(
+    @StringRes title: Int,
+    modifier: Modifier = Modifier,
+) = Text(
+    text = stringResource(title),
+    style = MaterialTheme.typography.titleSmallEmphasized,
+    color = MaterialTheme.colorScheme.primary,
+    modifier = modifier
+        .fillMaxWidth()
+        .padding(start = 16.dp, top = 24.dp, bottom = 8.dp),
+)
+
+/** Single-line text that shrinks (down to [minScale] of its size) instead of being cut off. */
+@Composable
+fun AdaptiveHeadline(
+    @StringRes text: Int,
+    style: TextStyle,
+    color: Color,
+    modifier: Modifier = Modifier,
+    minScale: Float = 0.6f,
+) {
+    BasicText(
+        text = stringResource(text),
+        modifier = modifier,
+        style = style.copy(color = color),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        autoSize = TextAutoSize.StepBased(
+            minFontSize = style.fontSize * minScale,
+            maxFontSize = style.fontSize,
+        ),
+    )
 }
