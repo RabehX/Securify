@@ -1,111 +1,123 @@
-import org.lsposed.lsparanoid.plugin.LSParanoidExtension
-import java.time.Instant
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
+import com.google.gms.googleservices.GoogleServicesPlugin.GoogleServicesPluginConfig
+import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 import java.util.Properties
-
-val localProperties = Properties().apply {
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use(::load)
-}
-
-val apiUrl = localProperties["api.url"] as? String
-    ?: System.getenv("API_URL")
-    ?: ""
-val cloudProjectNumber = (localProperties["cloud.projectNumber"] as? String)?.toLongOrNull()
-    ?: System.getenv("CLOUD_PROJECT_NUMBER")?.toLongOrNull()
-    ?: 0L
-val supportedAbis = listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
-val releaseKeystoreProperties = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
 
 plugins {
     alias(libs.plugins.self.application)
     alias(libs.plugins.self.compose)
-    alias(libs.plugins.lsp)
     alias(libs.plugins.self.hilt)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.gms)
+    alias(libs.plugins.firebase.crashlytics)
+    alias(libs.plugins.screenshot)
+    alias(libs.plugins.baselineprofile)
 }
 
-val keystoreProperties = Properties().apply {
-    val keystorePropertiesFile = rootProject.file("keystore.properties")
-    if (keystorePropertiesFile.exists()) {
-        keystorePropertiesFile.inputStream().use(::load)
-    }
-}
-val hasSigningConfig = releaseKeystoreProperties.all { key ->
-    !keystoreProperties.getProperty(key).isNullOrBlank()
-}
-
-extensions.configure<LSParanoidExtension>("lsparanoid") {
-    variantFilter = { variant -> variant.buildType == "release" }
+private fun Project.adMobSetting(key: String, envVar: String, fallback: String): String {
+    fun load(fileName: String): String? =
+        providers.fileContents(rootProject.layout.projectDirectory.file(fileName)).asText.orNull?.let { text ->
+            Properties().apply { load(text.reader()) }.getProperty(key)
+        }
+    return (providers.environmentVariable(envVar).orNull
+        ?: providers.gradleProperty(key).orNull
+        ?: load("admob.properties")
+        ?: load("local.properties"))
+        ?.takeIf { it.isNotBlank() }
+        ?: fallback
 }
 
 android {
     namespace = "io.github.rabehx.securify"
-
-    buildFeatures {
-        buildConfig = true
-    }
-
-    signingConfigs {
-        if (hasSigningConfig) {
-            create("release") {
-                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
-            }
-        }
-    }
+    experimentalProperties["android.experimental.enableScreenshotTest"] = true
+    // Used to extract symbol tables from Rei's native libraries for release crash reports.
+    ndkVersion = "30.0.14904198"
 
     defaultConfig {
         applicationId = "io.github.rabehx.securify"
-        versionCode = 10400
-        versionName = "1.4.0"
-        buildConfigField("long", "BUILD_TIME", "${Instant.now().epochSecond}L")
-        buildConfigField("String", "API_URL", "\"$apiUrl\"")
-        buildConfigField("long", "CLOUD_PROJECT_NUMBER", "${cloudProjectNumber}L")
+        versionCode = 20000
+        versionName = "2.0.0"
+    }
 
-        ndk {
-            abiFilters += supportedAbis
+    // The foss and play flavors themselves come from the self.application convention plugin.
+    productFlavors {
+        named("foss") {
+            configure<CrashlyticsExtension> { mappingFileUploadEnabled = false }
+        }
+        named("play") {
+            val adMobAppId = adMobSetting(
+                key = "admob.appId",
+                envVar = "ADMOB_APP_ID",
+                fallback = "ca-app-pub-3940256099942544~3347511713",
+            )
+            val appOpenUnitId = adMobSetting(
+                key = "admob.appOpenUnitId",
+                envVar = "ADMOB_APP_OPEN_UNIT_ID",
+                fallback = "ca-app-pub-3940256099942544/9257395921",
+            )
+            val nativeUnitId = adMobSetting(
+                key = "admob.nativeUnitId",
+                envVar = "ADMOB_NATIVE_UNIT_ID",
+                fallback = "ca-app-pub-3940256099942544/2247696110",
+            )
+            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"$appOpenUnitId\"")
+            buildConfigField("String", "NATIVE_AD_UNIT_ID", "\"$nativeUnitId\"")
+            manifestPlaceholders["ADMOB_APP_ID"] = adMobAppId
         }
     }
 
     buildTypes {
         release {
-            isDebuggable = false
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro",
-            )
-            if (hasSigningConfig) {
-                signingConfig = signingConfigs.getByName("release")
+            optimization {
+                enable = true
             }
-
-            ndk {
-                debugSymbolLevel = "SYMBOL_TABLE"
-            }
+            proguardFiles("proguard-rules.pro")
+            ndk.debugSymbolLevel = "SYMBOL_TABLE"
+        }
+        debug {
+            // Google's test app ID, so debug builds never request real ads.
+            manifestPlaceholders["ADMOB_APP_ID"] = "ca-app-pub-3940256099942544~3347511713"
         }
     }
 }
 
+// Foss builds have no google-services.json, and that is fine.
+configure<GoogleServicesPluginConfig> {
+    missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
+}
+
+baselineProfile {
+    // One profile for both flavors: their startup code is almost the same.
+    mergeIntoMain = true
+    // Put startup classes first in the dex file, so less of it is read at launch.
+    dexLayoutOptimization = true
+}
+
 dependencies {
-    implementation(project(":core:datastore"))
-    implementation(project(":core:designsystem"))
-    implementation(libs.bundles.compose)
-    implementation(libs.bundles.material3)
-    implementation(libs.bundles.adaptive)
-    implementation(libs.bundles.navigation)
+    implementation(projects.core.common)
+    implementation(projects.core.data)
+    implementation(projects.core.designsystem)
+    baselineProfile(projects.baselineprofile)
+
+    implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.bundles.androidx)
     implementation(libs.bundles.lifecycle)
-    implementation(libs.androidx.hilt)
-    implementation(libs.bundles.serialization)
-    implementation(libs.bundles.material)
-    implementation(libs.okhttp)
-    implementation(libs.rei)
+    implementation(libs.androidx.compose.activity)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.navigation3)
+    implementation(libs.androidx.navigation3)
+    // Installs the Baseline Profile on devices that don't get it from Google Play (e.g. F-Droid).
+    implementation(libs.androidx.profileinstaller)
+    implementation(libs.android.material)
     implementation(libs.tabler.icon)
-    implementation(libs.bundles.network)
-    implementation(libs.integrity)
-    implementation(libs.kotlinx.coroutines.play.services)
+
+    "playImplementation"(platform(libs.firebase.bom))
+    "playImplementation"(libs.bundles.ads)
+    "playImplementation"(libs.bundles.firebase)
+
     testImplementation(libs.bundles.testing)
+    "screenshotTestImplementation"(platform(libs.androidx.compose.bom))
+    "screenshotTestImplementation"(libs.screenshot.validation.api)
+    "screenshotTestImplementation"(libs.androidx.compose.ui.tooling)
 }

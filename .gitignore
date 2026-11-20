@@ -12,9 +12,14 @@ local.properties
 .idea/
 
 # Signing keys and release credentials
+.env
+.env.*
+*.secret
+*.secrets
 keystore.properties
 *.jks
 *.keystore
+*.bks
 *.p12
 *.pfx
 *.pem
@@ -26,6 +31,7 @@ keystore.properties
 keystore/
 upload-keystore.jks
 upload.keystore
+google_play_*.json
 
 # Play Store / private release artifacts
 *.apk

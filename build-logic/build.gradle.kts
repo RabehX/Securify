@@ -3,10 +3,10 @@ plugins {
 }
 
 dependencies {
-    compileOnly(libs.android.gradle)
-    compileOnly(libs.compose.gradle)
-    compileOnly(libs.kotlin.gradle)
-    compileOnly(libs.ksp.gradle)
+    implementation(libs.android.gradle)
+    implementation(libs.compose.gradle)
+    implementation(libs.kotlin.gradle)
+    implementation(libs.ksp.gradle)
 }
 
 gradlePlugin {
@@ -29,6 +29,16 @@ gradlePlugin {
         register("self.compose.library") {
             id = "self.compose.library"
             implementationClass = "ComposeLibraryConventionPlugin"
+        }
+
+        register("self.android.test") {
+            id = "self.android.test"
+            implementationClass = "AndroidTestConventionPlugin"
+        }
+
+        register("self.jvm.library") {
+            id = "self.jvm.library"
+            implementationClass = "JvmLibraryConventionPlugin"
         }
 
         register("self.hilt") {
