@@ -1,7 +1,6 @@
 package io.github.rabehx.securify.core.network
 
 import io.github.rabehx.securify.core.network.model.IntegrityResult
-import io.github.rabehx.securify.core.network.model.NetworkResult
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -57,12 +56,11 @@ class IntegrityResultTest {
 
         assertEquals("PLAY_RECOGNIZED", result.appVerdict)
         assertEquals("LICENSED", result.licensingVerdict)
-        assertEquals("LEVEL_1", result.activityLevel)
+        assertEquals("LEVEL_1", result.deviceIntegrity?.recentDeviceActivity?.deviceActivityLevel)
         assertEquals("NO_ISSUES", result.playProtectVerdict)
         assertTrue(result.meetsBasicIntegrity)
         assertTrue(result.meetsDeviceIntegrity)
         assertTrue(result.meetsStrongIntegrity)
-        assertFalse(result.meetsVirtualIntegrity)
         assertNotNull(result.accessRisk)
         assertEquals("NO_RISK", result.accessRisk?.otherAppsCapture)
     }
@@ -106,17 +104,6 @@ class IntegrityResultTest {
 
         assertEquals("Failed to decode integrity token", result.error)
         assertFalse(result.meetsBasicIntegrity)
-        assertNull(result.deviceVerdict)
-    }
-
-    @Test
-    fun networkResultStatesWorkCorrectly() {
-        val loading: NetworkResult<String> = NetworkResult.Loading
-        val success: NetworkResult<String> = NetworkResult.Success("test-data")
-        val error: NetworkResult<String> = NetworkResult.Error("Network failure")
-
-        assertTrue(loading is NetworkResult.Loading)
-        assertTrue(success is NetworkResult.Success && success.data == "test-data")
-        assertTrue(error is NetworkResult.Error && error.message == "Network failure")
+        assertNull(result.deviceIntegrity)
     }
 }

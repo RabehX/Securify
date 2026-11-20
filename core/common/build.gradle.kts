@@ -8,6 +8,5 @@ android {
 }
 
 dependencies {
-    implementation(libs.bundles.hilt)
-    implementation(libs.androidx.core.ktx)
+    implementation(libs.javaxInject)
 }

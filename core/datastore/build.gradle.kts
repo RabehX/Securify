@@ -9,11 +9,11 @@ android {
 }
 
 dependencies {
-    implementation(project(":core:common"))
+    api(projects.core.model)
+    implementation(projects.core.common)
     implementation(libs.androidx.datastore.core)
-    implementation(libs.bundles.serialization)
+    implementation(libs.kotlinx.serialization.protobuf)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.turbine)
 }

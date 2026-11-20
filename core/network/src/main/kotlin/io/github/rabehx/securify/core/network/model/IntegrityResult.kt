@@ -2,11 +2,9 @@ package io.github.rabehx.securify.core.network.model
 
 import kotlinx.serialization.Serializable
 
-/**
- * Server response from the integrity check endpoint.
- */
 @Serializable
 data class IntegrityResult(
+    val requestDetails: RequestDetails? = null,
     val deviceIntegrity: DeviceIntegrity? = null,
     val appIntegrity: AppIntegrity? = null,
     val accountDetails: AccountDetails? = null,
@@ -14,23 +12,17 @@ data class IntegrityResult(
     val appAccessRisk: AppAccessRisk? = null,
     val error: String? = null,
 ) {
-    val deviceVerdict: List<String>?
-        get() = deviceIntegrity?.deviceRecognitionVerdict
-
     val appVerdict: String?
         get() = appIntegrity?.appRecognitionVerdict
 
     val licensingVerdict: String?
         get() = accountDetails?.appLicensingVerdict
 
-    val activityLevel: String?
-        get() = deviceIntegrity?.recentDeviceActivity?.deviceActivityLevel
-
     val playProtectVerdict: String?
         get() = environmentDetails?.playProtectVerdict
 
     val accessRisk: AppAccessRisk?
-        get() = appAccessRisk ?: environmentDetails?.appAccessRisk
+        get() = environmentDetails?.appAccessRiskVerdict ?: environmentDetails?.appAccessRisk ?: appAccessRisk
 
     val meetsBasicIntegrity: Boolean
         get() = hasDeviceVerdict(MEETS_BASIC_INTEGRITY)
@@ -41,9 +33,6 @@ data class IntegrityResult(
     val meetsStrongIntegrity: Boolean
         get() = hasDeviceVerdict(MEETS_STRONG_INTEGRITY)
 
-    val meetsVirtualIntegrity: Boolean
-        get() = hasDeviceVerdict(MEETS_VIRTUAL_INTEGRITY)
-
     private fun hasDeviceVerdict(verdict: String): Boolean =
         deviceIntegrity?.deviceRecognitionVerdict.orEmpty().contains(verdict)
 
@@ -51,9 +40,15 @@ data class IntegrityResult(
         const val MEETS_BASIC_INTEGRITY = "MEETS_BASIC_INTEGRITY"
         const val MEETS_DEVICE_INTEGRITY = "MEETS_DEVICE_INTEGRITY"
         const val MEETS_STRONG_INTEGRITY = "MEETS_STRONG_INTEGRITY"
-        const val MEETS_VIRTUAL_INTEGRITY = "MEETS_VIRTUAL_INTEGRITY"
     }
 }
+
+@Serializable
+data class RequestDetails(
+    val requestPackageName: String? = null,
+    val timestampMillis: String? = null,
+    val requestHash: String? = null,
+)
 
 @Serializable
 data class AppIntegrity(
@@ -67,6 +62,12 @@ data class AppIntegrity(
 data class DeviceIntegrity(
     val deviceRecognitionVerdict: List<String>? = null,
     val recentDeviceActivity: RecentDeviceActivity? = null,
+    val deviceAttributes: DeviceAttributes? = null,
+)
+
+@Serializable
+data class DeviceAttributes(
+    val sdkVersion: Int? = null,
 )
 
 @Serializable
@@ -82,14 +83,13 @@ data class AccountDetails(
 @Serializable
 data class EnvironmentDetails(
     val playProtectVerdict: String? = null,
+    val appAccessRiskVerdict: AppAccessRisk? = null,
     val appAccessRisk: AppAccessRisk? = null,
 )
 
-/**
- * Modern Play Integrity verdict detecting screen capture, overlays, or remote device controlling.
- */
 @Serializable
 data class AppAccessRisk(
+    val appsDetected: List<String>? = null,
     val otherAppsCapture: String? = null,
     val otherAppsOverlays: String? = null,
     val otherAppsControlling: String? = null,

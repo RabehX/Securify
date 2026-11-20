@@ -9,10 +9,9 @@ android {
 }
 
 dependencies {
-    api(libs.bundles.network)
-    api(libs.bundles.serialization)
-    api(libs.okhttp)
+    implementation(libs.bundles.network)
+    implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
 }
-
