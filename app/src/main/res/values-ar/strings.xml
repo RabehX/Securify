@@ -1,131 +1,172 @@
 <resources>
     <!-- الرئيسية -->
     <string name="overview">نظرة عامة</string>
-    <string name="version">الإصدار: %1$s (الرمز %2$d)</string>
     <string name="detections">عمليات الكشف</string>
-    <string name="play_integrity">سلامة الجهاز</string>
-
-    <!-- الرئيسية / معلومات الجهاز -->
-    <string name="kernel_version">إصدار النواة</string>
-    <string name="device_name">اسم الجهاز</string>
-    <string name="system_abi">معمارية النظام (ABI)</string>
-    <string name="system_version">إصدار النظام</string>
-    <string name="security_patch_level">مستوى تصحيح الأمان</string>
-    <string name="fingerprint">بصمة النظام</string>
+    <string name="play_integrity">سلامة Play</string>
+    <string name="play_integrity_desc">تقييم الجهاز، اعتماد التطبيق، الترخيص</string>
 
     <!-- الإعدادات -->
     <string name="settings">الإعدادات</string>
     <string name="settings_general">عام</string>
     <string name="settings_appearance">المظهر</string>
-    <string name="settings_legalities">الشؤون القانونية</string>
+    <string name="settings_google">Google</string>
+    <string name="settings_legal">الشؤون القانونية</string>
+    <string name="settings_ads">الإعلانات</string>
     <string name="settings_about">حول</string>
 
     <!-- الإعدادات - عام -->
-    <string name="battery_configuration">تحسين البطارية</string>
-    <string name="battery_configuration_desc">تجاهل تحسين البطارية للحصول على أداء أفضل.</string>
     <string name="language">اللغة</string>
-    <string name="export_logcat">تصدير Logcat</string>
-    <string name="export_logcat_desc">حفظ مخرجات Logcat التفصيلية كملف نصي لأغراض التصحيح أو المشاركة.</string>
-    <string name="export_logcat_directory">مجلد التصدير</string>
-    <string name="export_logcat_directory_desc">اختر مكان حفظ ملفات Logcat المصدّرة.</string>
 
     <!-- الإعدادات - المظهر -->
     <string name="dynamic_color">الألوان الديناميكية</string>
-    <string name="dynamic_color_desc">تطبيق لون الخلفية على سمة التطبيق</string>
+    <string name="dynamic_color_desc">مطابقة ألوان التطبيق مع خلفية الشاشة</string>
     <string name="amoled_theme">سمة AMOLED</string>
-    <string name="amoled_theme_desc">تطبيق الأسود الكامل عند تفعيل الوضع الداكن</string>
+    <string name="amoled_theme_desc">استخدام الأسود التام في الوضع الداكن</string>
+    <string name="backdrop_effect">مؤثرات الخلفية</string>
+    <string name="backdrop_effect_none">صلب</string>
+    <string name="backdrop_effect_none_desc">أسطح معتمة بأقل استهلاك للرسوميات</string>
+    <string name="backdrop_effect_blur">تمويه ضبابي</string>
+    <string name="backdrop_effect_blur_desc">تمويه ضبابي شفاف للخلفية</string>
+    <string name="backdrop_effect_glass">زجاج سائل</string>
+    <string name="backdrop_effect_glass_desc">تأثير زجاجي شفاف</string>
     <string name="theme">السمة</string>
     <string name="theme_color">لون السمة</string>
-    <string name="select_theme_color">اختر لون السمة</string>
-    <string name="theme_color_mocha_mousse">موكا موس</string>
-    <string name="theme_color_peach_fuzz">بيتش فَز</string>
-    <string name="theme_color_viva_magenta">فيفا ماجينتا</string>
-    <string name="theme_color_very_peri">فيري بيري</string>
-    <string name="theme_color_ultimate_gray">ألتميت غراي</string>
-    <string name="theme_color_illuminating">إلومينيتينغ</string>
-    <string name="theme_color_classic_blue">كلاسيك بلو</string>
-    <string name="theme_color_living_coral">ليفينغ كورال</string>
-    <string name="system_default">افتراضي النظام</string>
+    <string name="theme_color_transformative_teal">فيروزي التحوّل</string>
+    <string name="theme_color_electric_fuchsia">فوشيا كهربائي</string>
+    <string name="theme_color_blue_aura">هالة زرقاء</string>
+    <string name="theme_color_amber_haze">ضباب كهرماني</string>
+    <string name="theme_color_jelly_mint">نعناع جيلي</string>
+    <string name="theme_color_fresh_purple">بنفسجي منعش</string>
+    <string name="theme_color_green_glow">توهّج أخضر</string>
+    <string name="theme_color_cocoa_powder">مسحوق الكاكاو</string>
+    <string name="system_default">تلقائي (حسب النظام)</string>
     <string name="light">فاتح</string>
     <string name="dark">داكن</string>
 
+    <!-- الإعدادات - Google -->
+    <string name="crashlytics">Crashlytics</string>
+    <string name="crashlytics_desc">إرسال تقارير الأعطال للمساعدة في إصلاح الأخطاء</string>
+    <string name="analytics">التحليلات</string>
+    <string name="analytics_desc">إرسال بيانات استخدام مجهولة</string>
+
     <!-- الإعدادات - الشؤون القانونية -->
-    <string name="disclaimer">إخلاء المسؤولية</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="terms_of_service">شروط الاستخدام</string>
+    <string name="failed_to_load_document">تعذّر تحميل المستند</string>
+    <string name="ad_privacy_options">خيارات خصوصية الإعلانات</string>
+    <string name="ad_privacy_options_desc">إدارة تخصيص الإعلانات والموافقة</string>
 
     <!-- الإعدادات - حول -->
-    <string name="support">الدعم</string>
     <string name="github">GitHub</string>
-    <string name="telegram">Telegram</string>
-    <string name="device_recognition_verdict">نتيجة التعرف على الجهاز</string>
+    <string name="telegram">تيليجرام</string>
 
     <!-- سلامة Play -->
-    <string name="app_recognition_verdict">نتيجة التعرف على التطبيق</string>
-    <string name="package_name">اسم الحزمة</string>
-    <string name="device_activity_level">مستوى نشاط الجهاز</string>
-    <string name="app_licensing_verdict">نتيجة ترخيص التطبيق</string>
-    <string name="certificate_sha256">شهادة SHA256</string>
-
-    <string name="threats_found">تم العثور على تهديدات</string>
-    <string name="all_clear">لا توجد تهديدات</string>
-    <string name="tap_to_view">اضغط للعرض</string>
-    <string name="back">رجوع</string>
-
-    <!-- سلامة Play -->
+    <string name="device_recognition_verdict">تقييم سلامة الجهاز</string>
+    <string name="app_recognition_verdict">تقييم سلامة التطبيق</string>
+    <string name="app_licensing_verdict">تقييم ترخيص التطبيق</string>
+    <string name="certificate_sha256">بصمة شهادة SHA-256</string>
+    <string name="play_protect_title">حماية Google Play</string>
+    <string name="play_protect_clean">لم يتم اكتشاف أي تطبيقات ضارة</string>
+    <string name="play_protect_no_data">لم يُجرَ فحص لحماية Play بعد</string>
+    <string name="play_protect_possible_risk">حماية Google Play متوقفة</string>
+    <string name="play_protect_warning">تم اكتشاف تطبيقات قد تكون ضارة</string>
+    <string name="play_protect_dangerous">تم اكتشاف برمجيات خبيثة خطيرة</string>
+    <string name="app_access_risk_title">مخاطر وصول التطبيقات</string>
+    <string name="app_access_risk_clean">لم يتم اكتشاف التقاط للشاشة أو نوافذ منبثقة</string>
+    <string name="integrity_verdict_licensed">مرخص</string>
+    <string name="integrity_verdict_unlicensed">غير مرخص</string>
+    <string name="integrity_verdict_play_recognized">معتمد من Google Play</string>
+    <string name="integrity_verdict_unrecognized">نسخة غير معتمدة</string>
+    <string name="integrity_verdict_unevaluated">غير مُقيَّم</string>
     <string name="integrity_requesting">جارٍ الطلب…</string>
-    <string name="integrity_run">تشغيل فحص سلامة Play</string>
+    <string name="integrity_run">فحص الجهاز</string>
     <string name="integrity_basic">السلامة الأساسية</string>
     <string name="integrity_device">سلامة الجهاز</string>
     <string name="integrity_strong">السلامة القوية</string>
-    <string name="integrity_passed">نجح</string>
     <string name="integrity_failed">فشل</string>
-    <string name="integrity_error">فشل فحص السلامة</string>
     <string name="integrity_retry">إعادة المحاولة</string>
-    <string name="integrity_dismiss">إغلاق</string>
 
-    <!-- أسماء رموز أخطاء السلامة -->
-    <string name="integrity_code_no_error">لا يوجد خطأ</string>
+    <!-- رموز أخطاء السلامة -->
     <string name="integrity_code_api_not_available">الواجهة غير متاحة</string>
     <string name="integrity_code_play_store_not_found">متجر Play غير موجود</string>
     <string name="integrity_code_network_error">خطأ في الشبكة</string>
-    <string name="integrity_code_account_not_found">حساب Play غير موجود</string>
     <string name="integrity_code_app_not_installed">التطبيق غير مثبت</string>
     <string name="integrity_code_play_services_not_found">خدمات Play غير موجودة</string>
     <string name="integrity_code_uid_mismatch">عدم تطابق معرّف التطبيق</string>
     <string name="integrity_code_too_many_requests">طلبات كثيرة جدًا</string>
     <string name="integrity_code_cannot_bind">تعذّر الربط بالخدمة</string>
-    <string name="integrity_code_nonce_too_short">قيمة Nonce قصيرة جدًا</string>
-    <string name="integrity_code_nonce_too_long">قيمة Nonce طويلة جدًا</string>
     <string name="integrity_code_server_unavailable">خادم Google غير متاح</string>
-    <string name="integrity_code_nonce_not_base64">قيمة Nonce ليست بصيغة Base64</string>
-    <string name="integrity_code_play_store_outdated">إصدار متجر Play قديم</string>
-    <string name="integrity_code_play_services_outdated">إصدار خدمات Play قديم</string>
-    <string name="integrity_code_cloud_project_invalid">رقم مشروع Cloud غير صالح</string>
+    <string name="integrity_code_play_store_outdated">متجر Play قديم</string>
+    <string name="integrity_code_play_services_outdated">خدمات Play قديمة</string>
+    <string name="integrity_code_cloud_project_invalid">مشروع Google Cloud غير صالح</string>
+    <string name="integrity_code_request_hash_too_long">تجزئة الطلب طويلة جدًا</string>
     <string name="integrity_code_client_transient">خطأ مؤقت في العميل</string>
+    <string name="integrity_code_token_provider_invalid">انتهت صلاحية الجلسة</string>
     <string name="integrity_code_internal_error">خطأ داخلي</string>
     <string name="integrity_code_unknown">خطأ غير معروف</string>
 
-    <!-- رسائل مساعدة أخطاء السلامة -->
+    <!-- رسائل أخطاء السلامة -->
     <string name="integrity_error_prefix">فشل فحص سلامة Play: %1$s (%2$d). %3$s</string>
     <string name="integrity_error_prefix_short">فشل فحص سلامة Play: %1$s (%2$d)</string>
     <string name="integrity_error_generic">فشل فحص سلامة Play: %1$s</string>
-    <string name="integrity_help_api_not_available">واجهة سلامة Play غير متوفرة على هذا الجهاز أو إصدار المتجر.</string>
-    <string name="integrity_help_play_store_not_found">قم بتثبيت أو تفعيل متجر Google Play الرسمي.</string>
+    <string name="integrity_help_api_not_available">سلامة Play غير مدعومة على هذا الجهاز.</string>
+    <string name="integrity_help_play_store_not_found">ثبّت أو فعّل متجر Google Play.</string>
     <string name="integrity_help_network_error">تحقق من اتصال الشبكة وأعد المحاولة.</string>
-    <string name="integrity_help_account_not_found">سجّل الدخول إلى متجر Play وأعد المحاولة.</string>
-    <string name="integrity_help_app_not_installed">ثبّت التطبيق عبر Google Play للحصول على دعم كامل للتحقق.</string>
-    <string name="integrity_help_play_services_not_found">قم بتثبيت أو تفعيل خدمات Google Play.</string>
-    <string name="integrity_help_uid_mismatch">معرّف التطبيق (UID) لا يتطابق مع الحزمة المثبتة عبر Play.</string>
-    <string name="integrity_help_too_many_requests">تم إرسال طلبات كثيرة جدًا. أعد المحاولة لاحقًا.</string>
-    <string name="integrity_help_cannot_bind">قم بتحديث متجر Google Play وأعد المحاولة.</string>
-    <string name="integrity_help_nonce_too_short">قيمة nonce قصيرة جدًا.</string>
-    <string name="integrity_help_nonce_too_long">قيمة nonce طويلة جدًا.</string>
-    <string name="integrity_help_server_unavailable">خوادم Google غير متاحة مؤقتًا. أعد المحاولة لاحقًا.</string>
-    <string name="integrity_help_nonce_not_base64">قيمة nonce غير مقبولة من سلامة Play.</string>
-    <string name="integrity_help_play_store_outdated">قم بتحديث متجر Google Play.</string>
-    <string name="integrity_help_play_services_outdated">قم بتحديث خدمات Google Play.</string>
-    <string name="integrity_help_cloud_project_invalid">استخدم مشروع Google Cloud المرتبط بـ Play Console، أو احذف رقم المشروع للتطبيقات الموزعة عبر Play.</string>
-    <string name="integrity_help_client_transient">خطأ مؤقت في العميل. أعد المحاولة لاحقًا.</string>
-    <string name="integrity_help_internal_error">خطأ داخلي في سلامة Play. أعد المحاولة لاحقًا.</string>
+    <string name="integrity_help_app_not_installed">ثبّت التطبيق من Google Play.</string>
+    <string name="integrity_help_play_services_not_found">ثبّت أو فعّل خدمات Google Play.</string>
+    <string name="integrity_help_uid_mismatch">معرّف التطبيق لا يطابق النسخة المثبتة من Play.</string>
+    <string name="integrity_help_too_many_requests">طلبات كثيرة جدًا. أعد المحاولة لاحقًا.</string>
+    <string name="integrity_help_cannot_bind">حدّث متجر Google Play وأعد المحاولة.</string>
+    <string name="integrity_help_server_unavailable">خوادم Google غير متاحة مؤقتًا.</string>
+    <string name="integrity_help_play_store_outdated">حدّث متجر Google Play.</string>
+    <string name="integrity_help_play_services_outdated">حدّث خدمات Google Play.</string>
+    <string name="integrity_help_cloud_project_invalid">رقم مشروع Google Cloud غير صالح أو غير مرتبط.</string>
+    <string name="integrity_help_request_hash_too_long">تجزئة الطلب تتجاوز حد 500 حرف.</string>
+    <string name="integrity_help_client_transient">خطأ مؤقت. أعد المحاولة.</string>
+    <string name="integrity_help_token_provider_invalid">انتهت صلاحية الجلسة. أعد المحاولة.</string>
+    <string name="integrity_help_internal_error">خطأ داخلي في سلامة Play. أعد المحاولة.</string>
+    <string name="integrity_error_cloud_project_unconfigured">فحص سلامة Play غير مُهيّأ في هذا الإصدار.</string>
+    <string name="integrity_error_api_url_unconfigured">عنوان خادم التحقق غير مُهيّأ في هذا الإصدار.</string>
+    <string name="integrity_error_insecure_url">يجب أن يستخدم عنوان خادم التحقق بروتوكول HTTPS.</string>
+    <string name="integrity_error_empty_response">أرجع خادم التحقق استجابة فارغة.</string>
+    <string name="integrity_error_verification_mismatch">استجابة التحقق لا تطابق هذا الطلب.</string>
+    <string name="integrity_error_http_failed">فشل التحقق (%1$d): %2$s</string>
+
+    <!-- حالة النظرة العامة -->
+    <string name="status_checking">جارٍ الفحص…</string>
+    <string name="status_check_failed">فشل الفحص</string>
+    <string name="status_ready_to_scan">جاهز للفحص</string>
+    <string name="status_scanning">جارٍ فحص الجهاز…</string>
+    <string name="status_fully_protected">محمي بالكامل</string>
+    <string name="status_device_protected">الجهاز محمي</string>
+    <string name="status_basic_protection">حماية أساسية</string>
+    <string name="status_not_protected">غير محمي</string>
+    <string name="status_threats_detected">تم اكتشاف تهديدات</string>
+
+    <!-- نطاقات الكشف -->
+    <string name="domain_root">الروت والنواة</string>
+    <string name="domain_root_desc">KernelSU، Magisk، APatch، SUSFS</string>
+    <string name="domain_injection">الذاكرة والحقن البرمجي</string>
+    <string name="domain_injection_desc">خطافات مباشرة، GOT/PLT، Zygote</string>
+    <string name="domain_framework">أطر التعديل والاعتراض</string>
+    <string name="domain_framework_desc">Zygisk، LSPosed، أدوات Frida</string>
+    <string name="domain_emulator">كشف المحاكيات</string>
+    <string name="domain_emulator_desc">QEMU، مصائد Hypervisor، بطاقة رسوميات وهمية</string>
+    <string name="domain_integrity">سلامة النظام</string>
+    <string name="domain_integrity_desc">Seccomp، مصحح الأخطاء، SELinux، Widevine</string>
+    <plurals name="threats_detected">
+        <item quantity="zero">لم يتم اكتشاف أي تهديد</item>
+        <item quantity="one">تم اكتشاف تهديد واحد</item>
+        <item quantity="two">تم اكتشاف تهديدين</item>
+        <item quantity="few">تم اكتشاف %1$d تهديدات</item>
+        <item quantity="many">تم اكتشاف %1$d تهديدًا</item>
+        <item quantity="other">تم اكتشاف %1$d تهديد</item>
+    </plurals>
+    <string name="no_threats_detected">لم يتم اكتشاف أي تهديدات.</string>
+
+    <!-- عام -->
+    <string name="all_clear">لا توجد تهديدات</string>
+    <string name="back">رجوع</string>
+    <string name="none">لا يوجد</string>
+    <string name="unknown">غير معروف</string>
 </resources>

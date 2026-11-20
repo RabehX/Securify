@@ -1,131 +1,168 @@
 <resources>
     <!-- Home -->
     <string name="overview">Overview</string>
-    <string name="version">Version: %1$s (code %2$d)</string>
     <string name="detections">Detections</string>
-    <string name="play_integrity">Integrity</string>
-
-    <!-- Home / Device Info -->
-    <string name="kernel_version">Kernel Version</string>
-    <string name="device_name">Device Name</string>
-    <string name="system_abi">System ABI</string>
-    <string name="system_version">System version</string>
-    <string name="security_patch_level">Security Patch Level</string>
-    <string name="fingerprint">Fingerprint</string>
+    <string name="play_integrity">Play Integrity</string>
+    <string name="play_integrity_desc">Device verdict, app recognition, licensing</string>
 
     <!-- Settings -->
     <string name="settings">Settings</string>
     <string name="settings_general">General</string>
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_legalities">Legalities</string>
+    <string name="settings_google">Google</string>
+    <string name="settings_legal">Legal</string>
+    <string name="settings_ads">Ads</string>
     <string name="settings_about">About</string>
 
     <!-- Settings - General -->
-    <string name="battery_configuration">Battery Optimization</string>
-    <string name="battery_configuration_desc">Ignore battery optimization for better performance.</string>
     <string name="language">Language</string>
-    <string name="export_logcat">Export Logcat</string>
-    <string name="export_logcat_desc">Save detailed logcat output as a text file for debugging or sharing.</string>
-    <string name="export_logcat_directory">Export Directory</string>
-    <string name="export_logcat_directory_desc">Choose where to save logcat exports.</string>
 
     <!-- Settings - Appearance -->
     <string name="dynamic_color">Dynamic Color</string>
-    <string name="dynamic_color_desc">Apply wallpaper color to the app theme</string>
+    <string name="dynamic_color_desc">Match the app theme to your wallpaper</string>
     <string name="amoled_theme">AMOLED Theme</string>
-    <string name="amoled_theme_desc">Apply pure black when dark mode is active</string>
+    <string name="amoled_theme_desc">Use pure black in dark mode</string>
+    <string name="backdrop_effect">Backdrop Effect</string>
+    <string name="backdrop_effect_none">Solid</string>
+    <string name="backdrop_effect_none_desc">Opaque surfaces, lowest GPU usage</string>
+    <string name="backdrop_effect_blur">Frosted Blur</string>
+    <string name="backdrop_effect_blur_desc">Translucent frosted background blur</string>
+    <string name="backdrop_effect_glass">Liquid Glass</string>
+    <string name="backdrop_effect_glass_desc">Translucent glass refraction effect</string>
     <string name="theme">Theme</string>
     <string name="theme_color">Theme Color</string>
-    <string name="select_theme_color">Select Theme Color</string>
-    <string name="theme_color_mocha_mousse">Mocha Mousse</string>
-    <string name="theme_color_peach_fuzz">Peach Fuzz</string>
-    <string name="theme_color_viva_magenta">Viva Magenta</string>
-    <string name="theme_color_very_peri">Very Peri</string>
-    <string name="theme_color_ultimate_gray">Ultimate Gray</string>
-    <string name="theme_color_illuminating">Illuminating</string>
-    <string name="theme_color_classic_blue">Classic Blue</string>
-    <string name="theme_color_living_coral">Living Coral</string>
+    <string name="theme_color_transformative_teal">Transformative Teal</string>
+    <string name="theme_color_electric_fuchsia">Electric Fuchsia</string>
+    <string name="theme_color_blue_aura">Blue Aura</string>
+    <string name="theme_color_amber_haze">Amber Haze</string>
+    <string name="theme_color_jelly_mint">Jelly Mint</string>
+    <string name="theme_color_fresh_purple">Fresh Purple</string>
+    <string name="theme_color_green_glow">Green Glow</string>
+    <string name="theme_color_cocoa_powder">Cocoa Powder</string>
     <string name="system_default">System Default</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>
 
-    <!-- Settings - Legalities -->
-    <string name="disclaimer">Disclaimer</string>
+    <!-- Settings - Google -->
+    <string name="crashlytics">Crashlytics</string>
+    <string name="crashlytics_desc">Send crash reports to help fix bugs</string>
+    <string name="analytics">Analytics</string>
+    <string name="analytics_desc">Send anonymous usage data</string>
+
+    <!-- Settings - Legal -->
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_of_service">Terms of Service</string>
+    <string name="failed_to_load_document">Failed to load document</string>
+    <string name="ad_privacy_options">Ad Privacy Options</string>
+    <string name="ad_privacy_options_desc">Manage ad personalization and consent</string>
 
     <!-- Settings - About -->
-    <string name="support">Support</string>
     <string name="github">GitHub</string>
     <string name="telegram">Telegram</string>
-    <string name="device_recognition_verdict">Device recognition verdict</string>
 
     <!-- Play Integrity -->
+    <string name="device_recognition_verdict">Device Recognition Verdict</string>
     <string name="app_recognition_verdict">App Recognition Verdict</string>
-    <string name="package_name">Package Name</string>
-    <string name="device_activity_level">Device Activity Level</string>
     <string name="app_licensing_verdict">App Licensing Verdict</string>
-    <string name="certificate_sha256">Certificate SHA256</string>
-
-    <string name="threats_found">Threats Found</string>
-    <string name="all_clear">All Clear</string>
-    <string name="tap_to_view">Tap to view</string>
-    <string name="back">Back</string>
-
-    <!-- Integrity -->
+    <string name="certificate_sha256">Certificate SHA-256</string>
+    <string name="play_protect_title">Google Play Protect</string>
+    <string name="play_protect_clean">No harmful apps detected</string>
+    <string name="play_protect_no_data">No Play Protect scan yet</string>
+    <string name="play_protect_possible_risk">Google Play Protect is turned off</string>
+    <string name="play_protect_warning">Potentially harmful apps detected</string>
+    <string name="play_protect_dangerous">Dangerous malware detected</string>
+    <string name="app_access_risk_title">App Access Risk</string>
+    <string name="app_access_risk_clean">No screen capture or overlays detected</string>
+    <string name="integrity_verdict_licensed">Licensed</string>
+    <string name="integrity_verdict_unlicensed">Unlicensed</string>
+    <string name="integrity_verdict_play_recognized">Play Recognized</string>
+    <string name="integrity_verdict_unrecognized">Unrecognized Version</string>
+    <string name="integrity_verdict_unevaluated">Unevaluated</string>
     <string name="integrity_requesting">Requesting…</string>
-    <string name="integrity_run">Run Play Integrity Request</string>
+    <string name="integrity_run">Scan Device</string>
     <string name="integrity_basic">Basic Integrity</string>
     <string name="integrity_device">Device Integrity</string>
     <string name="integrity_strong">Strong Integrity</string>
-    <string name="integrity_passed">Passed</string>
     <string name="integrity_failed">Failed</string>
-    <string name="integrity_error">Integrity check failed</string>
     <string name="integrity_retry">Retry</string>
-    <string name="integrity_dismiss">Dismiss</string>
 
-    <!-- Integrity Error Code Names -->
-    <string name="integrity_code_no_error">No Error</string>
+    <!-- Play Integrity Error Codes -->
     <string name="integrity_code_api_not_available">API Not Available</string>
     <string name="integrity_code_play_store_not_found">Play Store Not Found</string>
     <string name="integrity_code_network_error">Network Error</string>
-    <string name="integrity_code_account_not_found">Play Store Account Not Found</string>
     <string name="integrity_code_app_not_installed">App Not Installed</string>
     <string name="integrity_code_play_services_not_found">Play Services Not Found</string>
     <string name="integrity_code_uid_mismatch">App UID Mismatch</string>
     <string name="integrity_code_too_many_requests">Too Many Requests</string>
     <string name="integrity_code_cannot_bind">Cannot Bind to Service</string>
-    <string name="integrity_code_nonce_too_short">Nonce Too Short</string>
-    <string name="integrity_code_nonce_too_long">Nonce Too Long</string>
     <string name="integrity_code_server_unavailable">Google Server Unavailable</string>
-    <string name="integrity_code_nonce_not_base64">Nonce Is Not Base64</string>
-    <string name="integrity_code_play_store_outdated">Play Store Version Outdated</string>
-    <string name="integrity_code_play_services_outdated">Play Services Version Outdated</string>
-    <string name="integrity_code_cloud_project_invalid">Cloud Project Number Invalid</string>
-    <string name="integrity_code_client_transient">Client Transient Error</string>
+    <string name="integrity_code_play_store_outdated">Play Store Outdated</string>
+    <string name="integrity_code_play_services_outdated">Play Services Outdated</string>
+    <string name="integrity_code_cloud_project_invalid">Invalid Cloud Project</string>
+    <string name="integrity_code_request_hash_too_long">Request Hash Too Long</string>
+    <string name="integrity_code_client_transient">Temporary Client Error</string>
+    <string name="integrity_code_token_provider_invalid">Token Provider Expired</string>
     <string name="integrity_code_internal_error">Internal Error</string>
     <string name="integrity_code_unknown">Unknown Error</string>
 
-    <!-- Integrity Error Help Messages -->
+    <!-- Play Integrity Error Messages -->
     <string name="integrity_error_prefix">Play Integrity failed: %1$s (%2$d). %3$s</string>
     <string name="integrity_error_prefix_short">Play Integrity failed: %1$s (%2$d)</string>
     <string name="integrity_error_generic">Play Integrity failed: %1$s</string>
-    <string name="integrity_help_api_not_available">Play Integrity API is not available on this device or Play Store build.</string>
-    <string name="integrity_help_play_store_not_found">Install or enable the official Google Play Store.</string>
-    <string name="integrity_help_network_error">Check the network connection and retry.</string>
-    <string name="integrity_help_account_not_found">Sign in to the Play Store and retry.</string>
-    <string name="integrity_help_app_not_installed">Install the app through Google Play for full verdict support.</string>
+    <string name="integrity_help_api_not_available">Play Integrity is not supported on this device.</string>
+    <string name="integrity_help_play_store_not_found">Install or enable Google Play Store.</string>
+    <string name="integrity_help_network_error">Check your network connection and retry.</string>
+    <string name="integrity_help_app_not_installed">Install the app from Google Play.</string>
     <string name="integrity_help_play_services_not_found">Install or enable Google Play services.</string>
-    <string name="integrity_help_uid_mismatch">The calling app UID does not match the package installed by Play.</string>
-    <string name="integrity_help_too_many_requests">Too many requests were made. Retry later.</string>
-    <string name="integrity_help_cannot_bind">Update the Google Play Store and retry.</string>
-    <string name="integrity_help_nonce_too_short">The nonce is too short.</string>
-    <string name="integrity_help_nonce_too_long">The nonce is too long.</string>
-    <string name="integrity_help_server_unavailable">Google servers are temporarily unavailable. Retry later.</string>
-    <string name="integrity_help_nonce_not_base64">The nonce is not accepted by Play Integrity.</string>
-    <string name="integrity_help_play_store_outdated">Update the Google Play Store.</string>
+    <string name="integrity_help_uid_mismatch">App UID does not match the Play Store installation.</string>
+    <string name="integrity_help_too_many_requests">Too many requests. Try again later.</string>
+    <string name="integrity_help_cannot_bind">Update Google Play Store and retry.</string>
+    <string name="integrity_help_server_unavailable">Google servers are temporarily unavailable.</string>
+    <string name="integrity_help_play_store_outdated">Update Google Play Store.</string>
     <string name="integrity_help_play_services_outdated">Update Google Play services.</string>
-    <string name="integrity_help_cloud_project_invalid">Use the Google Cloud project linked in Play Console, or omit the cloud project number for Play-distributed apps.</string>
-    <string name="integrity_help_client_transient">Temporary client error. Retry later.</string>
-    <string name="integrity_help_internal_error">Internal Play Integrity error. Retry later.</string>
+    <string name="integrity_help_cloud_project_invalid">Google Cloud project number is invalid or unlinked.</string>
+    <string name="integrity_help_request_hash_too_long">Request hash exceeds the 500-character limit.</string>
+    <string name="integrity_help_client_transient">Temporary error. Try again.</string>
+    <string name="integrity_help_token_provider_invalid">Session expired. Try again.</string>
+    <string name="integrity_help_internal_error">Internal Play Integrity error. Try again.</string>
+    <string name="integrity_error_cloud_project_unconfigured">Play Integrity is not configured in this build.</string>
+    <string name="integrity_error_api_url_unconfigured">Verification server URL is not configured in this build.</string>
+    <string name="integrity_error_insecure_url">Verification server URL must use HTTPS.</string>
+    <string name="integrity_error_empty_response">Verification server returned an empty response.</string>
+    <string name="integrity_error_verification_mismatch">Verification response did not match this request.</string>
+    <string name="integrity_error_http_failed">Verification failed (%1$d): %2$s</string>
+
+    <!-- Overview Status -->
+    <string name="status_checking">Checking…</string>
+    <string name="status_check_failed">Check Failed</string>
+    <string name="status_ready_to_scan">Ready to Scan</string>
+    <string name="status_scanning">Scanning Device…</string>
+    <string name="status_fully_protected">Fully Protected</string>
+    <string name="status_device_protected">Device Protected</string>
+    <string name="status_basic_protection">Basic Protection</string>
+    <string name="status_not_protected">Not Protected</string>
+    <string name="status_threats_detected">Threats Detected</string>
+
+    <!-- Detection Domains -->
+    <string name="domain_root">Root &amp; Kernel</string>
+    <string name="domain_root_desc">KernelSU, Magisk, APatch, SUSFS</string>
+    <string name="domain_injection">Memory &amp; Injection</string>
+    <string name="domain_injection_desc">Inline hooks, GOT/PLT, Zygote</string>
+    <string name="domain_framework">Hooking Frameworks</string>
+    <string name="domain_framework_desc">Zygisk, LSPosed, Frida artifacts</string>
+    <string name="domain_emulator">Emulator Detection</string>
+    <string name="domain_emulator_desc">QEMU, hypervisor traps, virtual GPU</string>
+    <string name="domain_integrity">System Integrity</string>
+    <string name="domain_integrity_desc">Seccomp, debugger, SELinux, Widevine</string>
+    <plurals name="threats_detected">
+        <item quantity="one">%1$d threat detected</item>
+        <item quantity="other">%1$d threats detected</item>
+    </plurals>
+    <string name="no_threats_detected">No threats detected.</string>
+
+    <!-- Common -->
+    <string name="all_clear">All Clear</string>
+    <string name="back">Back</string>
+    <string name="none">None</string>
+    <string name="unknown">Unknown</string>
 </resources>

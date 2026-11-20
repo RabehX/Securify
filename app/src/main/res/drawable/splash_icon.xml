@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Splash icon: the launcher shield twists into a Material 3 "cookie", turns like a loading
+    indicator, then twists back into the shield. The lens shrinks away while the shapes morph,
+    since it has no counterpart in the cookie. 1200 ms in all.
+-->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="108dp"
+            android:height="108dp"
+            android:viewportWidth="108"
+            android:viewportHeight="108">
+            <group
+                android:name="spin"
+                android:pivotX="54"
+                android:pivotY="54">
+                <path
+                    android:name="body"
+                    android:fillColor="@color/launcher_foreground"
+                    android:pathData="@string/splash_shield_path" />
+                <group
+                    android:name="lens"
+                    android:pivotX="54"
+                    android:pivotY="54">
+                    <!-- The ring and handle are cut out of the shield, so draw them in the background color. -->
+                    <path
+                        android:fillColor="@color/launcher_background"
+                        android:pathData="M44,54a10,10 0,1 1,20 0a10,10 0,1 1,-20 0ZM59.52,62.34L70,72.82L72.4,69.54L62.36,59.5Z" />
+                    <path
+                        android:fillColor="@color/launcher_foreground"
+                        android:pathData="M48,54a6,6 0,1 1,12 0a6,6 0,1 1,-12 0Z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="body">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="250"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="pathData"
+                    android:startOffset="200"
+                    android:valueFrom="@string/splash_shield_path"
+                    android:valueTo="@string/splash_cookie_path"
+                    android:valueType="pathType" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="pathData"
+                    android:startOffset="900"
+                    android:valueFrom="@string/splash_cookie_path"
+                    android:valueTo="@string/splash_shield_path"
+                    android:valueType="pathType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="spin">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="250"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="rotation"
+                    android:startOffset="200"
+                    android:valueFrom="0"
+                    android:valueTo="60"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="450"
+                    android:interpolator="@android:anim/linear_interpolator"
+                    android:propertyName="rotation"
+                    android:startOffset="450"
+                    android:valueFrom="60"
+                    android:valueTo="150"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="rotation"
+                    android:startOffset="900"
+                    android:valueFrom="150"
+                    android:valueTo="360"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="lens">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="150"
+                    android:interpolator="@android:interpolator/fast_out_linear_in"
+                    android:propertyName="scaleX"
+                    android:startOffset="200"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="150"
+                    android:interpolator="@android:interpolator/fast_out_linear_in"
+                    android:propertyName="scaleY"
+                    android:startOffset="200"
+                    android:valueFrom="1"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="200"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="scaleX"
+                    android:startOffset="1000"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="200"
+                    android:interpolator="@android:anim/overshoot_interpolator"
+                    android:propertyName="scaleY"
+                    android:startOffset="1000"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>
