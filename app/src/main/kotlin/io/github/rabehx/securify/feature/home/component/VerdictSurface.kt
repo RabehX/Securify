@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-internal enum class VerdictTone { Good, Bad, Neutral }
+internal enum class VerdictTone { Good, Warning, Bad, Neutral }
 
 @Composable
 internal fun VerdictSurface(
@@ -21,6 +21,7 @@ internal fun VerdictSurface(
         shape = MaterialTheme.shapes.largeIncreased,
         color = when (tone) {
             VerdictTone.Good -> colors.primaryContainer
+            VerdictTone.Warning -> colors.secondaryContainer
             VerdictTone.Bad -> colors.errorContainer
             VerdictTone.Neutral -> colors.surfaceContainerHighest
         },

@@ -2,8 +2,12 @@
     <!-- الرئيسية -->
     <string name="overview">نظرة عامة</string>
     <string name="detections">عمليات الكشف</string>
+    <string name="hardware_attestation">التحقق العتادي</string>
+    <string name="hardware_attestation_desc">شريحة الأمان، الإقلاع الموثّق، سلسلة الشهادات</string>
     <string name="play_integrity">سلامة Play</string>
     <string name="play_integrity_desc">تقييم الجهاز، اعتماد التطبيق، الترخيص</string>
+    <string name="share_report">مشاركة التقرير</string>
+    <string name="details_select_prompt">اختر نطاق فحص أو تحقق لعرض التفاصيل.</string>
 
     <!-- الإعدادات -->
     <string name="settings">الإعدادات</string>
@@ -78,6 +82,8 @@
     <string name="integrity_verdict_play_recognized">معتمد من Google Play</string>
     <string name="integrity_verdict_unrecognized">نسخة غير معتمدة</string>
     <string name="integrity_verdict_unevaluated">غير مُقيَّم</string>
+    <string name="integrity_verdict_passed">مستوفى</string>
+    <string name="integrity_verdict_not_met">غير مستوفى</string>
     <string name="integrity_requesting">جارٍ الطلب…</string>
     <string name="integrity_run">فحص الجهاز</string>
     <string name="integrity_basic">السلامة الأساسية</string>
@@ -125,6 +131,7 @@
     <string name="integrity_help_client_transient">خطأ مؤقت. أعد المحاولة.</string>
     <string name="integrity_help_token_provider_invalid">انتهت صلاحية الجلسة. أعد المحاولة.</string>
     <string name="integrity_help_internal_error">خطأ داخلي في سلامة Play. أعد المحاولة.</string>
+    <string name="integrity_error_not_available">سلامة Play غير مضمّنة في النسخة الحرة (FOSS).</string>
     <string name="integrity_error_cloud_project_unconfigured">فحص سلامة Play غير مُهيّأ في هذا الإصدار.</string>
     <string name="integrity_error_api_url_unconfigured">عنوان خادم التحقق غير مُهيّأ في هذا الإصدار.</string>
     <string name="integrity_error_insecure_url">يجب أن يستخدم عنوان خادم التحقق بروتوكول HTTPS.</string>
@@ -145,13 +152,13 @@
 
     <!-- نطاقات الكشف -->
     <string name="domain_root">الروت والنواة</string>
-    <string name="domain_root_desc">KernelSU، Magisk، APatch، SUSFS</string>
+    <string name="domain_root_desc">KernelSU، Magisk، APatch، SUSFS، DFRoot</string>
     <string name="domain_injection">الذاكرة والحقن البرمجي</string>
-    <string name="domain_injection_desc">خطافات مباشرة، GOT/PLT، Zygote</string>
+    <string name="domain_injection_desc">حقن الدوال، GOT/PLT، الذاكرة التنفيذية</string>
     <string name="domain_framework">أطر التعديل والاعتراض</string>
     <string name="domain_framework_desc">Zygisk، LSPosed، أدوات Frida</string>
     <string name="domain_emulator">كشف المحاكيات</string>
-    <string name="domain_emulator_desc">QEMU، مصائد Hypervisor، بطاقة رسوميات وهمية</string>
+    <string name="domain_emulator_desc">QEMU، المحاكاة الافتراضية، معالج رسوميات وهمي</string>
     <string name="domain_integrity">سلامة النظام</string>
     <string name="domain_integrity_desc">Seccomp، مصحح الأخطاء، SELinux، Widevine</string>
     <plurals name="threats_detected">
@@ -163,6 +170,235 @@
         <item quantity="other">تم اكتشاف %1$d تهديد</item>
     </plurals>
     <string name="no_threats_detected">لم يتم اكتشاف أي تهديدات.</string>
+    <string name="domain_advisories_title">ملاحظات البيئة والسياسة</string>
+
+    <!-- مستويات الخطورة والتصنيفات -->
+    <string name="severity_low">منخفض</string>
+    <string name="severity_medium">متوسط</string>
+    <string name="severity_high">مرتفع</string>
+    <string name="severity_critical">حرج</string>
+    <string name="finding_category_policy">سياسة</string>
+    <string name="finding_category_environment">بيئة</string>
+    <string name="finding_category_advisory">ملاحظة</string>
+
+    <!-- شرح التهديدات -->
+    <string name="threat_unknown_desc">أبلغ محرك الفحص الأصلي عن مؤشر أمني غير معروف.</string>
+
+    <string name="threat_su_binary_found_title">وجود الملف التنفيذي SU</string>
+    <string name="threat_su_binary_found_desc">تم العثور على أداة المستخدم الخارق (su) في مسارات النظام، ما يدل على توفر صلاحيات الروت على الجهاز.</string>
+
+    <string name="threat_magisk_binary_found_title">اكتشاف Magisk</string>
+    <string name="threat_magisk_binary_found_desc">تم رصد ملفات Magisk أو مقبس الخدمة الخلفية الخاص به، ما يشير إلى استخدام روت غير معدِّل للنظام.</string>
+
+    <string name="threat_kernel_su_detected_title">KernelSU نشط</string>
+    <string name="threat_kernel_su_detected_desc">تم اكتشاف صلاحيات روت على مستوى النواة عبر واجهة KernelSU أو نقاط الربط أو الخدمة الخلفية.</string>
+
+    <string name="threat_susfs_detected_title">وحدة الإخفاء SUSFS نشطة</string>
+    <string name="threat_susfs_detected_desc">تم رصد وحدة SUSFS على مستوى النواة، وهي تُستخدم لإخفاء آثار الروت والتعديلات عن التطبيقات.</string>
+
+    <string name="threat_apatch_detected_title">اكتشاف APatch</string>
+    <string name="threat_apatch_detected_desc">تم العثور على ملفات أو مسارات أو مقابس خاصة بأداة الروت APatch لتعديل النواة.</string>
+
+    <string name="threat_suspicious_selinux_context_title">تضعيف أو تجاوز SELinux</string>
+    <string name="threat_suspicious_selinux_context_desc">نظام الحماية SELinux يعمل في الوضع المتساهل (Permissive) أو تم تجاوزه في النواة أو يعمل التطبيق ضمن سياق روت.</string>
+
+    <string name="threat_suspicious_app_installed_title">تطبيق روت أو تعديل مثبت</string>
+    <string name="threat_suspicious_app_installed_desc">يوجد تطبيق معروف لإدارة الروت أو استغلال النواة أو تعديل التطبيقات مثبتًا على الجهاز.</string>
+
+    <string name="threat_devpts_root_pty_found_title">طرفية مملوكة للروت</string>
+    <string name="threat_devpts_root_pty_found_desc">تم رصد طرفية ضمن /dev/pts مملوكة للمستخدم الجذري (UID 0)، وغالبًا ما تتركها جلسات الروت النشطة.</string>
+
+    <string name="threat_devpts_ksu_file_domain_title">وسم SELinux لطرفية KernelSU</string>
+    <string name="threat_devpts_ksu_file_domain_desc">تحمل إحدى طرفيات /dev/pts الوسم الأمني ksu_file المرتبط بجلسات KernelSU.</string>
+
+    <string name="threat_overlayfs_mount_detected_title">تعديل نقاط ربط النظام</string>
+    <string name="threat_overlayfs_mount_detected_desc">تم اكتشاف ربط غير قياسي (Overlay أو Bind أو قابل للكتابة) فوق أقسام النظام المحمية.</string>
+
+    <string name="threat_root_artifact_found_title">آثار روت أو استغلال نشط</string>
+    <string name="threat_root_artifact_found_desc">تم العثور على ملفات أو مؤشرات تشغيل تركتها أدوات الروت أو استغلال النواة (مثل DFRoot أو GhostLock أو Magisk أو SuperSU).</string>
+
+    <string name="threat_inline_hook_detected_title">اعتراض دوال في الذاكرة (Inline Hook)</string>
+    <string name="threat_inline_hook_detected_desc">تم تعديل بداية دوال أساسية في مكتبات النظام داخل الذاكرة لتحويل مسار تنفيذها واعتراضها.</string>
+
+    <string name="threat_executable_anon_memory_title">ذاكرة مجهولة قابلة للتنفيذ</string>
+    <string name="threat_executable_anon_memory_desc">توجد منطقة ذاكرة قابلة للكتابة والتنفيذ (rwxp) خارج ذاكرة ART JIT، وهو مؤشر شائع لحقن الشيفرات.</string>
+
+    <string name="threat_native_bridge_loaded_title">جسر مكتبات مخصص (Native Bridge)</string>
+    <string name="threat_native_bridge_loaded_desc">تم ضبط مكتبة ترجمة معمارية غير قياسية يمكن استغلالها لحقن شيفرات أصلية عند تشغيل التطبيق.</string>
+
+    <string name="threat_got_plt_hook_detected_title">اعتراض جدول GOT/PLT</string>
+    <string name="threat_got_plt_hook_detected_desc">يشير أحد رموز مكتبة libc أو الرابط الديناميكي إلى عنوان خارج مكتبته الشرعية.</string>
+
+    <string name="threat_zygote_injected_title">حقن في عملية Zygote</string>
+    <string name="threat_zygote_injected_desc">تم رصد آثار حقن من Zygisk أو Riru داخل عملية التطبيق الموروثة من Zygote.</string>
+
+    <string name="threat_solist_empty_path_drift_title">مكتبة بدون اسم في الرابط الديناميكي</string>
+    <string name="threat_solist_empty_path_drift_desc">يحتوي الرابط الديناميكي على مكتبات مُحي اسمها، وهي حيلة تُستخدم لإخفاء المكتبات المحقونة.</string>
+
+    <string name="threat_solist_visibility_drift_title">مكتبة مخفية في الذاكرة</string>
+    <string name="threat_solist_visibility_drift_desc">توجد مكتبة .so قابلة للتنفيذ في ذاكرة العملية لكنها غير مدرجة في قائمة الرابط الديناميكي (محقونة يدويًا أو مخفية).</string>
+
+    <string name="threat_untrusted_exec_path_mapped_title">تحميل شيفرة من مسار غير موثوق</string>
+    <string name="threat_untrusted_exec_path_mapped_desc">تم تحميل شيفرة قابلة للتنفيذ من /data/local/tmp أو ذاكرة memfd خارج مسارات التطبيق المعتمدة.</string>
+
+    <string name="threat_zygisk_fd_anomaly_title">تسرّب مقبس أو مؤشر لـ Zygisk</string>
+    <string name="threat_zygisk_fd_anomaly_desc">تم العثور على مؤشر ملف مفتوح أو مقبس Unix مرتبط بـ Zygisk أو Riru أو KernelSU داخل العملية.</string>
+
+    <string name="threat_lsposed_artifact_found_title">اكتشاف Xposed / LSPosed</string>
+    <string name="threat_lsposed_artifact_found_desc">تم رصد آثار Xposed أو LSPosed أو EdXposed أو LSPatch في الذاكرة أو المقابس أو مكدس الاستدعاءات.</string>
+
+    <string name="threat_frida_artifact_found_title">اكتشاف أداة التحليل Frida</string>
+    <string name="threat_frida_artifact_found_desc">تم رصد خادم أو وكيل أو خيوط Frida أو منفذها الافتراضي النشط في بيئة الجهاز.</string>
+
+    <string name="threat_play_integrity_fix_artifact_title">وحدة تزييف سلامة Play</string>
+    <string name="threat_play_integrity_fix_artifact_desc">تم العثور على وحدة Play Integrity Fix في ذاكرة العملية لتزييف نتائج التحقق من سلامة الجهاز.</string>
+
+    <string name="threat_hook_framework_loaded_title">إطار اعتراض محمّل</string>
+    <string name="threat_hook_framework_loaded_desc">تم تحميل مكتبة خارجية لاعتراض الدوال وقت التشغيل (مثل Substrate أو Dobby أو Pine أو SandHook أو Epic).</string>
+
+    <string name="threat_emulator_fingerprint_match_title">بصمة نظام لمحاكي</string>
+    <string name="threat_emulator_fingerprint_match_desc">تطابق خصائص الجهاز أو معرّف المعالج بصمة محاكي أندرويد أو بيئة افتراضية معروفة.</string>
+
+    <string name="threat_hypervisor_trap_detected_title">بيئة افتراضية (Hypervisor)</string>
+    <string name="threat_hypervisor_trap_detected_desc">تشير تعليمات المعالج إلى أن النظام يعمل داخل آلة افتراضية وليس على عتاد هاتف حقيقي.</string>
+
+    <string name="threat_virtual_gpu_renderer_detected_title">معالج رسوميات وهمي أو برمجي</string>
+    <string name="threat_virtual_gpu_renderer_detected_desc">يبلغ تعريف الرسوميات OpenGL ES عن معالج افتراضي أو برمجي شائع في المحاكيات.</string>
+
+    <string name="threat_emulator_artifact_found_title">ملفات ومؤشرات محاكي</string>
+    <string name="threat_emulator_artifact_found_desc">تم العثور على ملفات أو أجهزة خاصة بالمحاكيات (مثل QEMU أو BlueStacks أو Genymotion).</string>
+
+    <string name="threat_seccomp_disabled_title">تعطيل عزل Seccomp</string>
+    <string name="threat_seccomp_disabled_desc">مرشّح عزل استدعاءات النظام (seccomp) معطّل لهذه العملية، ما يضعف الحماية على مستوى النواة.</string>
+
+    <string name="threat_storage_unencrypted_title">التخزين غير مشفّر</string>
+    <string name="threat_storage_unencrypted_desc">تشير خصائص النظام إلى أن قسم بيانات المستخدم على الجهاز غير مشفّر.</string>
+
+    <string name="threat_art_inline_disabled_title">تعطيل تحسينات ART</string>
+    <string name="threat_art_inline_disabled_desc">ميزة دمج الدوال في بيئة ART معطّلة، وهو إعداد تفرضه عادةً أطر اعتراض الدوال.</string>
+
+    <string name="threat_inconsistent_build_fingerprint_title">تضارب بصمة النظام</string>
+    <string name="threat_inconsistent_build_fingerprint_desc">بصمة النظام أو وسوم التوقيع غير متطابقة أو تستخدم مفاتيح اختبارية (test-keys) أو مزيفة.</string>
+
+    <string name="threat_debugger_attached_title">اتصال مصحح أخطاء (Debugger)</string>
+    <string name="threat_debugger_attached_desc">توجد عملية خارجية تتتبع التطبيق حاليًا عبر واجهة التصحيح (TracerPid نشط).</string>
+
+    <string name="threat_debug_environment_active_title">بيئة التصحيح (USB / ADB) نشطة</string>
+    <string name="threat_debug_environment_active_desc">خدمة تصحيح USB (adbd) تعمل حاليًا أو أن النظام مهيّأ للتصحيح. قد يكون ذلك طبيعيًا أثناء التطوير.</string>
+
+    <string name="threat_property_area_hole_detected_title">تلاعب بذاكرة خصائص النظام</string>
+    <string name="threat_property_area_hole_detected_desc">تم اكتشاف فجوة غير طبيعية في بنية ذاكرة خصائص النظام، وهي علامة مميزة لتزييف الخصائص عبر resetprop.</string>
+
+    <string name="threat_widevine_drm_degraded_title">تراجع مستوى حماية Widevine</string>
+    <string name="threat_widevine_drm_degraded_desc">فشل تهيئة Widevine العتادي أو تراجع إلى المستوى البرمجي L3 بالتزامن مع فتح محمّل الإقلاع.</string>
+
+    <string name="threat_tricky_store_artifact_detected_title">تزييف الشهادات عبر TrickyStore</string>
+    <string name="threat_tricky_store_artifact_detected_desc">تم رصد آثار TrickyStore أو اعتراض Binder لتزييف شهادات التحقق العتادية (Key Attestation).</string>
+
+    <string name="threat_kernel_pointers_exposed_title">انكشاف عناوين النواة</string>
+    <string name="threat_kernel_pointers_exposed_desc">يكشف الملف /proc/kallsyms عناوين ذاكرة النواة للتطبيقات، ما يعني ضعف تحصين النواة (kptr_restrict).</string>
+
+    <string name="threat_insecure_boot_state_title">حالة إقلاع غير آمنة</string>
+    <string name="threat_insecure_boot_state_desc">محمّل الإقلاع (Bootloader) مفتوح، أو تم تعطيل dm-verity، أو استخدام مفتاح توقيع مخصص، أو تلف ضمان Knox.</string>
+
+    <string name="threat_process_environment_tampered_title">تلاعب ببيئة العملية</string>
+    <string name="threat_process_environment_tampered_desc">تم رصد متغيرات بيئة معدّلة (مثل LD_PRELOAD أو LD_AUDIT أو خيارات وكلاء JVM) داخل هذه العملية.</string>
+
+    <string name="threat_kernel_patch_latency_detected_title">تباين زمن استدعاءات النواة</string>
+    <string name="threat_kernel_patch_latency_detected_desc">تشير فروقات التوقيت في استدعاءات النظام إلى وجود اعتراض أو تعديل مباشر داخل النواة.</string>
+
+    <string name="threat_zygote_exec_lineage_anomaly_title">شذوذ تسلسل تشغيل Zygote</string>
+    <string name="threat_zygote_exec_lineage_anomaly_desc">يشير سجل السياق الأمني للعملية إلى إعادة تشغيل Zygote أو تغليفه عبر أداة خارجية.</string>
+
+    <string name="threat_vfs_mount_inconsistency_title">تعارض جدول نقاط الوصل</string>
+    <string name="threat_vfs_mount_inconsistency_desc">تختلف إحصاءات نظام الملفات الفعلية عن جدول الوصل الظاهر، ما يدل على نقاط وصل مخفية.</string>
+
+    <string name="threat_jni_vtable_hooked_title">تحويل جدول دوال JNI</string>
+    <string name="threat_jni_vtable_hooked_desc">يشير واحد أو أكثر من مؤشرات جدول JNI إلى عنوان خارج مكتبة بيئة تشغيل أندرويد الرسمية.</string>
+
+    <string name="threat_library_text_tampered_title">تعديل شيفرة المكتبة الأصلية</string>
+    <string name="threat_library_text_tampered_desc">تختلف صفحات الشيفرة المحمّلة في الذاكرة عن الملف الأصلي الموقّع على وحدة التخزين.</string>
+
+    <string name="threat_system_code_cow_detected_title">تعديل صفحات مكتبات النظام</string>
+    <string name="threat_system_code_cow_detected_desc">تم العثور على صفحات ذاكرة خاصة معدّلة (Copy-On-Write) داخل مقاطع الشيفرة الثابتة لمكتبات النظام.</string>
+
+    <string name="threat_syscall_hook_divergence_title">تضارب نتائج استدعاءات النظام</string>
+    <string name="threat_syscall_hook_divergence_desc">أعادت الاستدعاءات المباشرة للنواة نتائج مختلفة عن دوال مكتبة C القياسية، ما يدل على اعتراضها.</string>
+
+    <string name="threat_zygisk_provider_trace_title">أثر مزوّد وحدات Zygisk</string>
+    <string name="threat_zygisk_provider_trace_desc">تم العثور على آثار تشغيل لمحمّل وحدات متوافق مع Zygisk أو خدمة مرافقة له في البيئة.</string>
+
+    <string name="threat_stealth_frida_memory_signature_title">محرك تحليل ديناميكي في الذاكرة</string>
+    <string name="threat_stealth_frida_memory_signature_desc">تم رصد بصمات محرك تحليل ديناميكي داخل مناطق الذاكرة المجهولة للعملية.</string>
+
+    <string name="threat_foreign_classloader_injected_title">حقن محمّل أصناف خارجي</string>
+    <string name="threat_foreign_classloader_injected_desc">تم إدراج ClassLoader غير تابع للنظام ضمن سلسلة تحميل الأصناف الخاصة بالتطبيق.</string>
+
+    <string name="threat_kernel_tracing_fd_detected_title">مقبض تتبع نواة نشط</string>
+    <string name="threat_kernel_tracing_fd_detected_desc">توجد واصفات مفتوحة لتتبع النواة (مثل eBPF أو perf_event) مرتبطة بهذه العملية.</string>
+
+    <string name="threat_art_method_hooked_title">تعديل بنية دوال ART</string>
+    <string name="threat_art_method_hooked_desc">تُظهر بيانات دوال بيئة أندرويد (ART) أو عناوين دخولها تحويلًا ناتجًا عن إطار اعتراض وقت التشغيل.</string>
+
+    <string name="threat_virtual_container_detected_title">تشغيل داخل حاوية استنساخ</string>
+    <string name="threat_virtual_container_detected_desc">يعمل التطبيق داخل حاوية استنساخ أو تعدد حسابات في فضاء المستخدم بدلًا من ملف مستخدم رسمي للنظام.</string>
+
+    <string name="threat_property_spoof_detected_title">تضارب قيم خصائص النظام</string>
+    <string name="threat_property_spoof_detected_desc">تُرجع واجهات خصائص النظام في Java قيمًا مخالفة لما هو مسجّل فعليًا في ذاكرة خصائص أندرويد.</string>
+
+    <string name="threat_hardware_attestation_failed_title">خلل في شهادة التحقق العتادي</string>
+    <string name="threat_hardware_attestation_failed_desc">فشل التحقق من جذر شهادة KeyMint العتادية أو اتساق حقول الامتداد أو رمز التحدي.</string>
+
+    <string name="threat_process_privilege_anomaly_title">صلاحيات عملية غير معتادة</string>
+    <string name="threat_process_privilege_anomaly_desc">تختلف هوية العملية أو قدرات Linux الممنوحة لها عن قيود العزل القياسية لتطبيقات أندرويد.</string>
+
+    <string name="threat_apk_signature_tampered_title">عدم تطابق توقيع الحزمة (APK)</string>
+    <string name="threat_apk_signature_tampered_desc">يشير فحص كتلة التوقيع الرقمية لملف APK أو بيانات التوقيع إلى إعادة تحزيم أو اعتراض للتوقيع.</string>
+
+    <string name="threat_package_manager_hooked_title">اعتراض خدمة مدير الحزم</string>
+    <string name="threat_package_manager_hooked_desc">تُظهر قنوات اتصال PackageManager أو استعلامات ظهور التطبيقات مؤشرات اعتراض وقت التشغيل.</string>
+
+    <!-- التحقق العتادي للمفاتيح -->
+    <string name="hardware_security_level_title">مستوى الحماية العتادي</string>
+    <string name="hardware_level_strongbox">شريحة أمان معزولة (StrongBox)</string>
+    <string name="hardware_level_tee">بيئة التنفيذ الموثوقة (TEE)</string>
+    <string name="hardware_level_software">برمجي فقط (غير موثوق عتادياً)</string>
+    <string name="attestation_provisioning_rkp">تزويد عن بُعد (RKP)</string>
+    <string name="attestation_provisioning_factory">تزويد مصنعي</string>
+    <string name="attestation_provisioning_software">تزويد برمجي</string>
+    <string name="verified_boot_title">الإقلاع الموثّق ومحمّل الإقلاع</string>
+    <string name="bootloader_locked">محمّل الإقلاع مقفل</string>
+    <string name="bootloader_unlocked">محمّل الإقلاع مفتوح</string>
+    <string name="boot_state_verified">إقلاع موثّق رسمياً (Verified)</string>
+    <string name="boot_state_self_signed">موقّع بمفتاح مخصّص (Self-Signed)</string>
+    <string name="boot_state_unverified">إقلاع غير موثّق (Unverified)</string>
+    <string name="boot_state_failed">تلف التحقق من الإقلاع (Failed)</string>
+    <string name="attestation_checks_title">الفحوصات التشفيرية</string>
+    <string name="attestation_challenge_verified">تطابق رمز التحدي العشوائي</string>
+    <string name="attestation_chain_verified">سلامة تواقيع سلسلة الشهادات</string>
+    <string name="attestation_root_google_rsa">جذر Google العتادي (RSA-4096)</string>
+    <string name="attestation_root_google_ec">جذر Google العتادي (EC P-384)</string>
+    <string name="attestation_root_aosp_software">جذر AOSP برمجي (غير موثوق)</string>
+    <string name="attestation_root_samsung_knox">جذر Samsung Knox SAK</string>
+    <string name="attestation_root_custom">جذر موثوق مخصّص</string>
+    <string name="attestation_root_untrusted">جذر غير موثوق أو غير متحقق منه</string>
+    <string name="attestation_hardware_root_enforced">جذر ثقة مفروض عتادياً</string>
+    <string name="attestation_pop_verified">إثبات حيازة المفتاح (PoP)</string>
+    <string name="attestation_not_revoked">الشهادة غير ملغاة (قائمة Google CRL)</string>
+    <string name="attestation_strongbox_crosscheck">تطابق StrongBox و TEE</string>
+    <string name="attestation_anti_spoofing">فحوصات مكافحة التزييف</string>
+    <string name="attestation_patch_levels_title">مستويات التصحيح الموثّقة</string>
+    <string name="attestation_os_patch">التصحيح الأمني للنظام: %1$s</string>
+    <string name="attestation_vendor_patch">تصحيح المورّد: %1$s</string>
+    <string name="attestation_boot_patch">تصحيح الإقلاع: %1$s</string>
+    <string name="attestation_vbmeta_digest">بصمة الإقلاع الموثّق (SHA-256)</string>
+    <string name="attestation_module_hash">بصمة وحدات APEX (SHA-256)</string>
+    <string name="attestation_root_sha256">بصمة المفتاح الجذري SPKI (SHA-256)</string>
+    <string name="hardware_attestation_strong">موثّق عتادياً (مقفل)</string>
+    <string name="hardware_attestation_self_signed">إقلاع مخصّص موثّق (مقفل)</string>
+    <string name="hardware_attestation_untrusted">إقلاع غير موثوق أو مفتاح برمجي</string>
+    <string name="hardware_error_unsupported">التحقق العتادي للمفاتيح غير مدعوم على هذا الجهاز.</string>
+    <string name="hardware_error_keystore">فشل فحص مخزن المفاتيح: %1$s</string>
 
     <!-- عام -->
     <string name="all_clear">لا توجد تهديدات</string>

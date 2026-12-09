@@ -16,6 +16,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lyxnx.compose.ui.tablericons.TablerIcons
 import io.github.lyxnx.compose.ui.tablericons.automirrored.outline.ArrowLeft
@@ -63,6 +64,11 @@ fun SettingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    LifecycleResumeEffect(viewModel) {
+        viewModel.syncLanguage()
+        onPauseOrDispose {}
+    }
+
     SettingsScreen(
         uiState = uiState,
         onBack = onBack,
@@ -98,6 +104,7 @@ fun SettingsScreen(
     onOpenLegalDocument: (LegalDocument) -> Unit = {},
     onDismissLegalDocument: () -> Unit = {},
     dynamicColorAvailable: Boolean = isDynamicColorSupported(),
+    showGoogleServices: Boolean = BuildConfig.IS_PLAY_STORE,
 ) {
     AppScaffold(
         title = R.string.settings,
@@ -128,7 +135,7 @@ fun SettingsScreen(
                 onBackdropEffectChange = onBackdropEffectChange,
             )
             // Crashlytics and Analytics only exist in the play flavor.
-            if (BuildConfig.IS_PLAY_STORE) {
+            if (showGoogleServices) {
                 GoogleServicesSection(userData, onCrashlyticsChange, onAnalyticsChange)
             }
             LegalSection(onOpenLegalDocument, onShowPrivacyOptions)
@@ -324,6 +331,7 @@ private val languageChoices = listOf(
     Choice(Language.SYSTEM, R.string.system_default),
     Choice(Language.ENGLISH, R.string.en),
     Choice(Language.ARABIC, R.string.ar),
+    Choice(Language.PORTUGUESE_BR, R.string.pt_br),
 )
 
 private val themeChoices = listOf(

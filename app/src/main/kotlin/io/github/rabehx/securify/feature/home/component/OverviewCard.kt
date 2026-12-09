@@ -19,7 +19,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -95,13 +96,14 @@ fun OverviewCard(
     val contentColor by animateColorAsState(targetContentColor, label = "overviewContentColor")
 
     val title = stringResource(R.string.app_name)
-    val status = stringResource(overview.labelRes)
 
     ProgressCard(
         fillFraction = overview.fillFraction,
         trackColor = trackColor,
         fillColor = fillColor,
-        modifier = modifier.semantics { contentDescription = "$title: $status" },
+        modifier = modifier.semantics(mergeDescendants = true) {
+            liveRegion = LiveRegionMode.Polite
+        },
     ) {
         Column(
             modifier = Modifier

@@ -2,8 +2,12 @@
     <!-- Home -->
     <string name="overview">Overview</string>
     <string name="detections">Detections</string>
+    <string name="hardware_attestation">Hardware Attestation</string>
+    <string name="hardware_attestation_desc">TEE / StrongBox, Verified Boot, key chain</string>
     <string name="play_integrity">Play Integrity</string>
     <string name="play_integrity_desc">Device verdict, app recognition, licensing</string>
+    <string name="share_report">Share Report</string>
+    <string name="details_select_prompt">Select a domain or attestation check to inspect details.</string>
 
     <!-- Settings -->
     <string name="settings">Settings</string>
@@ -78,6 +82,8 @@
     <string name="integrity_verdict_play_recognized">Play Recognized</string>
     <string name="integrity_verdict_unrecognized">Unrecognized Version</string>
     <string name="integrity_verdict_unevaluated">Unevaluated</string>
+    <string name="integrity_verdict_passed">Passed</string>
+    <string name="integrity_verdict_not_met">Not met</string>
     <string name="integrity_requesting">Requesting…</string>
     <string name="integrity_run">Scan Device</string>
     <string name="integrity_basic">Basic Integrity</string>
@@ -125,6 +131,7 @@
     <string name="integrity_help_client_transient">Temporary error. Try again.</string>
     <string name="integrity_help_token_provider_invalid">Session expired. Try again.</string>
     <string name="integrity_help_internal_error">Internal Play Integrity error. Try again.</string>
+    <string name="integrity_error_not_available">Play Integrity is not included in the FOSS edition.</string>
     <string name="integrity_error_cloud_project_unconfigured">Play Integrity is not configured in this build.</string>
     <string name="integrity_error_api_url_unconfigured">Verification server URL is not configured in this build.</string>
     <string name="integrity_error_insecure_url">Verification server URL must use HTTPS.</string>
@@ -145,9 +152,9 @@
 
     <!-- Detection Domains -->
     <string name="domain_root">Root &amp; Kernel</string>
-    <string name="domain_root_desc">KernelSU, Magisk, APatch, SUSFS</string>
+    <string name="domain_root_desc">KernelSU, Magisk, APatch, SUSFS, DFRoot</string>
     <string name="domain_injection">Memory &amp; Injection</string>
-    <string name="domain_injection_desc">Inline hooks, GOT/PLT, Zygote</string>
+    <string name="domain_injection_desc">Inline hooks, GOT/PLT, executable memory</string>
     <string name="domain_framework">Hooking Frameworks</string>
     <string name="domain_framework_desc">Zygisk, LSPosed, Frida artifacts</string>
     <string name="domain_emulator">Emulator Detection</string>
@@ -159,6 +166,235 @@
         <item quantity="other">%1$d threats detected</item>
     </plurals>
     <string name="no_threats_detected">No threats detected.</string>
+    <string name="domain_advisories_title">Environment &amp; Policy Notices</string>
+
+    <!-- Threat Severities & Categories -->
+    <string name="severity_low">Low</string>
+    <string name="severity_medium">Medium</string>
+    <string name="severity_high">High</string>
+    <string name="severity_critical">Critical</string>
+    <string name="finding_category_policy">Policy</string>
+    <string name="finding_category_environment">Environment</string>
+    <string name="finding_category_advisory">Advisory</string>
+
+    <!-- Threat Explanations -->
+    <string name="threat_unknown_desc">An unexpected security anomaly was reported by the native scanner.</string>
+
+    <string name="threat_su_binary_found_title">SU Binary Present</string>
+    <string name="threat_su_binary_found_desc">A superuser (su) executable was found in system paths, indicating elevated root access on this device.</string>
+
+    <string name="threat_magisk_binary_found_title">Magisk Detected</string>
+    <string name="threat_magisk_binary_found_desc">Magisk binaries or its background daemon socket were found, indicating systemless root management.</string>
+
+    <string name="threat_kernel_su_detected_title">KernelSU Active</string>
+    <string name="threat_kernel_su_detected_desc">KernelSU kernel-level root access was detected via kernel interface, mounts, or daemon markers.</string>
+
+    <string name="threat_susfs_detected_title">SUSFS Hide Module Active</string>
+    <string name="threat_susfs_detected_desc">SUSFS kernel-level root hiding module was detected attempting to conceal modifications from apps.</string>
+
+    <string name="threat_apatch_detected_title">APatch Detected</string>
+    <string name="threat_apatch_detected_desc">APatch kernel-patching root binaries, staging paths, or daemon sockets were detected.</string>
+
+    <string name="threat_suspicious_selinux_context_title">SELinux Weakened or Bypassed</string>
+    <string name="threat_suspicious_selinux_context_desc">SELinux is running in Permissive mode, bypassed in the kernel, or assigned a root-associated security context.</string>
+
+    <string name="threat_suspicious_app_installed_title">Root or Patching App Installed</string>
+    <string name="threat_suspicious_app_installed_desc">A known root manager, kernel exploit loader, or app-patching tool is installed on this device.</string>
+
+    <string name="threat_devpts_root_pty_found_title">Root-Owned Terminal Found</string>
+    <string name="threat_devpts_root_pty_found_desc">A pseudo-terminal node under /dev/pts is owned by UID 0, commonly left by active root shells.</string>
+
+    <string name="threat_devpts_ksu_file_domain_title">KernelSU Terminal Label</string>
+    <string name="threat_devpts_ksu_file_domain_desc">A /dev/pts node carries the ksu_file SELinux label associated with KernelSU root sessions.</string>
+
+    <string name="threat_overlayfs_mount_detected_title">Modified System Mounts</string>
+    <string name="threat_overlayfs_mount_detected_desc">Overlay, bind, tmpfs, or writable mounts were detected on protected system partitions.</string>
+
+    <string name="threat_root_artifact_found_title">Root or Exploit Artifacts</string>
+    <string name="threat_root_artifact_found_desc">Files or runtime markers left behind by rooting tools or kernel exploits (such as DFRoot, GhostLock, Magisk, or SuperSU) were found.</string>
+
+    <string name="threat_inline_hook_detected_title">Inline Code Hook Detected</string>
+    <string name="threat_inline_hook_detected_desc">Core system library functions have been patched in memory with trampoline jumps to intercept calls.</string>
+
+    <string name="threat_executable_anon_memory_title">Executable Anonymous Memory</string>
+    <string name="threat_executable_anon_memory_desc">Writable and executable (rwxp) memory exists outside Android ART JIT caches, typical of injected shellcode.</string>
+
+    <string name="threat_native_bridge_loaded_title">Custom Native Bridge</string>
+    <string name="threat_native_bridge_loaded_desc">A non-standard native ABI translation library is configured, which can be used to inject code at app launch.</string>
+
+    <string name="threat_got_plt_hook_detected_title">GOT/PLT Hook Detected</string>
+    <string name="threat_got_plt_hook_detected_desc">A monitored libc or linker symbol resolves outside its legitimate shared library.</string>
+
+    <string name="threat_zygote_injected_title">Zygote Process Injected</string>
+    <string name="threat_zygote_injected_desc">Traces of Zygisk or Riru injection were detected inside the app process inherited from Zygote.</string>
+
+    <string name="threat_solist_empty_path_drift_title">Anonymous Linker Entry</string>
+    <string name="threat_solist_empty_path_drift_desc">The dynamic linker lists shared objects with erased names, a technique used to hide injected libraries.</string>
+
+    <string name="threat_solist_visibility_drift_title">Hidden Shared Library</string>
+    <string name="threat_solist_visibility_drift_desc">An executable .so library mapped in process memory is missing from the dynamic linker list (manually mapped or unlinked).</string>
+
+    <string name="threat_untrusted_exec_path_mapped_title">Untrusted Executable Mapped</string>
+    <string name="threat_untrusted_exec_path_mapped_desc">Executable code was mapped from /data/local/tmp or an anonymous memfd region outside normal app storage.</string>
+
+    <string name="threat_zygisk_fd_anomaly_title">Zygisk or Root Socket Leak</string>
+    <string name="threat_zygisk_fd_anomaly_desc">An open file descriptor or Unix socket linked to Zygisk, Riru, or KernelSU was detected in this process.</string>
+
+    <string name="threat_lsposed_artifact_found_title">Xposed / LSPosed Detected</string>
+    <string name="threat_lsposed_artifact_found_desc">Xposed, LSPosed, EdXposed, or LSPatch traces were detected in loaded libraries, sockets, or the runtime call stack.</string>
+
+    <string name="threat_frida_artifact_found_title">Frida Instrumentation Detected</string>
+    <string name="threat_frida_artifact_found_desc">Frida server, agent, gadget, threads, or its default debugging port were detected in the environment.</string>
+
+    <string name="threat_play_integrity_fix_artifact_title">Play Integrity Spoofing Module</string>
+    <string name="threat_play_integrity_fix_artifact_desc">A Play Integrity Fix spoofing module was detected in process memory, indicating attestation tampering.</string>
+
+    <string name="threat_hook_framework_loaded_title">Hooking Framework Loaded</string>
+    <string name="threat_hook_framework_loaded_desc">An external runtime hooking library (such as Substrate, Dobby, Pine, SandHook, Whale, or Epic) is loaded.</string>
+
+    <string name="threat_emulator_fingerprint_match_title">Emulator Build Fingerprint</string>
+    <string name="threat_emulator_fingerprint_match_desc">Device properties or CPU hardware identifiers match a known Android emulator or virtualized environment.</string>
+
+    <string name="threat_hypervisor_trap_detected_title">Hypervisor Detected</string>
+    <string name="threat_hypervisor_trap_detected_desc">CPU instructions report execution inside a virtual machine hypervisor rather than physical hardware.</string>
+
+    <string name="threat_virtual_gpu_renderer_detected_title">Virtual or Software GPU</string>
+    <string name="threat_virtual_gpu_renderer_detected_desc">The OpenGL ES graphics driver reports a virtualized or software renderer typical of emulators.</string>
+
+    <string name="threat_emulator_artifact_found_title">Emulator System Artifacts</string>
+    <string name="threat_emulator_artifact_found_desc">Emulator-specific device nodes, pipes, or init scripts (such as QEMU, BlueStacks, or Genymotion) were found.</string>
+
+    <string name="threat_seccomp_disabled_title">Seccomp Sandbox Disabled</string>
+    <string name="threat_seccomp_disabled_desc">The Linux syscall sandbox (seccomp) is disabled for this process, weakening OS-level isolation.</string>
+
+    <string name="threat_storage_unencrypted_title">Device Storage Unencrypted</string>
+    <string name="threat_storage_unencrypted_desc">System properties indicate the user data partition is not encrypted.</string>
+
+    <string name="threat_art_inline_disabled_title">ART Inlining Disabled</string>
+    <string name="threat_art_inline_disabled_desc">Android Runtime compiler inlining is disabled, a flag commonly forced by method-hooking frameworks.</string>
+
+    <string name="threat_inconsistent_build_fingerprint_title">Tampered Build Fingerprint</string>
+    <string name="threat_inconsistent_build_fingerprint_desc">System build tags or device fingerprint properties are inconsistent, unsigned (test-keys), or spoofed.</string>
+
+    <string name="threat_debugger_attached_title">Debugger Attached</string>
+    <string name="threat_debugger_attached_desc">Another process is actively tracing this app (TracerPid is non-zero).</string>
+
+    <string name="threat_debug_environment_active_title">Debug Environment Active</string>
+    <string name="threat_debug_environment_active_desc">USB debugging (adbd) is running or the system build is configured as debuggable. Normal during development.</string>
+
+    <string name="threat_property_area_hole_detected_title">Property Memory Tampered</string>
+    <string name="threat_property_area_hole_detected_desc">An unexpected unallocated hole was found in Android property memory, a hallmark of resetprop spoofing.</string>
+
+    <string name="threat_widevine_drm_degraded_title">Widevine DRM Degraded</string>
+    <string name="threat_widevine_drm_degraded_desc">Hardware Widevine DRM failed to initialize or dropped to software L3 alongside an unlocked bootloader.</string>
+
+    <string name="threat_tricky_store_artifact_detected_title">TrickyStore Attestation Spoofing</string>
+    <string name="threat_tricky_store_artifact_detected_desc">TrickyStore artifacts, keystore hooks, or Binder interception were detected spoofing hardware key attestation.</string>
+
+    <string name="threat_kernel_pointers_exposed_title">Kernel Addresses Exposed</string>
+    <string name="threat_kernel_pointers_exposed_desc">/proc/kallsyms exposes live kernel addresses to apps, indicating weakened kernel hardening (kptr_restrict).</string>
+
+    <string name="threat_insecure_boot_state_title">Insecure Verified Boot</string>
+    <string name="threat_insecure_boot_state_desc">The bootloader is unlocked, dm-verity is disabled, a custom boot key is used, or hardware warranty (Knox) is tripped.</string>
+
+    <string name="threat_process_environment_tampered_title">Process Environment Tampered</string>
+    <string name="threat_process_environment_tampered_desc">Modified environment variables (such as LD_PRELOAD, LD_AUDIT, or agent flags) were detected in this process.</string>
+
+    <string name="threat_kernel_patch_latency_detected_title">Kernel Syscall Latency Anomaly</string>
+    <string name="threat_kernel_patch_latency_detected_desc">System-call timing differentials indicate an inline kernel hook or runtime kernel modification.</string>
+
+    <string name="threat_zygote_exec_lineage_anomaly_title">Zygote Lineage Anomaly</string>
+    <string name="threat_zygote_exec_lineage_anomaly_desc">Process security-context history indicates Zygote was restarted or wrapped by an external root bridge.</string>
+
+    <string name="threat_vfs_mount_inconsistency_title">Filesystem Mount Inconsistency</string>
+    <string name="threat_vfs_mount_inconsistency_desc">Filesystem statistics diverge from the visible mount table, indicating hidden or virtualized mounts.</string>
+
+    <string name="threat_jni_vtable_hooked_title">JNI Dispatch Table Redirected</string>
+    <string name="threat_jni_vtable_hooked_desc">One or more JNI function pointers point outside the Android Runtime library.</string>
+
+    <string name="threat_library_text_tampered_title">Native Library Code Modified</string>
+    <string name="threat_library_text_tampered_desc">In-memory native code pages differ from the signed library binary stored on disk.</string>
+
+    <string name="threat_system_code_cow_detected_title">Modified System Library Pages</string>
+    <string name="threat_system_code_cow_detected_desc">Private Copy-On-Write memory pages were found inside read-only code segments of core system libraries.</string>
+
+    <string name="threat_syscall_hook_divergence_title">Syscall Wrapper Divergence</string>
+    <string name="threat_syscall_hook_divergence_desc">Direct kernel syscalls returned different results than C library wrappers, indicating user-space interception.</string>
+
+    <string name="threat_zygisk_provider_trace_title">Zygisk Module Provider Trace</string>
+    <string name="threat_zygisk_provider_trace_desc">Runtime traces of a Zygisk-compatible module loader or companion bridge were found in the environment.</string>
+
+    <string name="threat_stealth_frida_memory_signature_title">Instrumentation Engine in Memory</string>
+    <string name="threat_stealth_frida_memory_signature_desc">Dynamic instrumentation engine signatures were found inside anonymous process memory regions.</string>
+
+    <string name="threat_foreign_classloader_injected_title">Foreign ClassLoader Injected</string>
+    <string name="threat_foreign_classloader_injected_desc">A non-platform ClassLoader was inserted into the application class-loading hierarchy.</string>
+
+    <string name="threat_kernel_tracing_fd_detected_title">Active Kernel Tracing Handle</string>
+    <string name="threat_kernel_tracing_fd_detected_desc">Open eBPF, perf_event, or kernel tracing descriptors are attached to this process.</string>
+
+    <string name="threat_art_method_hooked_title">ART Method Entry Modified</string>
+    <string name="threat_art_method_hooked_desc">Android Runtime method metadata or entry pointers show redirection by a runtime hooking framework.</string>
+
+    <string name="threat_virtual_container_detected_title">App Virtualization Container</string>
+    <string name="threat_virtual_container_detected_desc">This app is running inside a user-space cloning or multi-account container rather than a standard OS profile.</string>
+
+    <string name="threat_property_spoof_detected_title">System Property Mismatch</string>
+    <string name="threat_property_spoof_detected_desc">Java build fields or property APIs report values different from raw Android property memory.</string>
+
+    <string name="threat_hardware_attestation_failed_title">KeyMint Attestation Anomaly</string>
+    <string name="threat_hardware_attestation_failed_desc">Hardware key attestation failed root-certificate, extension, or challenge consistency verification.</string>
+
+    <string name="threat_process_privilege_anomaly_title">Unexpected Process Privileges</string>
+    <string name="threat_process_privilege_anomaly_desc">Process UID, Linux capabilities, or privilege-escalation restrictions deviate from standard Android app sandboxing.</string>
+
+    <string name="threat_apk_signature_tampered_title">APK Signature Mismatch</string>
+    <string name="threat_apk_signature_tampered_desc">On-disk APK signing block verification or package signing metadata indicates repackaging or signature interception.</string>
+
+    <string name="threat_package_manager_hooked_title">Package Service Intercepted</string>
+    <string name="threat_package_manager_hooked_desc">PackageManager Binder proxies or app-visibility responses show signs of runtime interception.</string>
+
+    <!-- Hardware Key Attestation -->
+    <string name="hardware_security_level_title">Hardware Security Level</string>
+    <string name="hardware_level_strongbox">StrongBox Secure Element</string>
+    <string name="hardware_level_tee">Trusted Execution Environment (TEE)</string>
+    <string name="hardware_level_software">Software Only (Unverified)</string>
+    <string name="attestation_provisioning_rkp">Remotely Provisioned (RKP)</string>
+    <string name="attestation_provisioning_factory">Factory Provisioned</string>
+    <string name="attestation_provisioning_software">Software Provisioned</string>
+    <string name="verified_boot_title">Verified Boot &amp; Bootloader</string>
+    <string name="bootloader_locked">Bootloader Locked</string>
+    <string name="bootloader_unlocked">Bootloader Unlocked</string>
+    <string name="boot_state_verified">Verified Boot (Green)</string>
+    <string name="boot_state_self_signed">Self-Signed Custom Key (Yellow)</string>
+    <string name="boot_state_unverified">Unverified Boot (Orange)</string>
+    <string name="boot_state_failed">Verified Boot Corrupted (Red)</string>
+    <string name="attestation_checks_title">Cryptographic Checks</string>
+    <string name="attestation_challenge_verified">Fresh Challenge Bound</string>
+    <string name="attestation_chain_verified">Certificate Chain Signatures</string>
+    <string name="attestation_root_google_rsa">Google Hardware Root (RSA-4096)</string>
+    <string name="attestation_root_google_ec">Google Hardware Root (EC P-384)</string>
+    <string name="attestation_root_aosp_software">AOSP Software Root (Untrusted)</string>
+    <string name="attestation_root_samsung_knox">Samsung Knox SAK Root</string>
+    <string name="attestation_root_custom">Custom Trusted Root</string>
+    <string name="attestation_root_untrusted">Untrusted or Unverified Root</string>
+    <string name="attestation_hardware_root_enforced">Hardware-Enforced Root of Trust</string>
+    <string name="attestation_pop_verified">Key Proof of Possession</string>
+    <string name="attestation_not_revoked">Certificate Not Revoked (Google CRL)</string>
+    <string name="attestation_strongbox_crosscheck">StrongBox / TEE Cross-Check</string>
+    <string name="attestation_anti_spoofing">Anti-Spoofing Keystore Probes</string>
+    <string name="attestation_patch_levels_title">Attested Patch Levels</string>
+    <string name="attestation_os_patch">OS Security Patch: %1$s</string>
+    <string name="attestation_vendor_patch">Vendor Patch: %1$s</string>
+    <string name="attestation_boot_patch">Boot Patch: %1$s</string>
+    <string name="attestation_vbmeta_digest">Verified Boot Digest (SHA-256)</string>
+    <string name="attestation_module_hash">APEX Modules Digest (SHA-256)</string>
+    <string name="attestation_root_sha256">Root Key SPKI (SHA-256)</string>
+    <string name="hardware_attestation_strong">Hardware Verified (Locked)</string>
+    <string name="hardware_attestation_self_signed">Custom Verified Boot (Locked)</string>
+    <string name="hardware_attestation_untrusted">Untrusted Boot or Software Key</string>
+    <string name="hardware_error_unsupported">Hardware Key Attestation is not supported on this device.</string>
+    <string name="hardware_error_keystore">Keystore check failed: %1$s</string>
 
     <!-- Common -->
     <string name="all_clear">All Clear</string>

@@ -16,11 +16,12 @@ class MainActivityViewModel @Inject constructor(
     userDataRepository: UserDataRepository,
 ) : ViewModel() {
 
+    // Start collecting immediately on cold start so DataStore resolves while the splash screen is up.
     val uiState: StateFlow<MainActivityUiState> = userDataRepository.userData
         .map(MainActivityUiState::Success)
         .stateIn(
             scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
+            started = SharingStarted.Eagerly,
             initialValue = MainActivityUiState.Loading,
         )
 }
@@ -28,4 +29,6 @@ class MainActivityViewModel @Inject constructor(
 sealed interface MainActivityUiState {
     data object Loading : MainActivityUiState
     data class Success(val userData: UserData) : MainActivityUiState
+
+    fun shouldKeepSplashScreen(): Boolean = this is Loading
 }

@@ -8,7 +8,9 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -32,16 +34,18 @@ fun SecurifyNavDisplay(onShowPrivacyOptions: (() -> Unit)?) {
     val scaleSpec = motion.defaultSpatialSpec<Float>()
     val fadeSpec = motion.defaultEffectsSpec<Float>()
 
-    // Forward: the new screen slides in from the end while the old one drifts back and fades.
+    val dir = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+
+    // Forward: the new screen slides in from the logical end while the old one drifts back and fades.
     val forward = ContentTransform(
-        targetContentEnter = slideInHorizontally(slideSpec) { it },
-        initialContentExit = slideOutHorizontally(slideSpec) { -it / 3 } + fadeOut(fadeSpec),
+        targetContentEnter = slideInHorizontally(slideSpec) { dir * it },
+        initialContentExit = slideOutHorizontally(slideSpec) { -dir * it / 3 } + fadeOut(fadeSpec),
         sizeTransform = null,
     )
     // Back: the previous screen grows back in while the current one slides away and shrinks.
     val back = ContentTransform(
-        targetContentEnter = slideInHorizontally(slideSpec) { -it / 3 } + scaleIn(scaleSpec, initialScale = 0.9f),
-        initialContentExit = slideOutHorizontally(slideSpec) { it } + scaleOut(scaleSpec, targetScale = 0.75f),
+        targetContentEnter = slideInHorizontally(slideSpec) { -dir * it / 3 } + scaleIn(scaleSpec, initialScale = 0.9f),
+        initialContentExit = slideOutHorizontally(slideSpec) { dir * it } + scaleOut(scaleSpec, targetScale = 0.75f),
         sizeTransform = null,
     )
 

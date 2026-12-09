@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -24,7 +26,7 @@ internal fun ToolbarTitle(
     style = MaterialTheme.typography.headlineLargeEmphasized,
     maxLines = 2,
     overflow = TextOverflow.Ellipsis,
-    modifier = modifier,
+    modifier = modifier.semantics { heading() },
 )
 
 @Composable
@@ -37,7 +39,8 @@ fun SectionTitle(
     color = MaterialTheme.colorScheme.primary,
     modifier = modifier
         .fillMaxWidth()
-        .padding(start = 16.dp, top = 24.dp, bottom = 8.dp),
+        .padding(start = 16.dp, top = 24.dp, bottom = 8.dp)
+        .semantics { heading() },
 )
 
 /** Single-line text that shrinks (down to [minScale] of its size) instead of being cut off. */

@@ -46,6 +46,8 @@ class SettingsViewModel @Inject constructor(
             initialValue = SettingsUiState.Loading,
         )
 
+    fun syncLanguage() = languageRepository.sync()
+
     fun setLanguage(language: Language) = languageRepository.setLanguage(language)
 
     fun setThemeMode(themeMode: ThemeMode) = update { it.copy(themeMode = themeMode) }

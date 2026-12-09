@@ -19,10 +19,10 @@ import io.github.rabehx.securify.core.designsystem.component.BottomSheet
 import io.github.rabehx.securify.core.designsystem.component.ListItem
 import io.github.rabehx.securify.core.designsystem.component.SelectorItem
 
-internal class Choice<T>(
+internal data class Choice<T>(
     val value: T,
-    @StringRes val title: Int,
-    @StringRes val description: Int? = null,
+    @param:StringRes val title: Int,
+    @param:StringRes val description: Int? = null,
 )
 
 /** A settings row showing the current choice, which opens a bottom sheet to pick another. */

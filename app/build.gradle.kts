@@ -8,10 +8,16 @@ plugins {
     alias(libs.plugins.self.compose)
     alias(libs.plugins.self.hilt)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.gms)
-    alias(libs.plugins.firebase.crashlytics)
+    alias(libs.plugins.gms) apply false
+    alias(libs.plugins.firebase.crashlytics) apply false
     alias(libs.plugins.screenshot)
     alias(libs.plugins.baselineprofile)
+}
+
+val hasPlaySources = layout.projectDirectory.dir("src/play").asFile.exists()
+if (hasPlaySources) {
+    apply(plugin = libs.plugins.gms.get().pluginId)
+    apply(plugin = libs.plugins.firebase.crashlytics.get().pluginId)
 }
 
 private fun Project.adMobSetting(key: String, envVar: String, fallback: String): String {
@@ -35,16 +41,36 @@ android {
 
     defaultConfig {
         applicationId = "io.github.rabehx.securify"
-        versionCode = 20000
-        versionName = "2.0.0"
+        versionCode = 20100
+        versionName = "2.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // The foss and play flavors themselves come from the self.application convention plugin.
+    // Omit Google's encrypted DEPENDENCY_INFO_BLOCK so GitHub Release builds stay reproducible.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    packaging {
+        resources.excludes += "DebugProbesKt.bin"
+    }
+
+    // The foss and play flavors come from the self.application convention plugin.
     productFlavors {
         named("foss") {
-            configure<CrashlyticsExtension> { mappingFileUploadEnabled = false }
+            // Rei ships 64-bit native libraries; exclude incomplete 32-bit ABIs.
+            ndk {
+                abiFilters += listOf("arm64-v8a", "x86_64")
+            }
+            if (hasPlaySources) {
+                configure<CrashlyticsExtension> { mappingFileUploadEnabled = false }
+            }
         }
         named("play") {
+            ndk {
+                abiFilters += listOf("arm64-v8a", "x86_64")
+            }
             val adMobAppId = adMobSetting(
                 key = "admob.appId",
                 envVar = "ADMOB_APP_ID",
@@ -71,6 +97,7 @@ android {
             optimization {
                 enable = true
             }
+            vcsInfo.include = false
             proguardFiles("proguard-rules.pro")
             ndk.debugSymbolLevel = "SYMBOL_TABLE"
         }
@@ -81,9 +108,18 @@ android {
     }
 }
 
-// Foss builds have no google-services.json, and that is fine.
-configure<GoogleServicesPluginConfig> {
-    missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
+if (hasPlaySources) {
+    // Foss builds have no google-services.json, and should contain zero Crashlytics/GMS generated resources.
+    configure<GoogleServicesPluginConfig> {
+        missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
+    }
+    tasks.configureEach {
+        if (name.contains("Foss", ignoreCase = true) &&
+            (name.contains("Crashlytics", ignoreCase = true) || name.contains("GoogleServices", ignoreCase = true))
+        ) {
+            enabled = false
+        }
+    }
 }
 
 baselineProfile {
@@ -107,16 +143,22 @@ dependencies {
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.androidx.lifecycle.viewmodel.navigation3)
     implementation(libs.androidx.navigation3)
-    // Installs the Baseline Profile on devices that don't get it from Google Play (e.g. F-Droid).
+    // Installs the Baseline Profile on devices that don't get it from Google Play (e.g. GitHub Releases).
     implementation(libs.androidx.profileinstaller)
     implementation(libs.android.material)
     implementation(libs.tabler.icon)
 
     "playImplementation"(platform(libs.firebase.bom))
+    "playImplementation"(libs.integrity)
+    "playImplementation"(libs.kotlinx.coroutines.play.services)
     "playImplementation"(libs.bundles.ads)
     "playImplementation"(libs.bundles.firebase)
 
     testImplementation(libs.bundles.testing)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     "screenshotTestImplementation"(platform(libs.androidx.compose.bom))
     "screenshotTestImplementation"(libs.screenshot.validation.api)
     "screenshotTestImplementation"(libs.androidx.compose.ui.tooling)

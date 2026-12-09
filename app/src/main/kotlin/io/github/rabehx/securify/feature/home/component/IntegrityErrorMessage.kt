@@ -9,6 +9,7 @@ import io.github.rabehx.securify.core.data.model.PlayIntegrityFailure
 /** A message that tells the user why the Play Integrity check failed. */
 @Composable
 internal fun IntegrityError.message(): String = when (this) {
+    IntegrityError.NotAvailable -> stringResource(R.string.integrity_error_not_available)
     IntegrityError.ServerNotConfigured -> stringResource(R.string.integrity_error_api_url_unconfigured)
     IntegrityError.InsecureServerUrl -> stringResource(R.string.integrity_error_insecure_url)
     IntegrityError.CloudProjectNotConfigured -> stringResource(R.string.integrity_error_cloud_project_unconfigured)

@@ -42,7 +42,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         // Keep the splash up until the settings that pick the theme have loaded.
-        splashScreen.setKeepOnScreenCondition { viewModel.uiState.value is MainActivityUiState.Loading }
+        splashScreen.setKeepOnScreenCondition { viewModel.uiState.value.shouldKeepSplashScreen() }
         splashScreen.setOnExitAnimationListener(::playSplashExitAnimation)
 
         val ads = optionalAds.getOrNull()

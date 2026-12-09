@@ -9,8 +9,8 @@ import io.github.rabehx.securify.AppInitializer
 import io.github.rabehx.securify.ads.Ads
 
 /**
- * What a flavor may add to the app. The play flavor provides these from `src/play`;
- * foss provides nothing, so it gets no [Ads] and an empty set of initializers.
+ * What a flavor may add to the app. The play flavor provides [Ads] and Firebase/Ad initializers
+ * from `src/play`; `foss` adds nothing.
  */
 @Module
 @InstallIn(SingletonComponent::class)
