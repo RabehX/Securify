@@ -1,19 +1,17 @@
 package io.github.rabehx.securify.core.data.di
 
 import dagger.Binds
+import dagger.BindsOptionalOf
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import io.github.rabehx.securify.core.data.integrity.IntegrityTokenProvider
-import io.github.rabehx.securify.core.data.integrity.PlayIntegrityTokenProvider
 import io.github.rabehx.securify.core.data.model.IntegrityConfig
-import io.github.rabehx.securify.core.data.repository.AppCompatLanguageRepository
 import io.github.rabehx.securify.core.data.repository.AssetLegalDocumentRepository
 import io.github.rabehx.securify.core.data.repository.DefaultIntegrityRepository
 import io.github.rabehx.securify.core.data.repository.DefaultUserDataRepository
 import io.github.rabehx.securify.core.data.repository.IntegrityRepository
-import io.github.rabehx.securify.core.data.repository.LanguageRepository
 import io.github.rabehx.securify.core.data.repository.LegalDocumentRepository
 import io.github.rabehx.securify.core.data.repository.ReiSecurityScanRepository
 import io.github.rabehx.securify.core.data.repository.SecurityScanRepository
@@ -28,9 +26,6 @@ abstract class DataModule {
     internal abstract fun bindsUserDataRepository(repository: DefaultUserDataRepository): UserDataRepository
 
     @Binds
-    internal abstract fun bindsLanguageRepository(repository: AppCompatLanguageRepository): LanguageRepository
-
-    @Binds
     internal abstract fun bindsLegalDocumentRepository(repository: AssetLegalDocumentRepository): LegalDocumentRepository
 
     @Binds
@@ -39,8 +34,8 @@ abstract class DataModule {
     @Binds
     internal abstract fun bindsSecurityScanRepository(repository: ReiSecurityScanRepository): SecurityScanRepository
 
-    @Binds
-    internal abstract fun bindsIntegrityTokenProvider(provider: PlayIntegrityTokenProvider): IntegrityTokenProvider
+    @BindsOptionalOf
+    abstract fun optionalIntegrityTokenProvider(): IntegrityTokenProvider
 
     companion object {
         /** The network module only needs the server; the app configures it through [IntegrityConfig]. */

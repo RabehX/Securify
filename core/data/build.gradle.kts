@@ -15,9 +15,6 @@ dependencies {
     implementation(projects.core.datastore)
     implementation(projects.core.network)
     implementation(libs.rei)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.integrity)
-    implementation(libs.kotlinx.coroutines.play.services)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

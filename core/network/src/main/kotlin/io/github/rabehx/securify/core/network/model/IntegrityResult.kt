@@ -34,7 +34,7 @@ data class IntegrityResult(
         get() = hasDeviceVerdict(MEETS_STRONG_INTEGRITY)
 
     private fun hasDeviceVerdict(verdict: String): Boolean =
-        deviceIntegrity?.deviceRecognitionVerdict.orEmpty().contains(verdict)
+        verdict in deviceIntegrity?.deviceRecognitionVerdict.orEmpty()
 
     companion object {
         const val MEETS_BASIC_INTEGRITY = "MEETS_BASIC_INTEGRITY"

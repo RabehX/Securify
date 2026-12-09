@@ -10,11 +10,13 @@ import io.github.rabehx.securify.core.network.NetworkConfig
 import io.github.rabehx.securify.core.network.RetrofitIntegrityNetworkDataSource
 import io.github.rabehx.securify.core.network.api.IntegrityApi
 import kotlinx.serialization.json.Json
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
+import retrofit2.create
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.seconds
 
@@ -49,12 +51,15 @@ object NetworkModule {
                 }
             }
             .build()
+        val candidateUrl = (config.apiUrl.trim().removeSuffix("/") + "/")
+            .takeIf { config.apiUrl.isNotBlank() && it.toHttpUrlOrNull() != null }
+            ?: "https://localhost/"
         val retrofit = Retrofit.Builder()
-            // Retrofit needs a valid URL even when none is configured; the repository reports that case.
-            .baseUrl(config.apiUrl.ifBlank { "https://localhost" }.removeSuffix("/") + "/")
+            // Retrofit needs a valid URL even when none or a malformed one is configured; the repository reports that case.
+            .baseUrl(candidateUrl)
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .client(okHttp)
             .build()
-        return RetrofitIntegrityNetworkDataSource(retrofit.create(IntegrityApi::class.java))
+        return RetrofitIntegrityNetworkDataSource(retrofit.create<IntegrityApi>())
     }
 }

@@ -8,6 +8,7 @@ sealed interface IntegrityCheckResult {
 }
 
 sealed interface IntegrityError {
+    data object NotAvailable : IntegrityError
     data object ServerNotConfigured : IntegrityError
     data object InsecureServerUrl : IntegrityError
     data object CloudProjectNotConfigured : IntegrityError

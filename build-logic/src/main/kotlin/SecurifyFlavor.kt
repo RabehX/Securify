@@ -5,7 +5,7 @@ internal const val FLAVOR_DIMENSION = "distribution"
 
 /** Where the app is distributed. Every module with flavors uses this one list, so they always match. */
 enum class SecurifyFlavor(val isDefault: Boolean = false) {
-    /** F-Droid and GitHub releases: free software only, no Google services. */
+    /** GitHub Releases and Obtainium: ad-free, telemetry-free build with no Google services. */
     Foss(isDefault = true),
 
     /** Google Play: adds AdMob, ad consent and Firebase. */

@@ -23,6 +23,10 @@ object DispatchersModule {
     fun provideDefaultDispatcher(): CoroutineDispatcher = Dispatchers.Default
 
     @Provides
+    @MainDispatcher
+    fun provideMainDispatcher(): CoroutineDispatcher = Dispatchers.Main.immediate
+
+    @Provides
     @Singleton
     @ApplicationScope
     fun provideApplicationScope(

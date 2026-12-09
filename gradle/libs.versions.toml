@@ -27,7 +27,7 @@ javaxInject = "1"
 integrity = "1.6.0"
 okhttp = "5.5.1"
 retrofit = "3.0.0"
-rei = "2.0.0"
+rei = "2.1.0"
 tablerIcon = "3.50.0"
 screenshot = "0.0.1-alpha17"
 screenshotPlugin = "0.0.1-alpha16"
@@ -51,6 +51,8 @@ androidx-compose-animation = { group = "androidx.compose.animation", name = "ani
 androidx-compose-activity = { group = "androidx.activity", name = "activity-compose", version.ref = "androidxActivity" }
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 
 androidx-compose-material3-adaptive = { group = "androidx.compose.material3.adaptive", name = "adaptive" }
 

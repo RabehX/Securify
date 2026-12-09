@@ -15,10 +15,16 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.security.SecureRandom
+import java.util.Optional
 import javax.inject.Inject
 import javax.inject.Singleton
+import kotlin.jvm.optionals.getOrNull
 
 interface IntegrityRepository {
+    /** True when a Play Integrity token provider is bound in this build flavor. */
+    val isSupported: Boolean
+        get() = true
+
     /** Prepares Play Integrity in the background so the first check is faster. */
     suspend fun warmUp()
 
@@ -29,16 +35,23 @@ interface IntegrityRepository {
 @Singleton
 internal class DefaultIntegrityRepository @Inject constructor(
     private val networkDataSource: IntegrityNetworkDataSource,
-    private val tokenProvider: IntegrityTokenProvider,
+    private val optionalTokenProvider: Optional<IntegrityTokenProvider>,
     private val integrityConfig: IntegrityConfig,
     @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher,
 ) : IntegrityRepository {
 
     private val secureRandom = SecureRandom()
 
-    override suspend fun warmUp() = withContext(ioDispatcher) { tokenProvider.warmUp() }
+    override val isSupported: Boolean
+        get() = optionalTokenProvider.isPresent
+
+    override suspend fun warmUp() = withContext(ioDispatcher) {
+        optionalTokenProvider.getOrNull()?.warmUp() ?: Unit
+    }
 
     override suspend fun checkIntegrity(): IntegrityCheckResult = withContext(ioDispatcher) {
+        val tokenProvider = optionalTokenProvider.getOrNull()
+            ?: return@withContext IntegrityCheckResult.Failure(IntegrityError.NotAvailable)
         if (integrityConfig.serverUrl.isBlank()) {
             return@withContext IntegrityCheckResult.Failure(IntegrityError.ServerNotConfigured)
         }
@@ -77,17 +90,20 @@ private fun NetworkResponse<IntegrityResult>.toCheckResult(
     NetworkResponse.EmptyBody -> IntegrityCheckResult.Failure(IntegrityError.EmptyResponse)
     is NetworkResponse.Success -> {
         val serverError = body.error
-        if (!serverError.isNullOrBlank()) {
-            IntegrityCheckResult.Failure(IntegrityError.Server(serverError))
-        } else {
-            val details = body.requestDetails
-            val packageMismatch = details?.requestPackageName != null && details.requestPackageName != expectedPackageName
-            val hashMismatch = details?.requestHash != null && details.requestHash != expectedRequestHash
-            if (packageMismatch || hashMismatch) {
+        when {
+            !serverError.isNullOrBlank() -> IntegrityCheckResult.Failure(IntegrityError.Server(serverError))
+            !body.matchesRequest(expectedPackageName, expectedRequestHash) ->
                 IntegrityCheckResult.Failure(IntegrityError.VerificationMismatch)
-            } else {
-                IntegrityCheckResult.Success(body.asExternalModel())
-            }
+            else -> IntegrityCheckResult.Success(body.asExternalModel())
         }
     }
+}
+
+private fun IntegrityResult.matchesRequest(
+    expectedPackageName: String,
+    expectedRequestHash: String,
+): Boolean {
+    val details = requestDetails ?: return false
+    return details.requestPackageName == expectedPackageName &&
+        details.requestHash == expectedRequestHash
 }

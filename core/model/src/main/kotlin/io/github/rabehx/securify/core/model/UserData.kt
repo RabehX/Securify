@@ -19,6 +19,7 @@ enum class Language {
     SYSTEM,
     ENGLISH,
     ARABIC,
+    PORTUGUESE_BR,
 }
 
 // The enums below are stored by position, so only ever add new entries at the end.
