@@ -1,7 +1,7 @@
 [versions]
 androidGradlePlugin = "9.5.3"
 junit = "4.13.2"
-kotlin = "2.5.0"
+kotlin = "2.4.21"
 haze = "2.2.0"
 kotlinxCoroutines = "1.11.0"
 ksp = "2.3.15"

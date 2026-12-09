@@ -14,7 +14,7 @@ Securify is an Android root, tampering, hardware attestation, and Play Integrity
   - `Integrity`: seccomp, active debuggers, SELinux, Widevine
 - **Hardware Key Attestation**: Offline X.509 extension (`1.3.6.1.4.1.11129.2.1.17`) verification against `TEE` / `StrongBox` via `SecurityScanRepository` with Google SPKI root pinning, offline CRL checks, Proof-of-Possession, and spoofing probes. Available in both `foss` and `play`.
 - **Play Integrity API (`play` flavor only)**: Standard token requests verified over HTTPS against a configured backend via an optional `IntegrityTokenProvider` binding.
-- **UI**: Jetpack Compose, Material 3 Expressive, adaptive two-pane tablet/desktop layout, Haze 2.1 backdrops, AMOLED dark mode, and RTL-aware localization.
+- **UI**: Jetpack Compose, Material 3 Expressive, adaptive two-pane tablet/desktop layout, Haze 2.2 backdrops, AMOLED dark mode, and RTL-aware localization.
 - **Flavors**:
   - `foss` (default, GitHub Releases / Obtainium): no ads, no telemetry, no GMS / Play Integrity / Play Ads / UMP / Firebase SDKs, `DEPENDENCY_INFO_BLOCK` omitted.
   - `play`: Google Play build with Play Integrity, AdMob, UMP consent, and opt-in Firebase Crashlytics and Analytics.
@@ -24,7 +24,7 @@ Securify is an Android root, tampering, hardware attestation, and Play Integrity
 | Area | Technology |
 | :--- | :--- |
 | Language | Kotlin 2.4+ (K2) |
-| UI | Jetpack Compose 1.13, Material 3 Expressive 1.5, Haze 2.1 |
+| UI | Jetpack Compose 1.13, Material 3 Expressive 1.5, Haze 2.2 |
 | Navigation | AndroidX Navigation 3 (`androidx.navigation3`) |
 | DI | Dagger Hilt 2.60+ |
 | Storage | DataStore Core + ProtoBuf (`kotlinx.serialization.protobuf`) |

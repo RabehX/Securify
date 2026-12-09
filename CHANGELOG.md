@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Build Flavors (`foss` and `play`)**:
   - `foss` (default): Excludes Google Play Integrity, AdMob, UMP, and Firebase SDKs, strips `DEPENDENCY_INFO_BLOCK`, aligns native libraries to 16 KB pages, and publishes SLSA build provenance in GitHub Releases.
   - `play`: Google Play build with Play Integrity API, AdMob, UMP consent, and opt-in Firebase Crashlytics and Analytics.
-- **UI & Localization**: Material 3 Expressive components, Haze 2.1 backdrops (Solid, Frosted Blur, Liquid Glass), dynamic color, 8 color palettes, AMOLED dark mode, variable fonts (`Google Sans Flex`, `Google Sans Code`, `Noto Sans Arabic`), and added Brazilian Portuguese (`pt-BR`) alongside English and Arabic (RTL).
+- **UI & Localization**: Material 3 Expressive components, Haze 2.2 backdrops (Solid, Frosted Blur, Liquid Glass), dynamic color, 8 color palettes, AMOLED dark mode, variable fonts (`Google Sans Flex`, `Google Sans Code`, `Noto Sans Arabic`), and added Brazilian Portuguese (`pt-BR`) alongside English and Arabic (RTL).
 - **Modularization & Tooling**:
   - Split project into `:app`, `:baselineprofile`, `:core:model`, `:core:data`, `:core:common`, `:core:datastore`, `:core:designsystem`, `:core:network`, and `build-logic`.
   - Migrated to AndroidX Navigation 3, ProtoBuf DataStore, AppCompat per-app locales, animated splash screen, and generated Baseline and Startup Profiles.
