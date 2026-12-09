@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Test, Lint, 16KB Alignment & FOSS Purity
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Run unit tests across all modules
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: >
+          ./gradlew
+          testFossDebugUnitTest
+          :core:data:testDebugUnitTest
+          :core:datastore:testDebugUnitTest
+          :core:network:testDebugUnitTest
+          --no-daemon
+
+      - name: Run Compose screenshot tests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: >
+          ./gradlew
+          :app:validateFossDebugScreenshotTest
+          :core:designsystem:validateDebugScreenshotTest
+          --no-daemon
+
+      - name: Run Android Lint (foss release)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: ./gradlew :app:lintFossRelease --no-daemon
+
+      - name: Assemble FOSS release APK and verify R8 config
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: ./gradlew :app:assembleFossRelease --no-daemon
+
+      - name: Verify FOSS purity, ABI completeness, and 16KB page alignment
+        run: |
+          APK=$(find app/build/outputs/apk/foss/release -name "*.apk" | head -1)
+          if [ -z "$APK" ]; then
+            echo "::error::FOSS release APK not found"
+            exit 1
+          fi
+          TMPDIR=$(mktemp -d)
+          trap 'rm -rf "$TMPDIR"' EXIT
+          unzip -q "$APK" -d "$TMPDIR"
+
+          if grep -Eqa "Lcom/google/android/gms/|Lcom/google/android/play/|Lcom/google/android/ump/|Lcom/google/firebase/" "$TMPDIR"/classes*.dex; then
+            echo "::error::Proprietary Google Play/GMS/UMP/Firebase classes leaked into FOSS release APK!"
+            exit 1
+          fi
+
+          if [ -e "$TMPDIR/META-INF/version-control-info.textproto" ] || [ -e "$TMPDIR/DebugProbesKt.bin" ]; then
+            echo "::error::Non-reproducible VCS metadata or DebugProbesKt.bin leaked into FOSS release APK!"
+            exit 1
+          fi
+
+          python3 - "$APK" "$TMPDIR" <<'PY'
+          import os, subprocess, sys, zipfile
+
+          apk_path, extracted = sys.argv[1], sys.argv[2]
+          with zipfile.ZipFile(apk_path) as zf:
+              so_entries = [i for i in zf.infolist() if i.filename.startswith("lib/") and i.filename.endswith(".so")]
+              if not so_entries:
+                  sys.exit("No native libraries found in FOSS APK")
+              abis = {i.filename.split("/")[1] for i in so_entries}
+              for abi in abis:
+                  if not any(i.filename == f"lib/{abi}/librei.so" for i in so_entries):
+                      sys.exit(f"ABI directory lib/{abi} is missing librei.so")
+              with open(apk_path, "rb") as raw:
+                  for info in so_entries:
+                      if info.compress_type != zipfile.ZIP_STORED:
+                          sys.exit(f"{info.filename} must be stored uncompressed for 16KB page alignment")
+                      raw.seek(info.header_offset + 26)
+                      fn_len = int.from_bytes(raw.read(2), "little")
+                      ex_len = int.from_bytes(raw.read(2), "little")
+                      data_offset = info.header_offset + 30 + fn_len + ex_len
+                      if data_offset % 16384 != 0:
+                          sys.exit(f"{info.filename} ZIP offset {data_offset} is not 16KB-aligned")
+                      so_disk = os.path.join(extracted, info.filename)
+                      out = subprocess.check_output(["readelf", "-W", "-l", so_disk], text=True)
+                      for line in out.splitlines():
+                          if line.strip().startswith("LOAD"):
+                              align = int(line.split()[-1], 16)
+                              if align < 0x4000:
+                                  sys.exit(f"{info.filename} ELF LOAD segment alignment 0x{align:x} < 0x4000 (16KB)")
+          PY
