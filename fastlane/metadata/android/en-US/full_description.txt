@@ -1,0 +1,11 @@
+Securify checks Android devices for root access, runtime tampering, hooking frameworks, emulators, and hardware key attestation in a Material 3 Expressive interface.
+
+Features:
+• Root & Kernel: Magisk, KernelSU, APatch, SUSFS, su binaries, and mount checks.
+• Memory & Injection: inline hooks, GOT/PLT tampering, hidden shared libraries, and Zygote injection.
+• Hooking Frameworks: Zygisk, LSPosed, EdXposed, Frida, and attestation spoofing modules.
+• Emulator Detection: QEMU, hypervisor traps, virtual GPUs, and AVD artifacts.
+• System Integrity: SELinux, seccomp, active debuggers, property tampering, and Widevine DRM.
+• Offline Hardware Key Attestation: direct TEE and StrongBox X.509 certificate verification, bootloader lock state, Verified Boot (including custom AVB keys), vbmeta digest, and attested patch levels.
+• Material 3 Expressive UI: dynamic color, 8 palettes, pure AMOLED dark mode, Frosted Blur and Liquid Glass backdrops, two-pane layout on tablets, and multi-language RTL support.
+• GitHub edition contains no ads, analytics, or Google Play Services dependencies.

@@ -1,0 +1,5 @@
+• Added offline TEE and StrongBox Hardware Key Attestation with Verified Boot and certificate chain verification.
+• Removed Google Play, GMS, and Firebase dependencies from the GitHub edition.
+• Added adaptive two-pane layout for tablets, foldables, and desktop mode.
+• Added Markdown scan report sharing.
+• Rebuilt the UI with Material 3 Expressive, Haze 2.1 backdrops, and Navigation 3.

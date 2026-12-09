@@ -1,12 +1,12 @@
 # Terms of Service
 
-**Last updated:** November 19, 2026
+**Last updated:** December 9, 2026
 
 Please read these Terms of Service ("Terms") before using Securify ("the App"). By using the App, you agree to these Terms.
 
 ## 1. Use of the App
 
-Securify helps you inspect your Android device for root access, tampering, hooking frameworks, emulator artifacts, and Google Play Integrity verdicts. You agree to use the App only for lawful purposes and not to abuse or disrupt any verification backend or third-party service used by the App.
+Securify helps you inspect your Android device for root access, tampering, hooking frameworks, emulator artifacts, offline Hardware Key Attestation (`TEE` / `StrongBox`), and Google Play Integrity verdicts (Google Play edition). You agree to use the App only for lawful purposes and not to abuse or disrupt any verification backend or third-party service used by the App.
 
 ## 2. Open-Source License
 

@@ -7,82 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-## [2.0.0] - Unreleased
+## [2.1.0] - 2026-12-09
 
 ### Added
-- **On-Device Security Checks**: Detection across five domains:
-  - *Root & Kernel*: Magisk, KernelSU, APatch, SUSFS, `su` binaries, abnormal mounts
-  - *Memory & Injection*: inline hooks, GOT/PLT hooks, Zygote tampering
-  - *Hooking Frameworks*: Zygisk, LSPosed, Frida artifacts
-  - *Emulators*: QEMU, hypervisors, virtual GPU renderers
-  - *System Integrity*: SELinux, seccomp, active debuggers, Widevine
-- **Dual Flavor Split**:
-  - `foss` (default): ad-free, telemetry-free build with zero Google Play Ads or Firebase dependencies.
-  - `play`: Google Play edition with AdMob (Native & App Open ads), UMP consent management, and opt-in Firebase Crashlytics & Analytics.
-- **Standard Play Integrity Verification**: Token provider warm-up, single-use random `requestHash`, HTTPS enforcement, `requestDetails` verification, and typed handling for Play Protect and App Access Risk verdicts.
-- **Material 3 Expressive UI & Haze 2.1**: Dynamic color (Android 12+), 8 WGSN 2026 seed palettes, AMOLED pure-black dark mode, Solid / Frosted Blur / Liquid Glass backdrops, variable fonts (`Google Sans Flex`, `Google Sans Code`, `Noto Sans Arabic`), and full Arabic RTL support.
-- **Architecture & Toolchain**:
-  - Multi-module structure: `:app`, `:baselineprofile`, `:core:model`, `:core:data`, `:core:common`, `:core:datastore`, `:core:designsystem`, `:core:network`, and composite `build-logic` convention plugins.
-  - AndroidX Navigation 3 type-safe back stack, ProtoBuf-backed DataStore, AppCompat per-app language storage, animated shield-to-cookie splash screen, and Baseline Profile benchmark setup.
-  - Android 17 (`compileSdk = 37.2`, `targetSdk = 37`, `minSdk = 26`), Gradle 9.9+, AGP 9.5+, R8 Full Mode (`optimization {}`), and `SYMBOL_TABLE` native symbols.
+- **Offline Hardware Key Attestation**: Verifies Android Keystore `TEE` and `StrongBox` X.509 certificate chains (`1.3.6.1.4.1.11129.2.1.17`) locally without Google Play Services, including Google RSA-4096 and EC P-384 SPKI root pinning, offline CRL checks, Proof-of-Possession, bootloader lock state, Verified Boot (including custom AVB keys), `vbmeta` and APEX digests, RKP/Factory provisioning, and attested patch levels.
+- **Expanded On-Device Security Checks**: Updated to 60 threat codes across five domains (`Root`, `Injection`, `Framework`, `Emulator`, `Integrity`), separating active tamper findings from non-blocking policy and environment advisories.
+- **Adaptive Layout & Report Export**: Two-pane layout on large screens and Markdown scan report sharing.
+- **Build Flavors (`foss` and `play`)**:
+  - `foss` (default): Excludes Google Play Integrity, AdMob, UMP, and Firebase SDKs, strips `DEPENDENCY_INFO_BLOCK`, aligns native libraries to 16 KB pages, and publishes SLSA build provenance in GitHub Releases.
+  - `play`: Google Play build with Play Integrity API, AdMob, UMP consent, and opt-in Firebase Crashlytics and Analytics.
+- **UI & Localization**: Material 3 Expressive components, Haze 2.1 backdrops (Solid, Frosted Blur, Liquid Glass), dynamic color, 8 color palettes, AMOLED dark mode, variable fonts (`Google Sans Flex`, `Google Sans Code`, `Noto Sans Arabic`), and added Brazilian Portuguese (`pt-BR`) alongside English and Arabic (RTL).
+- **Modularization & Tooling**:
+  - Split project into `:app`, `:baselineprofile`, `:core:model`, `:core:data`, `:core:common`, `:core:datastore`, `:core:designsystem`, `:core:network`, and `build-logic`.
+  - Migrated to AndroidX Navigation 3, ProtoBuf DataStore, AppCompat per-app locales, animated splash screen, and generated Baseline and Startup Profiles.
+  - Updated toolchain to Android 17 (`compileSdk = 37.2`, `targetSdk = 37`, `minSdk = 26`), Gradle 9.9+, AGP 9.5+, R8 Full Mode, and 64-bit-only native packaging (`arm64-v8a`, `x86_64`).
 
 ### Changed
-- Consolidated reusable design system primitives, haptics, and typography into `:core:designsystem`.
-- Isolated Retrofit/OkHttp networking in `:core:network` and security scan / Play Integrity data sources behind `:core:data` repositories.
-- Updated Play Store & FOSS release workflow for flavor-scoped APKs.
+- Moved shared UI components, typography, and haptics into `:core:designsystem`.
+- Moved Retrofit and OkHttp into `:core:network` and exposed security and integrity repositories from `:core:data`.
+- Updated CI and release workflows for flavor isolation and 16 KB alignment checks.
 
 ### Removed
-- Removed duplicated legacy UI components, unused resources, old hardware-info/logcat-export views, and legacy docs configs.
+- Removed duplicated UI components, unused resources, old hardware-info and logcat-export screens, and legacy documentation configs.
 
 ---
 
 ## [1.4.0] - 2026-05-30
 
 ### Added
-- **First Open-Source Release**: Full Kotlin & Jetpack Compose Android application codebase published to GitHub.
-- Google Play Integrity API provider and backend verification integration.
+- Initial open-source release built with Kotlin and Jetpack Compose.
+- Google Play Integrity API verification with backend decoding.
 - On-device root and KernelSU detection.
-- Automated GitHub Actions release pipeline with SHA-256 APK checksum generation.
-- Material 3 Expressive UI with dynamic color, custom seed picker, and pure AMOLED black theme.
-- Device & system hardware inspector (ABI, kernel version, fingerprint, patch level).
-- Per-app language switcher supporting English and Arabic.
-- Logcat diagnostic export via Android Storage Access Framework.
-- Markdown viewer for Privacy Policy and Terms of Service.
-- Unit test suite for `HomeViewModel` and `IntegrityRepository`.
-
----
-
-## [1.3.0] - 2024-01-24
-
-### Changed
-- Rebuilt application using Kotlin and Jetpack Compose.
-- Migrated architecture to MVVM with ProtoBuf DataStore preferences.
-- Added Export Logcat diagnostic utility.
-- Added Android 15 platform support.
-- Introduced Dagger Hilt dependency injection.
-- Added device info encryption and masking.
-
----
-
-## [1.1.0] - 2024-01-24
-
-### Added
-- Device info hiding and quick screenshot sharing.
-- Arabic language localization.
-- Kernel version display.
-- Enhanced root detection checks (up to 20 heuristics).
-
----
-
-## [1.0.0] - 2023-12-31
-
-### Added
-- Initial project release.
-- Core root detection for Magisk and KernelSU.
-- Material Design 3 user interface with dynamic color.
-
-[2.0.0]: https://github.com/RabehX/Securify/compare/v1.4.0...HEAD
-[1.4.0]: https://github.com/RabehX/Securify/compare/v1.3.0...v1.4.0
-[1.3.0]: https://github.com/RabehX/Securify/compare/v1.1.0...v1.3.0
-[1.1.0]: https://github.com/RabehX/Securify/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/RabehX/Securify/releases/tag/v1.0.0
