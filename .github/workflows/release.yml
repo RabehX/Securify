@@ -118,7 +118,7 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          name: Securify ${{ env.TAG }}
+          name: ${{ env.VERSION }}
           body: |
             ## What's Changed
 
