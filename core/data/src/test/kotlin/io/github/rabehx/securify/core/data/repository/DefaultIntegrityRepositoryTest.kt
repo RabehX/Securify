@@ -18,8 +18,10 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Optional
 
 class DefaultIntegrityRepositoryTest {
 
@@ -28,9 +30,12 @@ class DefaultIntegrityRepositoryTest {
     private val networkDataSource = FakeIntegrityNetworkDataSource()
     private val tokenProvider = FakeIntegrityTokenProvider()
 
-    private fun repository(apiUrl: String = "https://integrity.example.com") = DefaultIntegrityRepository(
+    private fun repository(
+        apiUrl: String = "https://integrity.example.com",
+        provider: IntegrityTokenProvider? = tokenProvider,
+    ) = DefaultIntegrityRepository(
         networkDataSource = networkDataSource,
-        tokenProvider = tokenProvider,
+        optionalTokenProvider = Optional.ofNullable(provider),
         integrityConfig = IntegrityConfig(
             serverUrl = apiUrl,
             cloudProjectNumber = 1L,
@@ -38,6 +43,17 @@ class DefaultIntegrityRepositoryTest {
         ),
         ioDispatcher = testDispatcher,
     )
+
+    @Test
+    fun `reports unsupported and NotAvailable when no token provider is bound in FOSS`() = testScope.runTest {
+        val repo = repository(provider = null)
+
+        assertFalse(repo.isSupported)
+        repo.warmUp()
+        assertEquals(IntegrityCheckResult.Failure(IntegrityError.NotAvailable), repo.checkIntegrity())
+        assertEquals(0, tokenProvider.warmUps)
+        assertEquals(0, tokenProvider.requests)
+    }
 
     @Test
     fun `fails without contacting Google when no server is configured`() = testScope.runTest {
@@ -49,8 +65,17 @@ class DefaultIntegrityRepositoryTest {
 
     @Test
     fun `sends the token with the same request hash and returns the verdict`() = testScope.runTest {
-        val verdict = IntegrityResult(deviceIntegrity = DeviceIntegrity(listOf(IntegrityResult.MEETS_DEVICE_INTEGRITY)))
-        networkDataSource.response = NetworkResponse.Success(verdict)
+        networkDataSource.responseFactory = { req ->
+            NetworkResponse.Success(
+                IntegrityResult(
+                    requestDetails = RequestDetails(
+                        requestPackageName = req.packageName,
+                        requestHash = req.requestHash,
+                    ),
+                    deviceIntegrity = DeviceIntegrity(listOf(IntegrityResult.MEETS_DEVICE_INTEGRITY)),
+                ),
+            )
+        }
 
         val result = repository().checkIntegrity()
 
@@ -62,7 +87,16 @@ class DefaultIntegrityRepositoryTest {
 
     @Test
     fun `request hashes are random`() = testScope.runTest {
-        networkDataSource.response = NetworkResponse.Success(IntegrityResult())
+        networkDataSource.responseFactory = { req ->
+            NetworkResponse.Success(
+                IntegrityResult(
+                    requestDetails = RequestDetails(
+                        requestPackageName = req.packageName,
+                        requestHash = req.requestHash,
+                    ),
+                ),
+            )
+        }
         val repository = repository()
 
         repository.checkIntegrity()
@@ -151,6 +185,56 @@ class DefaultIntegrityRepositoryTest {
                 IntegrityResult(
                     requestDetails = RequestDetails(
                         requestPackageName = "com.other.app",
+                        requestHash = req.requestHash,
+                    ),
+                ),
+            )
+        }
+
+        assertEquals(
+            IntegrityCheckResult.Failure(IntegrityError.VerificationMismatch),
+            repository().checkIntegrity(),
+        )
+    }
+
+    @Test
+    fun `rejects response when requestDetails is missing`() = testScope.runTest {
+        networkDataSource.response = NetworkResponse.Success(
+            IntegrityResult(deviceIntegrity = DeviceIntegrity(listOf(IntegrityResult.MEETS_STRONG_INTEGRITY))),
+        )
+
+        assertEquals(
+            IntegrityCheckResult.Failure(IntegrityError.VerificationMismatch),
+            repository().checkIntegrity(),
+        )
+    }
+
+    @Test
+    fun `rejects response when requestDetails requestHash is null`() = testScope.runTest {
+        networkDataSource.responseFactory = { req ->
+            NetworkResponse.Success(
+                IntegrityResult(
+                    requestDetails = RequestDetails(
+                        requestPackageName = req.packageName,
+                        requestHash = null,
+                    ),
+                ),
+            )
+        }
+
+        assertEquals(
+            IntegrityCheckResult.Failure(IntegrityError.VerificationMismatch),
+            repository().checkIntegrity(),
+        )
+    }
+
+    @Test
+    fun `rejects response when requestDetails packageName is null`() = testScope.runTest {
+        networkDataSource.responseFactory = { req ->
+            NetworkResponse.Success(
+                IntegrityResult(
+                    requestDetails = RequestDetails(
+                        requestPackageName = null,
                         requestHash = req.requestHash,
                     ),
                 ),

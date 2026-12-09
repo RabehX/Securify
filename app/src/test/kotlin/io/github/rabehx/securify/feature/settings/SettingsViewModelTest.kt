@@ -9,22 +9,23 @@ import io.github.rabehx.securify.core.model.UserData
 import io.github.rabehx.securify.testing.FakeLanguageRepository
 import io.github.rabehx.securify.testing.FakeLegalDocumentRepository
 import io.github.rabehx.securify.testing.FakeUserDataRepository
+import io.github.rabehx.securify.testing.MainDispatcherRule
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 class SettingsViewModelTest {
+
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule()
 
     private val userDataRepository = FakeUserDataRepository()
     private val languageRepository = FakeLanguageRepository()
@@ -33,13 +34,7 @@ class SettingsViewModelTest {
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
         viewModel = SettingsViewModel(userDataRepository, languageRepository, legalDocumentRepository)
-    }
-
-    @After
-    fun tearDown() {
-        Dispatchers.resetMain()
     }
 
     @Test
@@ -58,8 +53,10 @@ class SettingsViewModelTest {
     @Test
     fun `setLanguage switches the app language`() = runTest {
         viewModel.setLanguage(Language.ARABIC)
-
         assertEquals(Language.ARABIC, languageRepository.language.value)
+
+        viewModel.setLanguage(Language.PORTUGUESE_BR)
+        assertEquals(Language.PORTUGUESE_BR, languageRepository.language.value)
     }
 
     @Test

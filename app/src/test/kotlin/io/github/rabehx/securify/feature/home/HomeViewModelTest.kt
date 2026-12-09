@@ -9,38 +9,29 @@ import io.github.rabehx.securify.core.model.IntegrityVerdict
 import io.github.rabehx.securify.core.model.SecurityDomain
 import io.github.rabehx.securify.testing.FakeIntegrityRepository
 import io.github.rabehx.securify.testing.FakeSecurityScanRepository
+import io.github.rabehx.securify.testing.MainDispatcherRule
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.setMain
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 class HomeViewModelTest {
 
     private val testDispatcher = StandardTestDispatcher()
+
+    @get:Rule
+    val mainDispatcherRule = MainDispatcherRule(testDispatcher)
+
     private val integrityRepository = FakeIntegrityRepository()
     private val scanRepository = FakeSecurityScanRepository()
-
-    @Before
-    fun setUp() {
-        Dispatchers.setMain(testDispatcher)
-    }
-
-    @After
-    fun tearDown() {
-        Dispatchers.resetMain()
-    }
 
     private fun viewModel() = HomeViewModel(integrityRepository, scanRepository)
 
@@ -223,5 +214,38 @@ class HomeViewModelTest {
 
         assertTrue(SecurityDomain.Root in viewModel.uiState.value.failedDomains)
         assertFalse(viewModel.uiState.value.isScanCompleted)
+    }
+
+    @Test
+    fun `foss scanDevice consumes embedded hardware attestation in a single pass without calling Play Integrity`() =
+        runTest(testDispatcher) {
+            integrityRepository.isSupported = false
+            val viewModel = viewModel()
+
+            viewModel.scanDevice()
+            runCurrent()
+
+            assertEquals(0, integrityRepository.warmUpCalls)
+            assertEquals(0, integrityRepository.checkCalls)
+            assertEquals(0, scanRepository.hardwareCheckCalls)
+            assertEquals(SecurityDomain.entries.toSet(), viewModel.uiState.value.domainReports.keys)
+            assertTrue(viewModel.uiState.value.hardwareAttestation is HardwareAttestationUiState.Verified)
+            assertEquals(DeviceOverviewStatus.FullyProtected, viewModel.uiState.value.overviewStatus)
+            assertTrue(viewModel.uiState.value.isScanCompleted)
+
+            advanceUntilIdle()
+            assertFalse(viewModel.uiState.value.isScanCompleted)
+        }
+
+    @Test
+    fun `standalone checkHardwareAttestation queries hardware attestation directly`() = runTest(testDispatcher) {
+        val viewModel = viewModel()
+
+        viewModel.checkHardwareAttestation()
+        runCurrent()
+
+        assertEquals(1, scanRepository.hardwareCheckCalls)
+        assertTrue(viewModel.uiState.value.hardwareAttestation is HardwareAttestationUiState.Verified)
+        assertTrue(viewModel.uiState.value.isScanCompleted)
     }
 }

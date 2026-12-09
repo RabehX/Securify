@@ -1,17 +1,24 @@
 package io.github.rabehx.securify.testing
 
+import io.github.rabehx.securify.core.data.model.HardwareAttestationResult
 import io.github.rabehx.securify.core.data.model.IntegrityCheckResult
+import io.github.rabehx.securify.core.data.repository.DeviceScanResult
 import io.github.rabehx.securify.core.data.repository.IntegrityRepository
 import io.github.rabehx.securify.core.data.repository.LanguageRepository
 import io.github.rabehx.securify.core.data.repository.LegalDocumentRepository
 import io.github.rabehx.securify.core.data.repository.SecurityScanRepository
 import io.github.rabehx.securify.core.data.repository.UserDataRepository
+import io.github.rabehx.securify.core.model.HardwareAttestation
+import io.github.rabehx.securify.core.model.HardwareProvisioningMethod
+import io.github.rabehx.securify.core.model.HardwareRootTrust
+import io.github.rabehx.securify.core.model.HardwareSecurityLevel
 import io.github.rabehx.securify.core.model.IntegrityVerdict
 import io.github.rabehx.securify.core.model.Language
 import io.github.rabehx.securify.core.model.LegalDocument
 import io.github.rabehx.securify.core.model.ScanReport
 import io.github.rabehx.securify.core.model.SecurityDomain
 import io.github.rabehx.securify.core.model.UserData
+import io.github.rabehx.securify.core.model.VerifiedBootState
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -46,7 +53,9 @@ class FakeLegalDocumentRepository : LegalDocumentRepository {
     }
 }
 
-class FakeIntegrityRepository : IntegrityRepository {
+class FakeIntegrityRepository(
+    override var isSupported: Boolean = true,
+) : IntegrityRepository {
     var warmUpCalls = 0
     var checkCalls = 0
 
@@ -63,9 +72,29 @@ class FakeIntegrityRepository : IntegrityRepository {
     }
 }
 
+internal fun sampleVerifiedHardwareAttestation() = HardwareAttestation(
+    isVerified = true,
+    attestationSecurityLevel = HardwareSecurityLevel.TrustedEnvironment,
+    keyMintSecurityLevel = HardwareSecurityLevel.TrustedEnvironment,
+    bootloaderLocked = true,
+    verifiedBootState = VerifiedBootState.Verified,
+    rootOfTrustHardwareEnforced = true,
+    challengeVerified = true,
+    chainVerified = true,
+    rootTrust = HardwareRootTrust.GoogleHardwareEc2026,
+    provisioningMethod = HardwareProvisioningMethod.RemotelyProvisioned,
+    halGeneration = "KeyMint 4.0",
+    certificateActive = true,
+    proofOfPossessionVerified = true,
+    strongBoxCrossCheckPassed = true,
+)
+
 class FakeSecurityScanRepository : SecurityScanRepository {
     val scanCalls = mutableListOf<SecurityDomain>()
     val failingDomains = mutableSetOf<SecurityDomain>()
+    var hardwareCheckCalls = 0
+    var hardwareAttestationResult: HardwareAttestationResult =
+        HardwareAttestationResult.Success(sampleVerifiedHardwareAttestation())
 
     /** Set to make scans wait until it completes. */
     var gate: CompletableDeferred<Unit>? = null
@@ -75,5 +104,16 @@ class FakeSecurityScanRepository : SecurityScanRepository {
         gate?.await()
         if (domain in failingDomains) throw IllegalStateException("$domain probe failed")
         return ScanReport(threats = emptyList())
+    }
+
+    override suspend fun scanAll(): DeviceScanResult = DeviceScanResult(
+        domainReports = SecurityDomain.entries.associateWith { domain -> runCatching { scan(domain) } },
+        hardwareAttestation = hardwareAttestationResult,
+    )
+
+    override suspend fun checkHardwareAttestation(): HardwareAttestationResult {
+        hardwareCheckCalls++
+        gate?.await()
+        return hardwareAttestationResult
     }
 }
