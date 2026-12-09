@@ -1,0 +1,11 @@
+O Securify verifica dispositivos Android quanto a acesso root, adulteração em tempo de execução, frameworks de hooking, emuladores e atestação de chaves em hardware, em uma interface Material 3 Expressive.
+
+Recursos:
+• Root e Kernel: Magisk, KernelSU, APatch, SUSFS, binários su e pontos de montagem.
+• Memória e Injeção: hooks inline e GOT/PLT, bibliotecas ocultas e injeção no Zygote.
+• Frameworks de Hooking: Zygisk, LSPosed, EdXposed, Frida e módulos de falsificação de atestação.
+• Detecção de Emulador: QEMU, traps de hipervisor, GPUs virtuais e artefatos de AVD.
+• Integridade do Sistema: SELinux, seccomp, depuradores ativos, adulteração de propriedades e Widevine.
+• Atestação de Hardware Offline: verificação direta da cadeia X.509 via TEE e StrongBox, estado do bootloader, Verified Boot (incluindo chaves AVB personalizadas), resumo vbmeta e nível do patch de segurança.
+• Interface Material 3 Expressive: cores dinâmicas, modo escuro AMOLED, efeitos de desfoque e vidro, layout de dois painéis em tablets e suporte a vários idiomas com RTL.
+• A edição GitHub não inclui anúncios, telemetria nem Google Play Services.

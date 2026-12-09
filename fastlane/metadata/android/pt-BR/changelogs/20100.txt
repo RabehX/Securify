@@ -1,0 +1,4 @@
+• Adicionada atestação de chaves em hardware (TEE e StrongBox) offline.
+• Removidas as dependências do Google Play, GMS e Firebase da edição GitHub.
+• Adicionado layout de dois painéis para tablets e compartilhamento de relatório em Markdown.
+• Adicionado suporte completo ao português do Brasil (pt-BR).

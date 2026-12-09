@@ -1,0 +1,405 @@
+<resources>
+    <!-- Home -->
+    <string name="overview">Visão geral</string>
+    <string name="detections">Detecções</string>
+    <string name="hardware_attestation">Atestação de Hardware</string>
+    <string name="hardware_attestation_desc">TEE / StrongBox, Inicialização Verificada, cadeia de chaves</string>
+    <string name="play_integrity">Play Integrity</string>
+    <string name="play_integrity_desc">Veredito do dispositivo, reconhecimento do app, licença</string>
+    <string name="share_report">Compartilhar Relatório</string>
+    <string name="details_select_prompt">Selecione um domínio ou verificação de atestação para inspecionar os detalhes.</string>
+
+    <!-- Settings -->
+    <string name="settings">Configurações</string>
+    <string name="settings_general">Geral</string>
+    <string name="settings_appearance">Aparência</string>
+    <string name="settings_google">Google</string>
+    <string name="settings_legal">Aspectos Legais</string>
+    <string name="settings_ads">Anúncios</string>
+    <string name="settings_about">Sobre</string>
+
+    <!-- Settings - General -->
+    <string name="language">Idioma</string>
+
+    <!-- Settings - Appearance -->
+    <string name="dynamic_color">Cor Dinâmica</string>
+    <string name="dynamic_color_desc">Aplicar a cor do papel de parede ao tema do app</string>
+    <string name="amoled_theme">Tema AMOLED</string>
+    <string name="amoled_theme_desc">Aplicar preto puro quando o modo escuro estiver ativo</string>
+    <string name="backdrop_effect">Efeito de Fundo</string>
+    <string name="backdrop_effect_none">Sólido</string>
+    <string name="backdrop_effect_none_desc">Superfícies opacas, menor uso de GPU</string>
+    <string name="backdrop_effect_blur">Desfoque Fosco</string>
+    <string name="backdrop_effect_blur_desc">Desfoque translúcido do plano de fundo</string>
+    <string name="backdrop_effect_glass">Vidro Líquido</string>
+    <string name="backdrop_effect_glass_desc">Efeito translúcido de refração de vidro</string>
+    <string name="theme">Tema</string>
+    <string name="theme_color">Cor do Tema</string>
+    <string name="theme_color_transformative_teal">Azul-petróleo Transformador</string>
+    <string name="theme_color_electric_fuchsia">Fúcsia Elétrico</string>
+    <string name="theme_color_blue_aura">Aura Azul</string>
+    <string name="theme_color_amber_haze">Névoa Âmbar</string>
+    <string name="theme_color_jelly_mint">Menta Gelatina</string>
+    <string name="theme_color_fresh_purple">Roxo Vibrante</string>
+    <string name="theme_color_green_glow">Brilho Verde</string>
+    <string name="theme_color_cocoa_powder">Cacau em Pó</string>
+    <string name="system_default">Padrão do Sistema</string>
+    <string name="light">Claro</string>
+    <string name="dark">Escuro</string>
+
+    <!-- Settings - Google -->
+    <string name="crashlytics">Crashlytics</string>
+    <string name="crashlytics_desc">Enviar relatórios de falhas para ajudar a corrigir erros</string>
+    <string name="analytics">Analytics</string>
+    <string name="analytics_desc">Enviar dados anônimos de uso</string>
+
+    <!-- Settings - Legal -->
+    <string name="privacy_policy">Política de Privacidade</string>
+    <string name="terms_of_service">Termos de Serviço</string>
+    <string name="failed_to_load_document">Falha ao carregar o documento</string>
+    <string name="ad_privacy_options">Opções de Privacidade de Anúncios</string>
+    <string name="ad_privacy_options_desc">Gerenciar personalização de anúncios e consentimento</string>
+
+    <!-- Settings - About -->
+    <string name="github">GitHub</string>
+    <string name="telegram">Telegram</string>
+
+    <!-- Play Integrity -->
+    <string name="device_recognition_verdict">Veredito de Reconhecimento do Dispositivo</string>
+    <string name="app_recognition_verdict">Veredito de Reconhecimento do App</string>
+    <string name="app_licensing_verdict">Veredito de Licenciamento do App</string>
+    <string name="certificate_sha256">SHA-256 do Certificado</string>
+    <string name="play_protect_title">Google Play Protect</string>
+    <string name="play_protect_clean">Nenhum app nocivo detectado</string>
+    <string name="play_protect_no_data">Nenhuma verificação do Play Protect ainda</string>
+    <string name="play_protect_possible_risk">O Google Play Protect está desativado</string>
+    <string name="play_protect_warning">Apps potencialmente nocivos detectados</string>
+    <string name="play_protect_dangerous">Malware perigoso detectado</string>
+    <string name="app_access_risk_title">Risco de Acesso do App</string>
+    <string name="app_access_risk_clean">Nenhuma captura ou sobreposição de tela detectada</string>
+    <string name="integrity_verdict_licensed">Licenciado</string>
+    <string name="integrity_verdict_unlicensed">Não licenciado</string>
+    <string name="integrity_verdict_play_recognized">Reconhecido pelo Google Play</string>
+    <string name="integrity_verdict_unrecognized">Versão Não Reconhecida</string>
+    <string name="integrity_verdict_unevaluated">Não avaliado</string>
+    <string name="integrity_verdict_passed">Aprovado</string>
+    <string name="integrity_verdict_not_met">Não atendido</string>
+    <string name="integrity_requesting">Solicitando…</string>
+    <string name="integrity_run">Verificar Dispositivo</string>
+    <string name="integrity_basic">Integridade Básica</string>
+    <string name="integrity_device">Integridade do Dispositivo</string>
+    <string name="integrity_strong">Integridade Forte</string>
+    <string name="integrity_failed">Reprovado</string>
+    <string name="integrity_retry">Tentar novamente</string>
+
+    <!-- Play Integrity Error Codes -->
+    <string name="integrity_code_api_not_available">API Indisponível</string>
+    <string name="integrity_code_play_store_not_found">Play Store Não Encontrada</string>
+    <string name="integrity_code_network_error">Erro de Rede</string>
+    <string name="integrity_code_app_not_installed">App Não Instalado</string>
+    <string name="integrity_code_play_services_not_found">Play Services Não Encontrado</string>
+    <string name="integrity_code_uid_mismatch">Incompatibilidade de UID do App</string>
+    <string name="integrity_code_too_many_requests">Solicitações em Excesso</string>
+    <string name="integrity_code_cannot_bind">Não É Possível Vincular ao Serviço</string>
+    <string name="integrity_code_server_unavailable">Servidor do Google Indisponível</string>
+    <string name="integrity_code_play_store_outdated">Play Store Desatualizada</string>
+    <string name="integrity_code_play_services_outdated">Play Services Desatualizado</string>
+    <string name="integrity_code_cloud_project_invalid">Projeto na Nuvem Inválido</string>
+    <string name="integrity_code_request_hash_too_long">Hash da Solicitação Muito Longo</string>
+    <string name="integrity_code_client_transient">Erro Temporário do Cliente</string>
+    <string name="integrity_code_token_provider_invalid">Provedor de Token Expirado</string>
+    <string name="integrity_code_internal_error">Erro Interno</string>
+    <string name="integrity_code_unknown">Erro Desconhecido</string>
+
+    <!-- Play Integrity Error Messages -->
+    <string name="integrity_error_prefix">Falha no Play Integrity: %1$s (%2$d). %3$s</string>
+    <string name="integrity_error_prefix_short">Falha no Play Integrity: %1$s (%2$d)</string>
+    <string name="integrity_error_generic">Falha no Play Integrity: %1$s</string>
+    <string name="integrity_help_api_not_available">O Play Integrity não é compatível com este dispositivo.</string>
+    <string name="integrity_help_play_store_not_found">Instale ou ative a Google Play Store.</string>
+    <string name="integrity_help_network_error">Verifique a conexão de rede e tente novamente.</string>
+    <string name="integrity_help_app_not_installed">Instale o app pela Google Play.</string>
+    <string name="integrity_help_play_services_not_found">Instale ou ative o Google Play Services.</string>
+    <string name="integrity_help_uid_mismatch">O UID do app não corresponde à instalação da Play Store.</string>
+    <string name="integrity_help_too_many_requests">Solicitações em excesso. Tente novamente mais tarde.</string>
+    <string name="integrity_help_cannot_bind">Atualize a Google Play Store e tente novamente.</string>
+    <string name="integrity_help_server_unavailable">Os servidores do Google estão temporariamente indisponíveis.</string>
+    <string name="integrity_help_play_store_outdated">Atualize a Google Play Store.</string>
+    <string name="integrity_help_play_services_outdated">Atualize o Google Play Services.</string>
+    <string name="integrity_help_cloud_project_invalid">O número do projeto do Google Cloud é inválido ou não está vinculado.</string>
+    <string name="integrity_help_request_hash_too_long">O hash da solicitação excede o limite de 500 caracteres.</string>
+    <string name="integrity_help_client_transient">Erro temporário. Tente novamente.</string>
+    <string name="integrity_help_token_provider_invalid">A sessão expirou. Tente novamente.</string>
+    <string name="integrity_help_internal_error">Erro interno do Play Integrity. Tente novamente.</string>
+    <string name="integrity_error_not_available">O Play Integrity não está incluído na edição FOSS.</string>
+    <string name="integrity_error_cloud_project_unconfigured">O Play Integrity não está configurado nesta compilação.</string>
+    <string name="integrity_error_api_url_unconfigured">A URL do servidor de verificação não está configurada nesta compilação.</string>
+    <string name="integrity_error_insecure_url">A URL do servidor de verificação deve usar HTTPS.</string>
+    <string name="integrity_error_empty_response">O servidor de verificação retornou uma resposta vazia.</string>
+    <string name="integrity_error_verification_mismatch">A resposta de verificação não correspondeu a esta solicitação.</string>
+    <string name="integrity_error_http_failed">Falha na verificação (%1$d): %2$s</string>
+
+    <!-- Overview Status -->
+    <string name="status_checking">Verificando…</string>
+    <string name="status_check_failed">Falha na Verificação</string>
+    <string name="status_ready_to_scan">Pronto para Verificar</string>
+    <string name="status_scanning">Verificando Dispositivo…</string>
+    <string name="status_fully_protected">Totalmente Protegido</string>
+    <string name="status_device_protected">Dispositivo Protegido</string>
+    <string name="status_basic_protection">Proteção Básica</string>
+    <string name="status_not_protected">Desprotegido</string>
+    <string name="status_threats_detected">Ameaças Detectadas</string>
+
+    <!-- Detection Domains -->
+    <string name="domain_root">Root e Kernel</string>
+    <string name="domain_root_desc">KernelSU, Magisk, APatch, SUSFS, DFRoot</string>
+    <string name="domain_injection">Memória e Injeção</string>
+    <string name="domain_injection_desc">Hooks inline, GOT/PLT, memória executável</string>
+    <string name="domain_framework">Frameworks de Hooking</string>
+    <string name="domain_framework_desc">Artefatos de Zygisk, LSPosed, Frida</string>
+    <string name="domain_emulator">Detecção de Emulador</string>
+    <string name="domain_emulator_desc">QEMU, hipervisor, GPU virtual</string>
+    <string name="domain_integrity">Integridade do Sistema</string>
+    <string name="domain_integrity_desc">Seccomp, depurador, SELinux, Widevine</string>
+    <plurals name="threats_detected">
+        <item quantity="one">%1$d ameaça detectada</item>
+        <item quantity="many">%1$d de ameaças detectadas</item>
+        <item quantity="other">%1$d ameaças detectadas</item>
+    </plurals>
+    <string name="no_threats_detected">Nenhuma ameaça detectada.</string>
+    <string name="domain_advisories_title">Avisos de Ambiente e Política</string>
+
+    <!-- Threat Severities & Categories -->
+    <string name="severity_low">Baixa</string>
+    <string name="severity_medium">Média</string>
+    <string name="severity_high">Alta</string>
+    <string name="severity_critical">Crítica</string>
+    <string name="finding_category_policy">Política</string>
+    <string name="finding_category_environment">Ambiente</string>
+    <string name="finding_category_advisory">Aviso</string>
+
+    <!-- Threat Explanations -->
+    <string name="threat_unknown_desc">Uma anomalia de segurança inesperada foi relatada pelo verificador nativo.</string>
+
+    <string name="threat_su_binary_found_title">Binário SU Presente</string>
+    <string name="threat_su_binary_found_desc">Um executável de superusuário (su) foi encontrado nos caminhos do sistema, indicando acesso root elevado neste dispositivo.</string>
+
+    <string name="threat_magisk_binary_found_title">Magisk Detectado</string>
+    <string name="threat_magisk_binary_found_desc">Binários do Magisk ou o socket do seu daemon em segundo plano foram encontrados, indicando gerenciamento de root systemless.</string>
+
+    <string name="threat_kernel_su_detected_title">KernelSU Ativo</string>
+    <string name="threat_kernel_su_detected_desc">Acesso root em nível de kernel pelo KernelSU foi detectado via interface do kernel, montagens ou marcadores de daemon.</string>
+
+    <string name="threat_susfs_detected_title">Módulo de Ocultação SUSFS Ativo</string>
+    <string name="threat_susfs_detected_desc">O módulo SUSFS em nível de kernel foi detectado tentando ocultar modificações de root dos aplicativos.</string>
+
+    <string name="threat_apatch_detected_title">APatch Detectado</string>
+    <string name="threat_apatch_detected_desc">Binários de root do APatch, caminhos de preparação ou sockets de daemon para modificação de kernel foram detectados.</string>
+
+    <string name="threat_suspicious_selinux_context_title">SELinux Enfraquecido ou Contornado</string>
+    <string name="threat_suspicious_selinux_context_desc">O SELinux está operando em modo Permissivo, foi contornado no kernel ou está em um contexto de segurança associado ao root.</string>
+
+    <string name="threat_suspicious_app_installed_title">App de Root ou Modificação Instalado</string>
+    <string name="threat_suspicious_app_installed_desc">Um gerenciador de root conhecido, carregador de exploit de kernel ou ferramenta de modificação de apps está instalado neste dispositivo.</string>
+
+    <string name="threat_devpts_root_pty_found_title">Terminal Pertencente ao Root</string>
+    <string name="threat_devpts_root_pty_found_desc">Um nó de pseudoterminal em /dev/pts pertence ao UID 0, geralmente deixado por sessões de shell root ativas.</string>
+
+    <string name="threat_devpts_ksu_file_domain_title">Rótulo de Terminal KernelSU</string>
+    <string name="threat_devpts_ksu_file_domain_desc">Um nó em /dev/pts possui o rótulo SELinux ksu_file associado a sessões root do KernelSU.</string>
+
+    <string name="threat_overlayfs_mount_detected_title">Montagens do Sistema Modificadas</string>
+    <string name="threat_overlayfs_mount_detected_desc">Montagens overlay, bind, tmpfs ou graváveis foram detectadas em partições protegidas do sistema.</string>
+
+    <string name="threat_root_artifact_found_title">Artefatos de Root ou Exploit</string>
+    <string name="threat_root_artifact_found_desc">Arquivos ou marcadores deixados por ferramentas de root ou exploits de kernel (como DFRoot, GhostLock, Magisk ou SuperSU) foram encontrados.</string>
+
+    <string name="threat_inline_hook_detected_title">Hook de Código Inline Detectado</string>
+    <string name="threat_inline_hook_detected_desc">Funções de bibliotecas essenciais do sistema foram modificadas na memória com desvios para interceptar chamadas.</string>
+
+    <string name="threat_executable_anon_memory_title">Memória Anônima Executável</string>
+    <string name="threat_executable_anon_memory_desc">Existe memória gravável e executável (rwxp) fora do cache ART JIT do Android, típica de shellcode injetado.</string>
+
+    <string name="threat_native_bridge_loaded_title">Native Bridge Personalizada</string>
+    <string name="threat_native_bridge_loaded_desc">Uma biblioteca não padrão de tradução de ABI nativa está configurada, podendo ser usada para injetar código na inicialização.</string>
+
+    <string name="threat_got_plt_hook_detected_title">Hook GOT/PLT Detectado</string>
+    <string name="threat_got_plt_hook_detected_desc">Um símbolo monitorado da libc ou do linker aponta para fora da sua biblioteca compartilhada legítima.</string>
+
+    <string name="threat_zygote_injected_title">Injeção no Processo Zygote</string>
+    <string name="threat_zygote_injected_desc">Vestígios de injeção do Zygisk ou Riru foram detectados no processo do app herdado do Zygote.</string>
+
+    <string name="threat_solist_empty_path_drift_title">Entrada Anônima no Linker</string>
+    <string name="threat_solist_empty_path_drift_desc">O linker dinâmico lista objetos compartilhados com nomes apagados, técnica usada para ocultar bibliotecas injetadas.</string>
+
+    <string name="threat_solist_visibility_drift_title">Biblioteca Compartilhada Oculta</string>
+    <string name="threat_solist_visibility_drift_desc">Uma biblioteca .so executável mapeada na memória do processo está ausente da lista do linker dinâmico.</string>
+
+    <string name="threat_untrusted_exec_path_mapped_title">Executável Não Confiável Mapeado</string>
+    <string name="threat_untrusted_exec_path_mapped_desc">Código executável foi mapeado a partir de /data/local/tmp ou de uma região memfd anônima fora do armazenamento normal do app.</string>
+
+    <string name="threat_zygisk_fd_anomaly_title">Vazamento de Socket do Zygisk ou Root</string>
+    <string name="threat_zygisk_fd_anomaly_desc">Um descritor de arquivo aberto ou socket Unix vinculado ao Zygisk, Riru ou KernelSU foi detectado neste processo.</string>
+
+    <string name="threat_lsposed_artifact_found_title">Xposed / LSPosed Detectado</string>
+    <string name="threat_lsposed_artifact_found_desc">Vestígios do Xposed, LSPosed, EdXposed ou LSPatch foram detectados em bibliotecas carregadas, sockets ou na pilha de chamadas.</string>
+
+    <string name="threat_frida_artifact_found_title">Instrumentação Frida Detectada</string>
+    <string name="threat_frida_artifact_found_desc">Servidor, agente, gadget, threads ou a porta padrão de depuração do Frida foram detectados no ambiente.</string>
+
+    <string name="threat_play_integrity_fix_artifact_title">Módulo de Falsificação do Play Integrity</string>
+    <string name="threat_play_integrity_fix_artifact_desc">Um módulo Play Integrity Fix foi detectado na memória do processo, indicando adulteração da atestação.</string>
+
+    <string name="threat_hook_framework_loaded_title">Framework de Hooking Carregado</string>
+    <string name="threat_hook_framework_loaded_desc">Uma biblioteca externa de hooking em tempo de execução (como Substrate, Dobby, Pine, SandHook, Whale ou Epic) está carregada.</string>
+
+    <string name="threat_emulator_fingerprint_match_title">Impressão Digital de Emulador</string>
+    <string name="threat_emulator_fingerprint_match_desc">Propriedades do dispositivo ou identificadores da CPU correspondem a um emulador Android conhecido ou ambiente virtualizado.</string>
+
+    <string name="threat_hypervisor_trap_detected_title">Hipervisor Detectado</string>
+    <string name="threat_hypervisor_trap_detected_desc">Instruções da CPU indicam execução dentro de um hipervisor de máquina virtual em vez de hardware físico.</string>
+
+    <string name="threat_virtual_gpu_renderer_detected_title">GPU Virtual ou via Software</string>
+    <string name="threat_virtual_gpu_renderer_detected_desc">O driver gráfico OpenGL ES informa um renderizador virtualizado ou por software típico de emuladores.</string>
+
+    <string name="threat_emulator_artifact_found_title">Artefatos de Sistema de Emulador</string>
+    <string name="threat_emulator_artifact_found_desc">Nós de dispositivo, pipes ou scripts de inicialização exclusivos de emuladores (como QEMU, BlueStacks ou Genymotion) foram encontrados.</string>
+
+    <string name="threat_seccomp_disabled_title">Sandbox Seccomp Desativado</string>
+    <string name="threat_seccomp_disabled_desc">O filtro de chamadas de sistema do Linux (seccomp) está desativado para este processo, enfraquecendo o isolamento do sistema.</string>
+
+    <string name="threat_storage_unencrypted_title">Armazenamento Sem Criptografia</string>
+    <string name="threat_storage_unencrypted_desc">As propriedades do sistema indicam que a partição de dados do usuário não está criptografada.</string>
+
+    <string name="threat_art_inline_disabled_title">Otimização Inline da ART Desativada</string>
+    <string name="threat_art_inline_disabled_desc">O inlining do compilador Android Runtime está desativado, configuração frequentemente forçada por frameworks de hooking.</string>
+
+    <string name="threat_inconsistent_build_fingerprint_title">Fingerprint da Compilação Adulterada</string>
+    <string name="threat_inconsistent_build_fingerprint_desc">Tags de compilação do sistema ou propriedades de fingerprint são inconsistentes, assinadas com test-keys ou falsificadas.</string>
+
+    <string name="threat_debugger_attached_title">Depurador Conectado</string>
+    <string name="threat_debugger_attached_desc">Outro processo está rastreando ativamente este app (TracerPid diferente de zero).</string>
+
+    <string name="threat_debug_environment_active_title">Ambiente de Depuração Ativo</string>
+    <string name="threat_debug_environment_active_desc">A depuração USB (adbd) está em execução ou o sistema está configurado como depurável. Normal durante o desenvolvimento.</string>
+
+    <string name="threat_property_area_hole_detected_title">Memória de Propriedades Adulterada</string>
+    <string name="threat_property_area_hole_detected_desc">Uma lacuna inesperada foi encontrada na memória de propriedades do Android, marca típica de falsificação via resetprop.</string>
+
+    <string name="threat_widevine_drm_degraded_title">DRM Widevine Degradado</string>
+    <string name="threat_widevine_drm_degraded_desc">O Widevine DRM por hardware falhou ao inicializar ou caiu para o nível L3 por software junto a um bootloader desbloqueado.</string>
+
+    <string name="threat_tricky_store_artifact_detected_title">Falsificação de Atestação TrickyStore</string>
+    <string name="threat_tricky_store_artifact_detected_desc">Artefatos do TrickyStore, hooks no keystore ou interceptação do Binder foram detectados falsificando a atestação de chaves.</string>
+
+    <string name="threat_kernel_pointers_exposed_title">Endereços do Kernel Expostos</string>
+    <string name="threat_kernel_pointers_exposed_desc">O arquivo /proc/kallsyms expõe endereços reais do kernel para aplicativos, indicando proteção enfraquecida (kptr_restrict).</string>
+
+    <string name="threat_insecure_boot_state_title">Inicialização Verificada Insegura</string>
+    <string name="threat_insecure_boot_state_desc">O bootloader está desbloqueado, o dm-verity está desativado, uma chave personalizada é usada ou a garantia de hardware (Knox) foi violada.</string>
+
+    <string name="threat_process_environment_tampered_title">Ambiente do Processo Adulterado</string>
+    <string name="threat_process_environment_tampered_desc">Variáveis de ambiente modificadas (como LD_PRELOAD, LD_AUDIT ou flags de agentes) foram detectadas neste processo.</string>
+
+    <string name="threat_kernel_patch_latency_detected_title">Anomalia de Latência no Kernel</string>
+    <string name="threat_kernel_patch_latency_detected_desc">Diferenças de tempo em chamadas de sistema indicam modificação ou interceptação direta no kernel.</string>
+
+    <string name="threat_zygote_exec_lineage_anomaly_title">Anomalia na Linhagem do Zygote</string>
+    <string name="threat_zygote_exec_lineage_anomaly_desc">O histórico de contexto de segurança indica que o Zygote foi reiniciado ou encapsulado por uma ponte externa.</string>
+
+    <string name="threat_vfs_mount_inconsistency_title">Inconsistência na Tabela de Montagem</string>
+    <string name="threat_vfs_mount_inconsistency_desc">As estatísticas reais do sistema de arquivos divergem da tabela de montagem visível, indicando montagens ocultas.</string>
+
+    <string name="threat_jni_vtable_hooked_title">Tabela JNI Redirecionada</string>
+    <string name="threat_jni_vtable_hooked_desc">Um ou mais ponteiros da tabela de despacho JNI apontam para fora da biblioteca Android Runtime.</string>
+
+    <string name="threat_library_text_tampered_title">Código Nativo Modificado</string>
+    <string name="threat_library_text_tampered_desc">As páginas de código nativo em memória divergem do binário assinado armazenado no disco.</string>
+
+    <string name="threat_system_code_cow_detected_title">Páginas de Sistema Modificadas</string>
+    <string name="threat_system_code_cow_detected_desc">Páginas privadas Copy-On-Write foram encontradas em segmentos somente leitura de bibliotecas essenciais do sistema.</string>
+
+    <string name="threat_syscall_hook_divergence_title">Divergência em Chamadas de Sistema</string>
+    <string name="threat_syscall_hook_divergence_desc">Chamadas diretas ao kernel retornaram resultados diferentes das funções da biblioteca C padrão.</string>
+
+    <string name="threat_zygisk_provider_trace_title">Vestígio de Provedor Zygisk</string>
+    <string name="threat_zygisk_provider_trace_desc">Vestígios em tempo de execução de um carregador compatível com Zygisk foram encontrados no ambiente.</string>
+
+    <string name="threat_stealth_frida_memory_signature_title">Motor de Instrumentação na Memória</string>
+    <string name="threat_stealth_frida_memory_signature_desc">Assinaturas de um motor de instrumentação dinâmica foram encontradas em regiões anônimas da memória.</string>
+
+    <string name="threat_foreign_classloader_injected_title">ClassLoader Externo Injetado</string>
+    <string name="threat_foreign_classloader_injected_desc">Um ClassLoader fora do padrão da plataforma foi inserido na hierarquia de carregamento do aplicativo.</string>
+
+    <string name="threat_kernel_tracing_fd_detected_title">Rastreamento de Kernel Ativo</string>
+    <string name="threat_kernel_tracing_fd_detected_desc">Descritores abertos de eBPF, perf_event ou rastreamento de kernel estão associados a este processo.</string>
+
+    <string name="threat_art_method_hooked_title">Método ART Modificado</string>
+    <string name="threat_art_method_hooked_desc">Metadados ou ponteiros de entrada de métodos ART indicam redirecionamento por um framework de hooking.</string>
+
+    <string name="threat_virtual_container_detected_title">Contêiner de Virtualização de App</string>
+    <string name="threat_virtual_container_detected_desc">O aplicativo está em execução dentro de um contêiner de clonagem em espaço de usuário, e não em um perfil nativo do sistema.</string>
+
+    <string name="threat_property_spoof_detected_title">Divergência de Propriedades do Sistema</string>
+    <string name="threat_property_spoof_detected_desc">Campos de compilação Java ou APIs de propriedades informam valores diferentes da memória bruta do sistema.</string>
+
+    <string name="threat_hardware_attestation_failed_title">Falha na Atestação KeyMint</string>
+    <string name="threat_hardware_attestation_failed_desc">A atestação de chaves por hardware falhou na validação da raiz de confiança, extensões ou desafio.</string>
+
+    <string name="threat_process_privilege_anomaly_title">Privilégios de Processo Inesperados</string>
+    <string name="threat_process_privilege_anomaly_desc">O UID, capacidades Linux ou restrições de privilégio divergem do isolamento padrão de aplicativos Android.</string>
+
+    <string name="threat_apk_signature_tampered_title">Assinatura do APK Inconsistente</string>
+    <string name="threat_apk_signature_tampered_desc">A verificação do bloco de assinatura do APK no disco ou metadados do pacote indicam reempacotamento ou interceptação.</string>
+
+    <string name="threat_package_manager_hooked_title">Serviço de Pacotes Interceptado</string>
+    <string name="threat_package_manager_hooked_desc">Proxies Binder do PackageManager ou consultas de visibilidade de pacotes apresentam sinais de interceptação.</string>
+
+    <!-- Hardware Key Attestation -->
+    <string name="hardware_security_level_title">Nível de Segurança de Hardware</string>
+    <string name="hardware_level_strongbox">Elemento Seguro StrongBox</string>
+    <string name="hardware_level_tee">Ambiente de Execução Confiável (TEE)</string>
+    <string name="hardware_level_software">Somente Software (Não Verificado)</string>
+    <string name="attestation_provisioning_rkp">Provisionado Remotamente (RKP)</string>
+    <string name="attestation_provisioning_factory">Provisionado de Fábrica</string>
+    <string name="attestation_provisioning_software">Provisionado por Software</string>
+    <string name="verified_boot_title">Inicialização Verificada e Bootloader</string>
+    <string name="bootloader_locked">Bootloader Bloqueado</string>
+    <string name="bootloader_unlocked">Bootloader Desbloqueado</string>
+    <string name="boot_state_verified">Inicialização Verificada (Verde)</string>
+    <string name="boot_state_self_signed">Chave Personalizada Autoassinada (Amarelo)</string>
+    <string name="boot_state_unverified">Inicialização Não Verificada (Laranja)</string>
+    <string name="boot_state_failed">Inicialização Verificada Corrompida (Vermelho)</string>
+    <string name="attestation_checks_title">Verificações Criptográficas</string>
+    <string name="attestation_challenge_verified">Desafio Exclusivo Vinculado</string>
+    <string name="attestation_chain_verified">Assinaturas da Cadeia de Certificados</string>
+    <string name="attestation_root_google_rsa">Raiz de Hardware Google (RSA-4096)</string>
+    <string name="attestation_root_google_ec">Raiz de Hardware Google (EC P-384)</string>
+    <string name="attestation_root_aosp_software">Raiz de Software AOSP (Não Confiável)</string>
+    <string name="attestation_root_samsung_knox">Raiz Samsung Knox SAK</string>
+    <string name="attestation_root_custom">Raiz Confiável Personalizada</string>
+    <string name="attestation_root_untrusted">Raiz Não Confiável ou Não Verificada</string>
+    <string name="attestation_hardware_root_enforced">Raiz de Confiança Imposta por Hardware</string>
+    <string name="attestation_pop_verified">Prova de Posse da Chave (PoP)</string>
+    <string name="attestation_not_revoked">Certificado Não Revogado (Google CRL)</string>
+    <string name="attestation_strongbox_crosscheck">Verificação Cruzada StrongBox / TEE</string>
+    <string name="attestation_anti_spoofing">Sondas Antifalsificação do Keystore</string>
+    <string name="attestation_patch_levels_title">Níveis de Patch Atestados</string>
+    <string name="attestation_os_patch">Patch de Segurança do Sistema: %1$s</string>
+    <string name="attestation_vendor_patch">Patch do Fabricante: %1$s</string>
+    <string name="attestation_boot_patch">Patch de Inicialização: %1$s</string>
+    <string name="attestation_vbmeta_digest">Resumo da Inicialização Verificada (SHA-256)</string>
+    <string name="attestation_module_hash">Resumo dos Módulos APEX (SHA-256)</string>
+    <string name="attestation_root_sha256">SPKI da Chave Raiz (SHA-256)</string>
+    <string name="hardware_attestation_strong">Verificado por Hardware (Bloqueado)</string>
+    <string name="hardware_attestation_self_signed">Inicialização Personalizada Verificada (Bloqueado)</string>
+    <string name="hardware_attestation_untrusted">Inicialização Não Confiável ou Chave de Software</string>
+    <string name="hardware_error_unsupported">A Atestação de Chaves por Hardware não é compatível com este dispositivo.</string>
+    <string name="hardware_error_keystore">Falha na verificação do Keystore: %1$s</string>
+
+    <!-- Common -->
+    <string name="all_clear">Tudo Limpo</string>
+    <string name="back">Voltar</string>
+    <string name="none">Nenhum</string>
+    <string name="unknown">Desconhecido</string>
+</resources>
