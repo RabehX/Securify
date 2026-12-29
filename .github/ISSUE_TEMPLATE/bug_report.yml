@@ -17,7 +17,7 @@ body:
     attributes:
       label: App Flavor
       options:
-        - "FOSS (GitHub Releases — no ads or telemetry)"
+        - "FOSS (GitHub or Obtainium, no ads or telemetry)"
         - "Google Play Store"
       default: 0
     validations:
@@ -52,10 +52,11 @@ body:
         - "Hooking Frameworks (Zygisk / LSPosed / EdXposed / Frida)"
         - "Emulator Detection"
         - "System Integrity (SELinux / Seccomp / Debugger / Widevine)"
+        - "Hardware Attestation (TEE / StrongBox / Verified Boot)"
         - "Google Play Integrity API"
         - "UI & Theming"
         - "Ads & UMP Consent (Play flavor only)"
-        - "Localization (English / Arabic)"
+        - "Localization (English / Arabic / Brazilian Portuguese)"
         - "Crash on Launch"
         - "Other"
     validations:
@@ -106,9 +107,18 @@ body:
     id: app_version
     attributes:
       label: App Version
-      placeholder: "e.g., 2.0.0 (20000)"
+      placeholder: "e.g., 2.1.0"
     validations:
       required: true
+
+  - type: textarea
+    id: scan_report
+    attributes:
+      label: Scan Report (for wrong results)
+      description: In Securify, tap Share Report and paste the text here. It has no serial numbers or personal identifiers, but read it before you post.
+      placeholder: "# Securify Security Audit..."
+    validations:
+      required: false
 
   - type: textarea
     id: logcat
@@ -116,5 +126,6 @@ body:
       label: Logs / Stack Trace (optional)
       description: Output from `adb logcat` if applicable.
       placeholder: "Paste logs here..."
+      render: shell
     validations:
       required: false

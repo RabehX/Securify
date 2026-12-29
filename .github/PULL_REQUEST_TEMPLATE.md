@@ -1,29 +1,30 @@
-## Description
+## What changed
 
-<!-- Summarize the problem solved or feature added. -->
+<!-- What problem does this solve, or what does it add? -->
 
-Closes #<!-- issue number if applicable -->
+Closes #
 
-## Type of Change
+## Type
 
 - [ ] Bug fix
 - [ ] Feature
 - [ ] Refactoring
-- [ ] UI / Design System
-- [ ] Documentation / Localization
-- [ ] Build / CI / Dependencies
+- [ ] UI
+- [ ] Docs or translation
+- [ ] Build, CI, or dependencies
 
-## Verification Checklist
+## Checklist
 
-- [ ] Code follows [AGENTS.md](AGENTS.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
-- [ ] Unit tests pass (`./gradlew testFossDebugUnitTest :core:data:testDebugUnitTest :core:datastore:testDebugUnitTest :core:network:testDebugUnitTest --no-daemon`).
-- [ ] Lint passes (`./gradlew :app:lintFossRelease --no-daemon`).
-- [ ] Screenshot tests pass (`./gradlew :app:validateFossDebugScreenshotTest :core:designsystem:validateDebugScreenshotTest --no-daemon`).
-- [ ] Any new user-facing strings exist in `app/src/main/res/values/strings.xml`, `app/src/main/res/values-ar/strings.xml`, and `app/src/main/res/values-pt-rBR/strings.xml`.
-- [ ] Commits follow Conventional Commits v1.0.0.
+- [ ] I followed the [coding rules](https://github.com/RabehX/Securify/blob/master/AGENTS.md).
+- [ ] Unit tests, screenshot tests, and lint pass ([commands](https://github.com/RabehX/Securify/blob/master/CONTRIBUTING.md#build-and-test)).
+- [ ] New text is in every language file.
+- [ ] Changes that users will notice are in the changelog.
+- [ ] Commits follow Conventional Commits.
 
-## Visual Changes (UI only)
+## Screenshots
+
+<!-- Only for visual changes. Otherwise, delete this section. -->
 
 | Before | After |
 | :---: | :---: |
-| *(Screenshot)* | *(Screenshot)* |
+| | |

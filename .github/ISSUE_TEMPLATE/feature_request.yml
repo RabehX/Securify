@@ -25,6 +25,7 @@ body:
       label: Area
       options:
         - "On-Device Security Checks (Root, Injection, Framework, Emulator, Integrity)"
+        - "Hardware Attestation"
         - "Google Play Integrity API"
         - "UI & Material 3 Expressive Theming"
         - "Localization & Accessibility"

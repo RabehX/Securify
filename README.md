@@ -1,119 +1,128 @@
 <div align="center">
-  <img src="docs/screenshots/feature_graphic.png" alt="Securify">
 
-## About
+<img src="docs/readme/banner.webp" width="98%" alt="Is your phone really safe? The Securify overview shows Fully Protected.">
 
-Securify is an open-source Android app for checking root access, runtime tampering, hardware key attestation, and Google Play Integrity.
+# Securify
 
-</div>
+**Find root, hooks, and tampering on your Android device**
 
-<div align="center">
+[![Release](https://img.shields.io/github/v/release/RabehX/Securify?label=Release&labelColor=3d2a51&color=8a4fd8)](https://github.com/RabehX/Securify/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/RabehX/Securify/total?label=Downloads&labelColor=3d2a51&color=8a4fd8)](https://github.com/RabehX/Securify/releases)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-8a4fd8?labelColor=3d2a51)](#download)
+[![License](https://img.shields.io/badge/License-GPL--3.0-8a4fd8?labelColor=3d2a51)](LICENSE)
 
-<a href="https://hosted.weblate.org/engage/securify/">
-  <img src="https://img.shields.io/weblate/progress/securify?logo=weblate&labelColor=1a1a1a&color=2ecba9" alt="Translation">
-</a>
-<a href="https://github.com/RabehX/Securify/releases/latest">
-  <img src="https://img.shields.io/github/v/release/RabehX/Securify?logo=github&labelColor=1a1a1a" alt="Release">
-</a>
-<a href="https://github.com/RabehX/Securify/releases">
-  <img src="https://img.shields.io/github/downloads/RabehX/Securify/total?logo=github&labelColor=1a1a1a" alt="Downloads">
-</a>
-<a href="https://github.com/RabehX/Securify/blob/master/LICENSE">
-  <img src="https://img.shields.io/github/license/RabehX/Securify?logo=gnu&color=blue&labelColor=1a1a1a" alt="License">
-</a>
-<a href="https://t.me/RabehX">
-  <img src="https://img.shields.io/badge/Telegram-%40RabehX-26A5E4?logo=telegram&logoColor=white&labelColor=1a1a1a" alt="Telegram">
-</a>
+[Download](#download) · [Privacy](docs/PRIVACY_POLICY.md) · [Changelog](CHANGELOG.md) · [Help](#help) · [Telegram](https://t.me/RabehX)
 
-<p>
-  <a href="https://play.google.com/store/apps/details?id=io.github.rabehx.securify">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="200" alt="Get it on Google Play">
-  </a>
-  <a href="https://github.com/RabehX/Securify/releases/latest">
-    <img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" width="200" alt="Get it on GitHub">
-  </a>
-</p>
-<p>
-  <a href="https://hosted.weblate.org/engage/securify/">
-    <img src="https://hosted.weblate.org/widget/securify/287x66-black.png" alt="Translation status" />
-  </a>
-</p>
+<br>
+
+<img src="docs/readme/root.webp" width="24%" alt="Find root that's hiding. The overview shows two root and kernel threats.">
+<img src="docs/readme/checks.webp" width="24%" alt="Five checks, one tap: root, injection, hooks, emulators, and system.">
+<img src="docs/readme/hardware.webp" width="24%" alt="Checked down to the chip. The bootloader is locked and Verified Boot is green.">
+<img src="docs/readme/integrity.webp" width="24%" alt="Every Play Integrity level: Basic, Device, and Strong.">
 
 </div>
-
-## Screenshots
-
-<p align="center" width="100%">
-<img src="docs/screenshots/01_safe.png" width="33%"><img src="docs/screenshots/02_hiding.png" width="33%"><img src="docs/screenshots/03_checks.png" width="33%"><img src="docs/screenshots/04_integrity.png" width="33%"><img src="docs/screenshots/05_black.png" width="33%"><img src="docs/screenshots/06_yours.png" width="33%">
-</p>
 
 ## Features
 
-- **Material 3 Expressive UI**
-  - Dynamic color on Android 12+, 8 color palettes, and pure AMOLED dark mode
-  - Solid, Frosted Blur, and Liquid Glass backdrops using Haze
-  - Adaptive two-pane layout on tablets, foldables, and desktop windows
-  - Export scan results as a Markdown report
-  - Multi-language support with RTL
-- **On-Device Security Checks (60 checks across 5 domains)**
-  - **Root & Kernel**: Magisk, KernelSU, APatch, SUSFS v2.1+, Zygote lineage, `su` binaries, and mount consistency
-  - **Memory & Injection**: inline, GOT/PLT, and JNI hooks, copy-on-write system pages, syscall divergence, and `.so` integrity
-  - **Hooking Frameworks**: Zygisk, LSPosed, `ArtMethod` hooks, `eBPF` tracing handles, foreign `ClassLoader`s, and Frida
-  - **Emulators & Containers**: QEMU, hypervisor traps, virtual GPUs, AVD artifacts, and app-cloning sandboxes
-  - **System Integrity**: SELinux, seccomp, active debuggers, property spoofing, APK Signing Block (`v2`/`v3`/`v3.1`/`v3.2`), `PackageManager` checks, and Widevine
-- **Offline Hardware Key Attestation**
-  - Direct Android Keystore `TEE` / `StrongBox` X.509 certificate verification with Google RSA-4096 and EC P-384 SPKI root pinning, bundled offline CRL checks, Proof-of-Possession, and spoofing checks
-  - Displays bootloader lock state, Verified Boot status (including custom AVB keys), `vbmeta` and APEX digests, KeyMint HAL generation, RKP/Factory provisioning, and attested patch levels
-- **Google Play Integrity (`play` edition)**
-  - Basic, Device, and Strong device integrity verdicts
-  - Play Protect status, App Access Risk, app licensing, and signing certificate SHA-256
-  - Single-use `requestHash` verified over HTTPS
+### Device scan
 
-## Translation
+Runs on your device, with no internet connection needed.
 
-Translations are managed on [Hosted Weblate](https://hosted.weblate.org/engage/securify/). Contributions in any language are welcome.
+- **Root and kernel:** Magisk, KernelSU, APatch, SUSFS, `su` binaries, and modified mounts
+- **Memory and injection:** inline, GOT/PLT, and JNI hooks, hidden libraries, and modified system code
+- **Hooking frameworks:** Zygisk, LSPosed, Frida, ART method hooks, and Play Integrity spoofing modules
+- **Emulators and containers:** QEMU, hypervisors, virtual GPUs, and app-cloning sandboxes
+- **System integrity:** SELinux, debuggers, spoofed properties, TrickyStore, APK signature, and Widevine
 
-<a href="https://hosted.weblate.org/engage/securify/">
-<img src="https://hosted.weblate.org/widget/securify/horizontal-auto.svg" alt="Translation status" />
-</a>
+Each threat comes with an explanation and a severity level.
+
+> [!NOTE]
+> A clean scan means nothing was found. It can't prove that a device is unmodified.
+
+### Hardware attestation
+
+Reads signed proof from your phone's security chip, without Google Play services.
+
+- **Boot state:** bootloader lock and Verified Boot, including custom keys
+- **Security level:** StrongBox, TEE, or software only
+- **Certificate chain:** Google root, built-in revocation list, and proof of possession
+- **Patch levels:** system, vendor, and boot
+
+### Play Integrity
+
+Only in the Google Play version. On Android 13 and newer, install or update Securify from Google Play to get the Basic and Strong verdicts.
+
+- **Device verdicts:** Basic, Device, and Strong
+- **App verdicts:** app recognition, license, and signing certificate
+- **Google Play Protect:** harmful apps, and whether protection is on
+- **App access risk:** apps that can capture or cover the screen
+
+### App
+
+- **Reports:** share your results as Markdown, without serial numbers or personal identifiers
+- **Themes:** Material 3 Expressive, dynamic color, color palettes, and AMOLED black
+- **Backdrops:** Solid, Frosted Blur, and Liquid Glass
+- **Large screens:** two-pane layout on tablets and foldables
+- **Languages:** English, Arabic, and Brazilian Portuguese ([add yours](CONTRIBUTING.md))
 
 ## Download
 
-- **Google Play**: Install from the [Google Play Store](https://play.google.com/store/apps/details?id=io.github.rabehx.securify).
-- **Obtainium**: [Add Securify](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/RabehX/Securify) to receive automatic updates from GitHub Releases.
-- **GitHub Releases**: Download the ad-free `foss` APK from [Releases](https://github.com/RabehX/Securify/releases/latest) (no Google Play Services, ads, or analytics).
+For 64-bit devices with Android 8.0 or newer.
 
-> [!NOTE]
-> You can verify GitHub Release APKs with [`apksigner`](https://developer.android.com/studio/command-line/apksigner#usage-verify) and GitHub attestations:
-> ```text
->   SHA1: 88:BC:B1:99:44:CC:68:6C:D8:A0:4B:D2:74:E1:2B:CC:12:82:60:86
-> SHA256: 64:F1:E8:E1:9D:9E:38:DA:6E:F3:92:F6:D4:1C:5B:65:14:6C:BB:42:12:B4:94:4D:2B:19:39:C6:7B:24:78:24
-> ```
-> ```bash
-> gh attestation verify Securify-*-release.apk --owner RabehX
-> ```
-> Each release includes `checksum.txt` with SHA-256 and MD5 digests.
+<a href="https://play.google.com/store/apps/details?id=io.github.rabehx.securify"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" height="72" alt="Get it on Google Play"></a>
+<a href="https://github.com/RabehX/Securify/releases/latest"><img src="https://raw.githubusercontent.com/Kunzisoft/Github-badge/main/get-it-on-github.png" height="72" alt="Get it on GitHub"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/RabehX/Securify"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="72" alt="Get it on Obtainium"></a>
 
-## Architecture
+| | Google Play | GitHub and Obtainium |
+|---|:---:|:---:|
+| Play Integrity | Yes | No |
+| Ads | Yes | No |
+| Analytics and crash reports | Optional | No |
 
-Securify is a multi-module Android project built with Jetpack Compose, Navigation 3, Hilt, ProtoBuf DataStore, R8 Full Mode, and Baseline Profiles, with `foss` and `play` build flavors.
+## More
 
-The app source code is open source under GPLv3. On-device checks and hardware key attestation run offline via a precompiled native detection engine with no network access or telemetry.
-
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module graph, dependency rules, and testing setup.
-
-## Building
-
-Requires **JDK 25**, **Android SDK 37.2** (`minSdk = 26`), and GitHub Packages credentials (`gpr.user` and `gpr.key` in `local.properties`, or `GITHUB_ACTOR` and `GITHUB_TOKEN`) to resolve hosted dependencies.
+<details>
+<summary><b>Verify a GitHub download</b></summary>
+<br>
 
 ```bash
-git clone https://github.com/RabehX/Securify.git
-cd Securify
-./gradlew :app:assembleFossDebug --no-daemon
+gh attestation verify Securify-*-release.apk -R RabehX/Securify
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for local setup, tests, and style rules.
+To check the signing certificate with [`apksigner`](https://developer.android.com/tools/apksigner):
 
-## Star History
+```bash
+apksigner verify --print-certs Securify-*-release.apk
+```
 
-[![Star History Chart](https://app.repohistory.com/api/svg?repo=RabehX/Securify&type=Date&background=F8F5FF&color=6750A4)](https://app.repohistory.com/star-history)
+```text
+SHA-1    88:BC:B1:99:44:CC:68:6C:D8:A0:4B:D2:74:E1:2B:CC:12:82:60:86
+SHA-256  64:F1:E8:E1:9D:9E:38:DA:6E:F3:92:F6:D4:1C:5B:65:14:6C:BB:42:12:B4:94:4D:2B:19:39:C6:7B:24:78:24
+```
+
+Each release also has a `checksum.txt` file.
+
+</details>
+
+<details>
+<summary><b>Build from source</b></summary>
+<br>
+
+The checks come from **Rei**, a separate library that isn't public yet, so you need access to its package to build Securify. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup steps, and [ARCHITECTURE.md](docs/ARCHITECTURE.md) explains the code.
+
+```bash
+./gradlew :app:assembleFossDebug
+```
+
+</details>
+
+## Help
+
+- **Questions and news:** [Telegram](https://t.me/RabehX)
+- **Bugs and ideas:** [open an issue](https://github.com/RabehX/Securify/issues/new/choose)
+- **Security problems:** [report privately](SECURITY.md)
+- **Code and translations:** [contributing guide](CONTRIBUTING.md)
+
+## Star history
+
+<a href="https://github.com/RabehX/Securify/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RabehX/Securify/readme-assets/stars-dark.svg"><img src="https://raw.githubusercontent.com/RabehX/Securify/readme-assets/stars-light.svg" width="100%" alt="Securify's GitHub stars over time"></picture></a>

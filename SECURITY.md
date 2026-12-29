@@ -1,12 +1,21 @@
-# Security Policy
+# Security policy
 
-Only the latest release (`2.1.x`) receives security updates.
+## Supported versions
 
-## Reporting a Vulnerability
+Only the [latest release](https://github.com/RabehX/Securify/releases/latest) gets security updates.
 
-Do not open public GitHub issues for security vulnerabilities. Report them privately through one of these channels:
+## Report a vulnerability
 
-1. **GitHub Security Advisories (preferred):** [Report a vulnerability](https://github.com/RabehX/Securify/security/advisories/new)
-2. **Email:** `rabehxofficial@gmail.com` with subject `[SECURITY] Securify - <summary>`
+Please don't open a public issue. Report it privately in one of these ways:
 
-Include reproduction steps or a minimal PoC, affected app flavor and version, Android version/device details, and impact.
+- **GitHub (preferred):** [report a vulnerability](https://github.com/RabehX/Securify/security/advisories/new)
+- **Email:** `rabehxofficial@gmail.com`, with the subject `[SECURITY] Securify - <summary>`
+
+Include:
+
+- What an attacker could do
+- Steps to reproduce it, or a minimal proof of concept
+- App version and edition (GitHub or Google Play)
+- Device model and Android version
+
+A wrong scan result isn't a vulnerability. For that, [open a bug report](https://github.com/RabehX/Securify/issues/new/choose).

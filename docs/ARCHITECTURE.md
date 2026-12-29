@@ -1,21 +1,29 @@
-# Securify Architecture
+# Securify architecture
 
-Securify uses a layered, unidirectional architecture sized for a two-screen Android app.
+Securify is a small app with two screens, so its architecture stays small too: data flows one way, and dependencies only point downward.
 
-## Module Graph
+- [Modules](#modules)
+- [How a scan works](#how-a-scan-works)
+- [Design decisions](#design-decisions)
+- [UI](#ui)
+- [Tests and checks](#tests-and-checks)
 
-Dependencies flow downward. Gradle enforces core module boundaries; package structure and Navigation 3 entry points keep features separate.
+For coding rules and commands, see [AGENTS.md](../AGENTS.md).
+
+## Modules
+
+Gradle enforces the boundaries between core modules. Inside `:app`, packages and Navigation 3 entries keep features separate.
 
 ```mermaid
 flowchart TD
     App[":app<br/>Navigation 3 host · features · flavors · platform bindings"]
     Data[":core:data<br/>Repositories · native scan adapter · Play Integrity"]
     Design[":core:designsystem<br/>Material 3 Expressive · Haze · haptics"]
-    Common[":core:common<br/>Coroutine dispatchers &amp; app scope"]
+    Common[":core:common<br/>Dispatchers &amp; app scope"]
     Datastore[":core:datastore<br/>ProtoBuf DataStore"]
     Network[":core:network<br/>Retrofit 3 · OkHttp 5 · DTOs"]
     Model[":core:model<br/>Pure Kotlin JVM models"]
-    Profile[":baselineprofile<br/>Baseline Profile &amp; Startup Macrobenchmark"]
+    Profile[":baselineprofile<br/>Baseline Profile &amp; startup benchmark"]
 
     App --> Data
     App --> Design
@@ -27,64 +35,71 @@ flowchart TD
     Data --> Model
     Datastore --> Common
     Datastore --> Model
-    Network --> Model
-    Design --> Model
 ```
 
-### Module Rules
-
-| Module | Responsibility | Forbidden Dependencies |
+| Module | What it holds | Must not depend on |
 | --- | --- | --- |
-| `:core:model` | Pure Kotlin JVM types (`UserData`, `ScanReport`, `Threat`, `ThreatSeverity`, `IntegrityVerdict`, `HardwareAttestation`) | Android SDK, Compose, Hilt, any other module |
-| `:core:common` | Injected `@IoDispatcher`, `@DefaultDispatcher`, `@ApplicationScope` | UI, DataStore, Network |
-| `:core:datastore` | ProtoBuf-serialized `UserPreferences` via DataStore Core | UI, Network, `:core:data` |
-| `:core:network` | Retrofit 3 and OkHttp 5 HTTPS-only verification client and DTOs | UI, DataStore, `:core:data` |
-| `:core:data` | Repository interfaces and `internal` implementations, native scan adapter, Play Integrity token flow | Compose, AppCompat/UI frameworks, Ads, Firebase |
-| `:core:designsystem` | Theme, typography, Material 3 Expressive components, Haze backdrops | DataStore, Network, Data repositories |
-| `:app` | Entrypoint, Navigation 3 `SecurifyNavDisplay`, `feature/home`, `feature/settings`, `play` flavor bindings, AppCompat locale binding | Direct Retrofit, DataStore, or native engine imports |
+| `:app` | Entry point, navigation, `feature/home`, `feature/settings`, flavor and platform bindings | Retrofit, DataStore, or the scan engine directly |
+| `:core:data` | Repositories, scan adapter, Play Integrity token flow | Compose, AppCompat, ads, Firebase |
+| `:core:datastore` | `UserPreferences`, stored as ProtoBuf in DataStore | UI, network, `:core:data` |
+| `:core:network` | HTTPS-only verification client and its DTOs | UI, DataStore, `:core:data` |
+| `:core:designsystem` | Theme, typography, shared components, backdrops | DataStore, network, repositories |
+| `:core:common` | `@IoDispatcher`, `@DefaultDispatcher`, `@ApplicationScope` | UI, DataStore, network |
+| `:core:model` | Plain Kotlin types, such as `ScanReport`, `Threat`, and `HardwareAttestation` | Android, Compose, Hilt, any other module |
 
----
+## How a scan works
 
-## Design Decisions
+The detection engine is a separate library, Rei. Only `ReiSecurityScanRepository` in `:core:data` calls it.
 
-### 1. No `:core:domain` Module
-Per Android's [Guide to App Architecture](https://developer.android.com/topic/architecture), a UseCase layer is optional and useful when multiple ViewModels share complex business logic. Securify does not have duplicated multi-repository logic, so ViewModels call `:core:data` repository interfaces directly.
+1. **Full scan:** `scanAll()` checks every `SecurityDomain` and hardware key attestation in a single pass.
+2. **Single refresh:** one row refreshes either one `SecurityDomain` or hardware key attestation.
+3. **Results:** active threats go to `ScanReport.threats`. Policy and environment notices go to `ScanReport.advisories`.
+4. **Text:** `ThreatStrings.kt` in `:app` maps every threat code to a translated title and description.
 
-### 2. Feature Packages Inside `:app`
-Securify has two screens (`feature/home` and `feature/settings`). Each feature holds its own stateless `<Name>Screen`, route entrypoint, `<Name>ViewModel`, `<Name>UiState`, local components, and Navigation 3 `EntryProviderScope` extension (`homeEntry`, `settingsEntry`), without importing the other feature. Keeping both in `:app` avoids extra Gradle module overhead while leaving a clean boundary if the project grows.
+If the engine can't reach a verdict, the scan fails with an error. It never reports a clean result it isn't sure about.
 
-### 3. Flavor Isolation (`foss` and `play`)
-`src/main` and `:core:data` declare optional Hilt bindings:
-- `@BindsOptionalOf abstract fun optionalAds(): Ads` (injected as `Optional<Ads>`)
-- `@BindsOptionalOf abstract fun optionalIntegrityTokenProvider(): IntegrityTokenProvider` (injected as `Optional<IntegrityTokenProvider>`)
-- `@Multibinds abstract fun appInitializers(): Set<AppInitializer>`
+## Design decisions
 
-`src/play/` provides `PlayAds`, `PlayIntegrityTokenProvider`, and `FirebaseInitializer` in `PlayModule.kt`. There is no `src/foss/` directory. `foss` release builds exclude all GMS, Play Integrity, AdMob, UMP, and Firebase classes, omit `DEPENDENCY_INFO_BLOCK`, and use `SecurityScanRepository` for offline `TEE` / `StrongBox` hardware verification. CI and release workflows verify DEX isolation, 16 KB ELF/ZIP alignment, and Sigstore SLSA provenance.
+### No domain module
 
-### 4. Platform Bindings Outside `:core:data`
-`LanguageRepository` is defined in `:core:data`, while `AppCompatLanguageRepository` lives in `:app` (`platform/AppCompatLanguageRepository.kt`, bound in `di/PlatformModule.kt`) because `AppCompatDelegate.setApplicationLocales` depends on AndroidX AppCompat. This keeps `:core:data` free of UI framework dependencies.
+Android's [guide to app architecture](https://developer.android.com/topic/architecture) makes the domain layer optional. It helps when several ViewModels share complex logic, and Securify has none of that. ViewModels call the `:core:data` interfaces directly.
 
-### 5. Native Detection Adapter Isolation & Fail-Closed Behavior
-Only the `SecurityScanRepository` implementation in `:core:data` accesses the native detection engine:
-- Full scans execute in a single pass (`scanAll()`) covering all five security domains and Hardware Key Attestation together.
-- Single-row refreshes query either one `SecurityDomain` or standalone Hardware Key Attestation.
-- Any indeterminate verdict fails closed into an error state instead of reporting a clean result.
-- Confirmed active threats map to `ScanReport.threats`; non-blocking policy and environment notices map to `ScanReport.advisories`. `:app` maps all 60 threat codes to localized titles and descriptions in `ThreatStrings.kt`.
+### Features stay in `:app`
 
-### 6. State Management, Adaptive Layout & Accessibility
-- **Startup theme (`MainActivityViewModel`)**: Uses `SharingStarted.Eagerly` so ProtoBuf DataStore loads before `setContent`, keeping splash hold short via `MainActivityUiState.shouldKeepSplashScreen()`.
-- **Settings state (`SettingsViewModel`)**: Combines repository flows with `SharingStarted.WhileSubscribed(5_000)`.
-- **Home state (`HomeViewModel`)**: Uses Kotlin 2.4 explicit backing fields (`val uiState: StateFlow<HomeUiState> field = MutableStateFlow(...)`) collected with `collectAsStateWithLifecycle()`.
-- **RTL Navigation**: `SecurifyNavDisplay` mirrors horizontal transitions based on `LocalLayoutDirection` so forward, back, and predictive back gestures match both LTR and Arabic RTL.
-- **Large screens**: `AppScaffold` constrains single-pane width to `640.dp` (`BottomSheetDefaults.SheetMaxWidth`) on tablets, foldables, and landscape viewports, while `HomeScreen` adapts FAB placement using `currentWindowAdaptiveInfoV2()`.
-- **Accessibility**: Screen and section titles carry heading semantics, `OverviewCard` uses `LiveRegionMode.Polite` with merged descendants for TalkBack updates, and Play Integrity rows expose explicit `stateDescription` values (`Passed` / `Not met`).
+There are only two features, `home` and `settings`. Each one has its own screen, ViewModel, UI state, and Navigation 3 entry, and neither imports the other. This avoids extra Gradle modules and still leaves a clean boundary if the app grows.
 
----
+### Flavors use optional bindings
 
-## Testing & Verification
+`main` and `:core:data` declare what a flavor may provide:
 
-1. **JVM Unit Tests (`MainDispatcherRule`, `Fake*Repository`)**: Cover repositories, mappers, ViewModels, Markdown formatting, and localization coverage for all 60 threat codes (`ThreatStringsTest`).
-2. **Compose UI Tests (`app/src/androidTest`)**: Cover scan flows, domain detail sheets, Play Integrity breakdowns, error retries, and flavor-specific settings.
-3. **Compose Screenshot Tests (`@PreviewTest`)**: Validate light/dark/AMOLED themes, detail sheets, Arabic RTL, and tablet layouts in CI.
-4. **Static & Binary Checks**: Android Lint (`lintFossRelease`), R8 Full Mode (`optimization { enable = true }`), 16 KB alignment checks, and automated checks that `fossRelease` contains no GMS, Play, UMP, or Firebase bytecode.
-5. **Startup Performance**: Baseline Profile generation and cold-start Macrobenchmark in `:baselineprofile`.
+- `optionalAds()` for `Ads`
+- `optionalIntegrityTokenProvider()` for `IntegrityTokenProvider`
+- `appInitializers()` for startup work
+
+The `play` flavor binds `PlayAds`, `PlayIntegrityTokenProvider`, and `FirebaseInitializer` in `PlayModule.kt`. That source set isn't in the public repository.
+
+The `foss` flavor binds nothing, so there is no `src/foss/`. Its release builds contain no Google Play services, Play Integrity, AdMob, UMP, or Firebase classes.
+
+### Platform code stays out of `:core:data`
+
+`LanguageRepository` is defined in `:core:data`, but `AppCompatLanguageRepository` lives in `:app`, because changing the app language needs AppCompat. This keeps UI frameworks out of the data layer.
+
+## UI
+
+- **Startup:** `MainActivityViewModel` loads preferences eagerly, so the theme is ready before the first frame and the splash screen stays short.
+- **State:** `HomeViewModel` uses explicit backing fields. `SettingsViewModel` combines repository flows with `WhileSubscribed(5_000)`. Screens collect with `collectAsStateWithLifecycle()`.
+- **Large screens:** content is limited to a readable width. On expanded windows, `HomeScreen` shows two panes.
+- **Right-to-left:** `SecurifyNavDisplay` mirrors its transitions, including predictive back, for Arabic.
+- **Accessibility:** titles are marked as headings, `OverviewCard` announces updates to TalkBack, and Play Integrity rows describe their state.
+
+## Tests and checks
+
+| Type | What it covers |
+| --- | --- |
+| Unit tests | Repositories, mappers, ViewModels, Markdown reports, and text for every threat code |
+| Compose UI tests | Scans, detail sheets, Play Integrity results, retries, and settings |
+| Screenshot tests | Light, dark, and AMOLED themes, detail sheets, Arabic, and tablets |
+| Build checks | Lint, R8 full mode, 16 KB alignment, and no Google classes in `foss` |
+| Startup | Baseline Profile and cold-start benchmark in `:baselineprofile` |
+
+CI runs the unit tests, screenshot tests, and build checks. Releases also get [SLSA build provenance](https://docs.github.com/en/actions/concepts/security/artifact-attestations).
