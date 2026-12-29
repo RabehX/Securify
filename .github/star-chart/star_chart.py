@@ -1,6 +1,6 @@
 """Draws the README star chart as two SVGs, one for each GitHub theme.
 
-Usage: GITHUB_TOKEN=... python star_chart.py OWNER/REPO OUTPUT_DIR
+Usage: GITHUB_TOKEN=... python .github/star-chart/star_chart.py RabehX/Securify docs/readme
 """
 
 import json

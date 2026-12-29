@@ -125,4 +125,4 @@ The checks come from **Rei**, a separate library that isn't public yet, so you n
 
 ## Star history
 
-<a href="https://github.com/RabehX/Securify/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/RabehX/Securify/readme-assets/stars-dark.svg"><img src="https://raw.githubusercontent.com/RabehX/Securify/readme-assets/stars-light.svg" width="100%" alt="Securify's GitHub stars over time"></picture></a>
+<a href="https://github.com/RabehX/Securify/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/stars-dark.svg"><img src="docs/readme/stars-light.svg" width="100%" alt="Securify's GitHub stars over time"></picture></a>
