@@ -1,0 +1,40 @@
+name: Star chart
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: star-chart
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Draw chart
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir "$RUNNER_TEMP/assets"
+          python3 .github/star-chart/star_chart.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/assets"
+
+      # Keeps one commit on its own branch, so master's history stays clean.
+      - name: Publish to the readme-assets branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/assets"
+          git init -q -b readme-assets
+          git add stars-light.svg stars-dark.svg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "chore: update star chart"
+          git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" readme-assets
